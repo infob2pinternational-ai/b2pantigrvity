@@ -86,7 +86,6 @@ export const localBusinessSchema = {
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '4K Corporate Video Production Thrissur' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '3D Acrylic LED Signage Boards Thrissur' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Commercial Printing Solutions Thrissur' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'WhatsApp Bulk Messaging Kerala' } },
     ],
   },
   description:

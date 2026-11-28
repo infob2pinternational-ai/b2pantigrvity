@@ -31,6 +31,11 @@
       "source": "/led-wall",
       "destination": "/led-wall-rental",
       "permanent": true
+    },
+    {
+      "source": "/whatsapp-bulk-messaging",
+      "destination": "/services",
+      "permanent": true
     }
   ],
   "rewrites": [

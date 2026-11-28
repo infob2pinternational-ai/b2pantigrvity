@@ -17,7 +17,7 @@ const zones = [
 
 const faqs = [
   { question: "Do you offer LED van advertising in Kottayam?", answer: "Yes. B2P International provides LED van advertising across Kottayam including Changanacherry, Pala, Ettumanoor, Vaikom, and Kottayam town with GPS-tracked vans on customised routes." },
-  { question: "What advertising services are available in Kottayam?", answer: "We offer LED van advertising, LED wall rental, lookwalker/iWalker advertising, and WhatsApp bulk messaging across Kottayam district for all types of campaigns." },
+  { question: "What advertising services are available in Kottayam?", answer: "We offer LED van advertising, LED wall rental, and lookwalker/iWalker advertising across Kottayam district for all types of campaigns." },
   { question: "Is Kottayam good for lookwalker advertising?", answer: "Yes. Kottayam town's busy KK Road, Changanacherry markets, and Pala town centre are excellent locations for lookwalker promoters due to high footfall throughout the day." },
   { question: "Can you run LED wall rental for events in Kottayam?", answer: "Yes. We provide LED wall rental for events, product launches, political rallies, and cultural programmes across Kottayam district. Contact us for event-specific packages." },
   { question: "What is the cost of advertising in Kottayam?", answer: "Pricing depends on campaign type, coverage, and duration. Contact B2P International at +91 85899 09034 for a customised Kottayam advertising quote." },
@@ -30,7 +30,7 @@ const KottayamLocation = () => {
       <Seo
         title={TITLE}
         description={DESCRIPTION}
-        keywords="LED van advertising Kottayam, outdoor advertising Kottayam, lookwalker Kottayam, WhatsApp bulk messaging Kottayam, advertising agency Kottayam Kerala"
+        keywords="LED van advertising Kottayam, outdoor advertising Kottayam, lookwalker Kottayam, advertising agency Kottayam Kerala"
         path="/locations/kottayam"
         schema={[
           localBusinessSchema,
@@ -52,7 +52,7 @@ const KottayamLocation = () => {
               Advertising Agency in <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Kottayam</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-              LED van advertising, lookwalker promotions, and WhatsApp bulk messaging across Kottayam district. Covering Changanacherry, Pala, Ettumanoor, Vaikom, and all major towns.
+              LED van advertising, LED wall rental, and lookwalker promotions across Kottayam district. Covering Changanacherry, Pala, Ettumanoor, Vaikom, and all major towns.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/#contact" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-all duration-300">Get a Free Quote <ArrowRight size={20} /></a>
@@ -89,7 +89,7 @@ const KottayamLocation = () => {
                 { title: 'LED Van Advertising', desc: 'Mobile LED vans covering all Kottayam towns with high-resolution video displays.', link: '/led-van-advertising' },
                 { title: 'LED Wall Rental', desc: 'LED screen rental for events, product launches, and political rallies in Kottayam.', link: '/led-wall-rental' },
                 { title: 'Lookwalker Advertising', desc: 'iWalker promoters covering busy markets and commercial areas across Kottayam.', link: '/lookwalker-advertising' },
-                { title: 'WhatsApp Bulk Messaging', desc: 'Reach thousands of Kottayam contacts instantly with targeted WhatsApp campaigns.', link: '/whatsapp-bulk-messaging' },
+                { title: 'Vehicle Branding', desc: 'Full and partial vehicle wraps for cars, autos, and commercial fleets across Kottayam.', link: '/vehicle-branding' },
               ].map((service, idx) => (
                 <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
                   <h3 className="text-lg font-bold text-slate-900 mb-3">{service.title}</h3>

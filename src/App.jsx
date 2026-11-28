@@ -103,7 +103,6 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
             <Route path="/lookwalker-advertising" element={<RouteElement><pages.Lookwalker /></RouteElement>} />
             <Route path="/led-wall" element={<Navigate to="/led-wall-rental" replace />} />
             <Route path="/led-wall-rental" element={<RouteElement><pages.LedWall /></RouteElement>} />
-            <Route path="/whatsapp-bulk-messaging" element={<RouteElement><pages.WhatsAppBulk /></RouteElement>} />
             <Route path="/vehicle-branding" element={<RouteElement><pages.VehicleBranding /></RouteElement>} />
             <Route path="/locations" element={<RouteElement><PageWrapper><pages.Locations /></PageWrapper></RouteElement>} />
             <Route path="/locations/thrissur" element={<RouteElement><PageWrapper><pages.ThrissurLocation /></PageWrapper></RouteElement>} />

@@ -39,7 +39,6 @@ const Footer = () => {
                             <li><Link to="/lookwalker-advertising" className="text-slate-600 hover:text-brand-primary transition-colors font-medium">Lookwalker Advertising</Link></li>
                             <li><Link to="/services" className="text-slate-600 hover:text-brand-primary transition-colors font-medium">All Services (Signage, Video & Print)</Link></li>
                             <li><Link to="/vehicle-branding" className="text-slate-600 hover:text-brand-primary transition-colors">Vehicle Branding</Link></li>
-                            <li><Link to="/whatsapp-bulk-messaging" className="text-slate-600 hover:text-brand-primary transition-colors">WhatsApp Bulk Messaging</Link></li>
                         </ul>
                     </div>
 

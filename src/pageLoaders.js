@@ -17,7 +17,6 @@ export const pageLoaders = {
   PalakkadLocation: () => import('./components/PalakkadLocation'),
   KottayamLocation: () => import('./components/KottayamLocation'),
   CompanyProfile: () => import('./components/CompanyProfile'),
-  WhatsAppBulk: () => import('./components/WhatsAppBulk'),
   VehicleBranding: () => import('./components/VehicleBranding'),
   NotFound: () => import('./components/NotFound'),
 };

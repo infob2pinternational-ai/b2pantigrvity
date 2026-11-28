@@ -6,7 +6,7 @@ import Seo from './Seo';
 import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema, buildWebPageSchema, localBusinessSchema } from '../lib/seo';
 
 const TITLE = 'LED Van Advertising Malappuram | B2P International';
-const DESCRIPTION = 'Targeted LED van advertising, lookwalkers, and WhatsApp marketing across Malappuram, including Manjeri, Tirur, and Perinthalmanna commercial corridors.';
+const DESCRIPTION = 'Targeted LED van advertising, LED wall rental, and lookwalkers across Malappuram, including Manjeri, Tirur, and Perinthalmanna commercial corridors.';
 
 const zones = [
   { name: 'Manjeri & Perinthalmanna', detail: 'The commercial twin hubs of Malappuram. Heavy footfall at markets, textile shops, and bus stands makes LED van advertising and lookwalkers highly effective for brand launches and retail promotions.', icon: Store },
@@ -16,9 +16,8 @@ const zones = [
 
 const faqs = [
   { question: 'Do you offer LED van advertising in Malappuram?', answer: 'Yes. B2P International provides LED van advertising across all major towns in Malappuram including Manjeri, Tirur, Perinthalmanna, Tanur, and Malappuram town. Our vans cover residential and commercial areas for maximum brand visibility.' },
-  { question: 'What advertising services are available in Malappuram?', answer: 'We offer LED van advertising, LED wall rental, lookwalker/iWalker advertising, and WhatsApp bulk messaging in Malappuram. We cover the entire district for product launches, political campaigns, and brand promotions.' },
+  { question: 'What advertising services are available in Malappuram?', answer: 'We offer LED van advertising, LED wall rental, and lookwalker/iWalker advertising in Malappuram. We cover the entire district for product launches, political campaigns, and brand promotions.' },
   { question: 'Is lookwalker advertising effective in Malappuram markets?', answer: 'Yes. Malappuram has busy textile markets, gold shops, and commercial areas in Manjeri and Tirur where lookwalkers generate excellent visibility. Our trained promoters cover high-footfall locations for 8–10 hours per day.' },
-  { question: 'Can you run WhatsApp bulk campaigns in Malappuram?', answer: 'Absolutely. WhatsApp penetration in Malappuram is among the highest in Kerala. Our bulk WhatsApp messaging service can reach thousands of contacts in Malappuram within minutes — ideal for political campaigns, real estate, and event promotions.' },
   { question: 'What is the cost of LED van advertising in Malappuram?', answer: 'Pricing depends on campaign duration, route, and content. Contact B2P International at +91 85899 09034 for a customised quote for your Malappuram campaign.' },
 ];
 
@@ -28,7 +27,7 @@ const MalappuramLocation = () => {
       <Seo
         title={TITLE}
         description={DESCRIPTION}
-        keywords="LED van advertising Malappuram, outdoor advertising Malappuram, lookwalker Malappuram, WhatsApp bulk messaging Malappuram, advertising agency Malappuram Kerala"
+        keywords="LED van advertising Malappuram, outdoor advertising Malappuram, lookwalker Malappuram, advertising agency Malappuram Kerala"
         path="/locations/malappuram"
         schema={[
           localBusinessSchema,
@@ -50,7 +49,7 @@ const MalappuramLocation = () => {
               Advertising Agency in <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Malappuram</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-              LED van advertising, lookwalker promotions, and WhatsApp bulk messaging across Malappuram district. Covering Manjeri, Tirur, Perinthalmanna, Tanur, and all major towns.
+              LED van advertising, LED wall rental, and lookwalker promotions across Malappuram district. Covering Manjeri, Tirur, Perinthalmanna, Tanur, and all major towns.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/#contact" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-all duration-300">Get a Free Quote <ArrowRight size={20} /></a>
@@ -87,7 +86,7 @@ const MalappuramLocation = () => {
                 { title: 'LED Van Advertising', desc: 'Mobile LED vans covering all Malappuram towns with high-resolution video displays.', link: '/led-van-advertising' },
                 { title: 'LED Wall Rental', desc: 'LED screen rental for events, product launches, and political rallies in Malappuram.', link: '/led-wall-rental' },
                 { title: 'Lookwalker Advertising', desc: 'iWalker promoters covering busy markets and commercial areas across Malappuram.', link: '/lookwalker-advertising' },
-                { title: 'WhatsApp Bulk Messaging', desc: 'Reach thousands of Malappuram contacts instantly with targeted WhatsApp campaigns.', link: '/whatsapp-bulk-messaging' },
+                { title: 'Vehicle Branding', desc: 'Full and partial vehicle wraps for cars, autos, and commercial fleets across Malappuram.', link: '/vehicle-branding' },
               ].map((service, idx) => (
                 <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
                   <h3 className="text-lg font-bold text-slate-900 mb-3">{service.title}</h3>

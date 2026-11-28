@@ -17,9 +17,9 @@ const zones = [
 
 const faqs = [
   { question: "Do you offer LED van advertising in Kannur?", answer: "Yes. B2P International provides LED van advertising across all major towns in Kannur including Thalassery, Payyanur, Iritty, and Kannur town. Our GPS-tracked vans operate on customised routes for maximum brand visibility." },
-  { question: "What advertising services are available in Kannur?", answer: "We offer LED van advertising, LED wall rental, lookwalker/iWalker advertising, and WhatsApp bulk messaging in Kannur district for product launches, political campaigns, and brand promotions." },
+  { question: "What advertising services are available in Kannur?", answer: "We offer LED van advertising, LED wall rental, and lookwalker/iWalker advertising in Kannur district for product launches, political campaigns, and brand promotions." },
   { question: "Is lookwalker advertising effective in Kannur?", answer: "Yes. Kannur has busy commercial areas in the town centre and Thalassery where our trained lookwalker promoters generate strong visibility for 8-10 hours daily at high-footfall locations." },
-  { question: "Can you run political campaign advertising in Kannur?", answer: "Absolutely. We have extensive experience running LED van and WhatsApp bulk campaigns for political campaigns across Kannur constituency. Contact us for election campaign packages." },
+  { question: "Can you run political campaign advertising in Kannur?", answer: "Absolutely. We have extensive experience running LED van and LED wall campaigns for political campaigns across Kannur constituency. Contact us for election campaign packages." },
   { question: "What is the cost of advertising in Kannur?", answer: "Pricing depends on campaign type, duration, and coverage area. Contact B2P International at +91 85899 09034 for a customised Kannur campaign quote." },
 
 ];
@@ -30,7 +30,7 @@ const KannurLocation = () => {
       <Seo
         title={TITLE}
         description={DESCRIPTION}
-        keywords="LED van advertising Kannur, outdoor advertising Kannur, lookwalker Kannur, WhatsApp bulk messaging Kannur, advertising agency Kannur Kerala"
+        keywords="LED van advertising Kannur, outdoor advertising Kannur, lookwalker Kannur, advertising agency Kannur Kerala"
         path="/locations/kannur"
         schema={[
           localBusinessSchema,
@@ -52,7 +52,7 @@ const KannurLocation = () => {
               Advertising Agency in <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Kannur</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-              LED van advertising, lookwalker promotions, and WhatsApp bulk messaging across Kannur district. Covering Thalassery, Payyanur, Iritty, and all major towns.
+              LED van advertising, LED wall rental, and lookwalker promotions across Kannur district. Covering Thalassery, Payyanur, Iritty, and all major towns.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/#contact" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-all duration-300">Get a Free Quote <ArrowRight size={20} /></a>
@@ -89,7 +89,7 @@ const KannurLocation = () => {
                 { title: 'LED Van Advertising', desc: 'Mobile LED vans covering all Kannur towns with high-resolution video displays.', link: '/led-van-advertising' },
                 { title: 'LED Wall Rental', desc: 'LED screen rental for events, product launches, and political rallies in Kannur.', link: '/led-wall-rental' },
                 { title: 'Lookwalker Advertising', desc: 'iWalker promoters covering busy markets and commercial areas across Kannur.', link: '/lookwalker-advertising' },
-                { title: 'WhatsApp Bulk Messaging', desc: 'Reach thousands of Kannur contacts instantly with targeted WhatsApp campaigns.', link: '/whatsapp-bulk-messaging' },
+                { title: 'Vehicle Branding', desc: 'Full and partial vehicle wraps for cars, autos, and commercial fleets across Kannur.', link: '/vehicle-branding' },
               ].map((service, idx) => (
                 <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
                   <h3 className="text-lg font-bold text-slate-900 mb-3">{service.title}</h3>

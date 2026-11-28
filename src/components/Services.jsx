@@ -209,21 +209,6 @@ const services = [
         hasBooking: true
     },
     {
-        id: 10,
-        title: "WhatsApp Bulk Messaging",
-        category: "digital",
-        desc: "Instant targeted campaign outreach to thousands of verified Kerala customers with rich media images and call buttons.",
-        icon: <MessageCircle size={32} className="text-brand-primary" />,
-        badge: "💬 Instant Reach",
-        highlights: [
-            "Verified Target Contact Lists",
-            "Rich Image & Video Messages",
-            "Interactive Call-To-Action"
-        ],
-        link: "/whatsapp-bulk-messaging",
-        hasBooking: true
-    },
-    {
         id: 11,
         title: "AI-Driven Growth Solutions",
         category: "digital",

@@ -17,7 +17,7 @@ const zones = [
 
 const faqs = [
   { question: "Do you offer LED van advertising in Palakkad?", answer: "Yes. B2P International operates LED van advertising campaigns across Palakkad including Ottapalam, Shornur, Mannarkkad, and Palakkad town. Our vans are GPS-tracked and cover customised routes." },
-  { question: "What advertising services are available in Palakkad?", answer: "We offer LED van advertising, LED wall rental, lookwalker/iWalker advertising, and WhatsApp bulk messaging across Palakkad district for all types of campaigns." },
+  { question: "What advertising services are available in Palakkad?", answer: "We offer LED van advertising, LED wall rental, and lookwalker/iWalker advertising across Palakkad district for all types of campaigns." },
   { question: "Is Palakkad covered in your all-Kerala campaigns?", answer: "Yes. Palakkad is one of our core districts. For pan-Kerala campaigns, we deploy LED vans simultaneously across Palakkad along with other districts for maximum state-wide coverage." },
   { question: "Can you cover border areas of Palakkad near Tamil Nadu?", answer: "Yes. Palakkad's strategic location on the Kerala-Tamil Nadu border makes it ideal for brands targeting both states. Our vans can operate along the key NH routes through the Palakkad gap." },
   { question: "What is the cost of advertising in Palakkad?", answer: "Costs vary by campaign type and duration. Contact B2P International at +91 85899 09034 for a customised Palakkad advertising quote." },
@@ -30,7 +30,7 @@ const PalakkadLocation = () => {
       <Seo
         title={TITLE}
         description={DESCRIPTION}
-        keywords="LED van advertising Palakkad, outdoor advertising Palakkad, lookwalker Palakkad, WhatsApp bulk messaging Palakkad, advertising agency Palakkad Kerala"
+        keywords="LED van advertising Palakkad, outdoor advertising Palakkad, lookwalker Palakkad, advertising agency Palakkad Kerala"
         path="/locations/palakkad"
         schema={[
           localBusinessSchema,
@@ -52,7 +52,7 @@ const PalakkadLocation = () => {
               Advertising Agency in <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Palakkad</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-              LED van advertising, lookwalker promotions, and WhatsApp bulk messaging across Palakkad district. Covering Ottapalam, Shornur, Mannarkkad, and all major towns.
+              LED van advertising, LED wall rental, and lookwalker promotions across Palakkad district. Covering Ottapalam, Shornur, Mannarkkad, and all major towns.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/#contact" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-all duration-300">Get a Free Quote <ArrowRight size={20} /></a>
@@ -89,7 +89,7 @@ const PalakkadLocation = () => {
                 { title: 'LED Van Advertising', desc: 'Mobile LED vans covering all Palakkad towns with high-resolution video displays.', link: '/led-van-advertising' },
                 { title: 'LED Wall Rental', desc: 'LED screen rental for events, product launches, and political rallies in Palakkad.', link: '/led-wall-rental' },
                 { title: 'Lookwalker Advertising', desc: 'iWalker promoters covering busy markets and commercial areas across Palakkad.', link: '/lookwalker-advertising' },
-                { title: 'WhatsApp Bulk Messaging', desc: 'Reach thousands of Palakkad contacts instantly with targeted WhatsApp campaigns.', link: '/whatsapp-bulk-messaging' },
+                { title: 'Vehicle Branding', desc: 'Full and partial vehicle wraps for cars, autos, and commercial fleets across Palakkad.', link: '/vehicle-branding' },
               ].map((service, idx) => (
                 <motion.div key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
                   <h3 className="text-lg font-bold text-slate-900 mb-3">{service.title}</h3>

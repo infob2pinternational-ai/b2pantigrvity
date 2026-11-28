@@ -76,11 +76,7 @@ const Blog = () => {
                     </ul>
                 </div>
 
-                <h4 class="text-xl font-bold text-slate-900 mb-3 mt-8">4. WhatsApp Bulk Messaging — Best Digital Complement</h4>
-                <p class="mb-4">Kerala has one of the highest WhatsApp penetration rates in India. Combining outdoor advertising with a targeted WhatsApp bulk messaging campaign creates a powerful one-two punch — customers see your brand on the street and receive your offer directly on their phone. WhatsApp messages have an open rate of over 90%, making this the most direct digital channel available.</p>
-                <p class="mb-6">B2P International's WhatsApp bulk messaging service supports text, images, PDFs, video clips, and clickable links. We can send campaigns to your own contact database or to targeted audiences by district or demographic across all 14 Kerala districts.</p>
-
-                <h4 class="text-xl font-bold text-slate-900 mb-3 mt-8">5. Vehicle Branding — Best for Long-Term Visibility</h4>
+                <h4 class="text-xl font-bold text-slate-900 mb-3 mt-8">4. Vehicle Branding — Best for Long-Term Visibility</h4>
                 <p class="mb-4">Vehicle branding offers the best cost-per-impression ratio of any advertising format in Kerala. A single branded vehicle generates thousands of daily impressions as it travels through cities, highways, and residential areas. Unlike other formats with daily or weekly rates, a vehicle wrap is a one-time investment that delivers visibility for 3–5 years.</p>
                 <p class="mb-6">B2P International provides full and partial vehicle wraps using premium weatherproof vinyl for cars, autos, taxis, and commercial fleets across Kerala. This makes vehicle branding an excellent choice for businesses looking to build continuous local brand awareness over the long term.</p>
 
@@ -94,8 +90,8 @@ const Blog = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td class="p-3 border border-slate-200">Product launch across Kerala</td><td class="p-3 border border-slate-200">LED Van + WhatsApp Bulk</td></tr>
-                            <tr class="bg-slate-50"><td class="p-3 border border-slate-200">Political campaign</td><td class="p-3 border border-slate-200">LED Van + LED Wall + WhatsApp</td></tr>
+                            <tr><td class="p-3 border border-slate-200">Product launch across Kerala</td><td class="p-3 border border-slate-200">LED Van + LED Wall</td></tr>
+                            <tr class="bg-slate-50"><td class="p-3 border border-slate-200">Political campaign</td><td class="p-3 border border-slate-200">LED Van + LED Wall + Lookwalker</td></tr>
                             <tr><td class="p-3 border border-slate-200">Retail promotion in busy market</td><td class="p-3 border border-slate-200">Lookwalker</td></tr>
                             <tr class="bg-slate-50"><td class="p-3 border border-slate-200">Corporate event / conference</td><td class="p-3 border border-slate-200">LED Wall Rental</td></tr>
                             <tr><td class="p-3 border border-slate-200">Long-term brand visibility</td><td class="p-3 border border-slate-200">Vehicle Branding</td></tr>
