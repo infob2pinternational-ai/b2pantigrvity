@@ -7,7 +7,7 @@ const Hero = () => {
     return (
         <section
             id="home"
-            className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden bg-[#050914]"
+            className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050914]"
         >
             {/* Background Image with 85% Opacity - Optimized Picture element for LCP */}
             <picture className="absolute inset-0 w-full h-full z-0 pointer-events-none">
@@ -36,11 +36,11 @@ const Hero = () => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
             </div>
 
-            <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl h-full flex items-center mt-12 lg:mt-0">
-                <div className="flex flex-col items-start justify-center w-full h-full lg:h-auto">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl flex items-center pt-28 pb-24 md:pt-32 xl:pt-36">
+                <div className="flex flex-col items-start justify-center w-full">
 
                     {/* Left Typography Side - Centered Vertically on the left */}
-                    <div className="w-full lg:w-2/3 text-left z-20 pt-32 lg:pt-36">
+                    <div className="w-full lg:w-2/3 text-left z-20">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}

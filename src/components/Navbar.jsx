@@ -1,5 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+
+const NAV_LINKS = [
+    { to: '/', label: 'Home', match: ['/'] },
+    { to: '/about', label: 'About Us', match: ['/about'] },
+    { to: '/services', label: 'Services', match: ['/services'] },
+    { to: '/led-van-advertising', label: 'LED Vans', match: ['/led-van-advertising'] },
+    { to: '/led-wall-rental', label: 'LED Wall', match: ['/led-wall', '/led-wall-rental'] },
+    { to: '/lookwalker-advertising', label: 'Lookwalkers', match: ['/lookwalker', '/lookwalker-advertising'] },
+    { to: '/vehicle-branding', label: 'Vehicle Branding', match: ['/vehicle-branding'] },
+    { to: '/gallery', label: 'Gallery', match: ['/gallery'] },
+    { to: '/blog', label: 'Blog', match: ['/blog'] },
+];
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
@@ -25,13 +38,15 @@ const Navbar = () => {
     return (
         <>
             <nav
-                className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled || location.pathname !== '/'
-                    ? 'py-3 bg-white/90 backdrop-blur-md border-b border-black/5 shadow-sm'
-                    : 'py-4 bg-transparent'
-                    }`}
+                className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${navDark ? 'py-2' : 'py-4'}`}
             >
-                <div className="container mx-auto px-6 max-w-7xl flex justify-between items-center">
-                    <Link to="/" className="flex items-center shrink-0">
+                <div
+                    className={`mx-auto max-w-7xl flex justify-between items-center gap-6 px-4 sm:px-6 transition-all duration-500 ${navDark
+                        ? 'xl:rounded-full xl:mx-6 2xl:mx-auto bg-white/85 backdrop-blur-xl border-b xl:border border-slate-200/70 shadow-[0_8px_30px_rgba(15,23,42,0.08)] py-2'
+                        : 'py-2'
+                        }`}
+                >
+                    <Link to="/" className="flex items-center shrink-0" aria-label="B2P International home">
                         <picture>
                             <source srcSet="/B2P_logo_trimmed.webp" type="image/webp" />
                             <img
@@ -40,35 +55,60 @@ const Navbar = () => {
                                 width="127"
                                 height="86"
                                 decoding="async"
-                                className="h-12 md:h-14 lg:h-16 w-auto object-contain drop-shadow-sm"
+                                className={`w-auto object-contain drop-shadow-sm transition-all duration-500 ${navDark ? 'h-10 md:h-12' : 'h-12 md:h-14'}`}
                             />
                         </picture>
                     </Link>
 
-                    <div className="hidden md:flex items-center gap-10">
-                        <Link to="/" className={`font-medium transition-colors ${location.pathname === '/' ? 'text-brand-primary' : (navDark ? 'text-slate-900 hover:text-brand-primary' : 'text-white hover:text-brand-primary')}`}>Home</Link>
-                        <Link to="/about" className={`font-medium transition-colors ${location.pathname === '/about' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>About Us</Link>
-                        <Link to="/services" className={`font-medium transition-colors ${location.pathname === '/services' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Services</Link>
-                        <Link to="/led-van-advertising" className={`font-medium transition-colors ${location.pathname === '/led-van-advertising' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>LED Vans</Link>
-                        <Link to="/led-wall-rental" className={`font-medium transition-colors ${location.pathname === '/led-wall' || location.pathname === '/led-wall-rental' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>LED Wall</Link>
-                        <Link to="/lookwalker-advertising" className={`font-medium transition-colors ${location.pathname === '/lookwalker' || location.pathname === '/lookwalker-advertising' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Lookwalkers</Link>
-                        <Link to="/vehicle-branding" className={`font-medium transition-colors ${location.pathname === '/vehicle-branding' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Vehicle Branding</Link>
-                        <Link to="/gallery" className={`font-medium transition-colors ${location.pathname === '/gallery' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Gallery</Link>
-                        <Link to="/blog" className={`font-medium transition-colors ${location.pathname === '/blog' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Blog</Link>
-                        <a href="#contact" className="px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-medium hover:-translate-y-0.5 shadow-lg shadow-brand-primary/30 transition-all">Contact Us</a>
+                    <div
+                        className={`hidden xl:flex items-center gap-1 rounded-full p-1.5 transition-all duration-500 ${navDark
+                            ? 'bg-slate-100/80 border border-slate-200/70'
+                            : 'bg-white/[0.07] border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.25)]'
+                            }`}
+                    >
+                        {NAV_LINKS.map(({ to, label, match }) => {
+                            const active = match.includes(location.pathname);
+                            return (
+                                <Link
+                                    key={to}
+                                    to={to}
+                                    aria-current={active ? 'page' : undefined}
+                                    className={`relative px-3.5 2xl:px-4 py-2 rounded-full text-[15px] font-semibold tracking-tight whitespace-nowrap transition-all duration-300 ${active
+                                        ? (navDark
+                                            ? 'bg-white text-brand-primary shadow-sm'
+                                            : 'bg-white text-slate-900 shadow-[0_4px_14px_rgba(255,255,255,0.25)]')
+                                        : (navDark
+                                            ? 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
+                                            : 'text-white/80 hover:text-white hover:bg-white/10')
+                                        }`}
+                                >
+                                    {label}
+                                </Link>
+                            );
+                        })}
                     </div>
 
+                    <a
+                        href="#contact"
+                        className="hidden xl:inline-flex group items-center gap-2 shrink-0 pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-semibold shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:-translate-y-0.5 transition-all duration-300"
+                    >
+                        Contact Us
+                        <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:rotate-[-30deg]">
+                            <ArrowRight size={16} />
+                        </span>
+                    </a>
+
                     <button
-                        className="md:hidden flex flex-col gap-1.5 z-50 relative"
+                        className="xl:hidden flex flex-col gap-1.5 z-50 relative p-2 -mr-2"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         type="button"
                         aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                         aria-expanded={mobileMenuOpen}
                         aria-controls="mobile-navigation-menu"
                     >
-                        <span className={`w-6 h-0.5 transition-all ${scrolled || location.pathname !== '/' ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-2 !bg-slate-900' : ''}`}></span>
-                        <span className={`w-6 h-0.5 transition-all ${scrolled || location.pathname !== '/' ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0' : ''}`}></span>
-                        <span className={`w-6 h-0.5 transition-all ${scrolled || location.pathname !== '/' ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-2 !bg-slate-900' : ''}`}></span>
+                        <span className={`w-6 h-0.5 transition-all ${navDark ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-2 !bg-slate-900' : ''}`}></span>
+                        <span className={`w-6 h-0.5 transition-all ${navDark ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0' : ''}`}></span>
+                        <span className={`w-6 h-0.5 transition-all ${navDark ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-2 !bg-slate-900' : ''}`}></span>
                     </button>
                 </div>
             </nav>
@@ -76,7 +116,7 @@ const Navbar = () => {
             {/* Mobile Menu */}
             <div
                 id="mobile-navigation-menu"
-                className={`fixed inset-0 bg-slate-50 z-40 flex flex-col justify-center items-center gap-6 px-6 text-center transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                className={`xl:hidden fixed inset-0 bg-slate-50 z-40 flex flex-col justify-center items-center gap-6 px-6 text-center transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
             >
                 <Link to="/" className={`text-2xl sm:text-3xl font-bold ${location.pathname === '/' ? 'text-brand-primary' : 'text-slate-900'}`}>Home</Link>
                 <Link to="/about" className={`text-2xl sm:text-3xl font-bold ${location.pathname === '/about' ? 'text-brand-primary' : 'text-slate-900'}`}>About Us</Link>
