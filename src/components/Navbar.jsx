@@ -5,6 +5,7 @@ const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const location = useLocation();
+    const navDark = scrolled || location.pathname !== '/';
 
     useEffect(() => {
         const handleScroll = () => {
@@ -45,15 +46,15 @@ const Navbar = () => {
                     </Link>
 
                     <div className="hidden md:flex items-center gap-10">
-                        <Link to="/" className={`font-medium transition-colors ${location.pathname === '/' ? 'text-brand-primary' : 'text-slate-900 hover:text-brand-primary'}`}>Home</Link>
-                        <Link to="/about" className={`font-medium transition-colors ${location.pathname === '/about' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>About Us</Link>
-                        <Link to="/services" className={`font-medium transition-colors ${location.pathname === '/services' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>Services</Link>
-                        <Link to="/led-van-advertising" className={`font-medium transition-colors ${location.pathname === '/led-van-advertising' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>LED Vans</Link>
-                        <Link to="/led-wall-rental" className={`font-medium transition-colors ${location.pathname === '/led-wall' || location.pathname === '/led-wall-rental' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>LED Wall</Link>
-                        <Link to="/lookwalker-advertising" className={`font-medium transition-colors ${location.pathname === '/lookwalker' || location.pathname === '/lookwalker-advertising' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>Lookwalkers</Link>
-                        <Link to="/vehicle-branding" className={`font-medium transition-colors ${location.pathname === '/vehicle-branding' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>Vehicle Branding</Link>
-                        <Link to="/gallery" className={`font-medium transition-colors ${location.pathname === '/gallery' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>Gallery</Link>
-                        <Link to="/blog" className={`font-medium transition-colors ${location.pathname === '/blog' ? 'text-brand-primary' : 'text-slate-600 hover:text-slate-900'}`}>Blog</Link>
+                        <Link to="/" className={`font-medium transition-colors ${location.pathname === '/' ? 'text-brand-primary' : (navDark ? 'text-slate-900 hover:text-brand-primary' : 'text-white hover:text-brand-primary')}`}>Home</Link>
+                        <Link to="/about" className={`font-medium transition-colors ${location.pathname === '/about' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>About Us</Link>
+                        <Link to="/services" className={`font-medium transition-colors ${location.pathname === '/services' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Services</Link>
+                        <Link to="/led-van-advertising" className={`font-medium transition-colors ${location.pathname === '/led-van-advertising' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>LED Vans</Link>
+                        <Link to="/led-wall-rental" className={`font-medium transition-colors ${location.pathname === '/led-wall' || location.pathname === '/led-wall-rental' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>LED Wall</Link>
+                        <Link to="/lookwalker-advertising" className={`font-medium transition-colors ${location.pathname === '/lookwalker' || location.pathname === '/lookwalker-advertising' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Lookwalkers</Link>
+                        <Link to="/vehicle-branding" className={`font-medium transition-colors ${location.pathname === '/vehicle-branding' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Vehicle Branding</Link>
+                        <Link to="/gallery" className={`font-medium transition-colors ${location.pathname === '/gallery' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Gallery</Link>
+                        <Link to="/blog" className={`font-medium transition-colors ${location.pathname === '/blog' ? 'text-brand-primary' : (navDark ? 'text-slate-600 hover:text-slate-900' : 'text-white/85 hover:text-white')}`}>Blog</Link>
                         <a href="#contact" className="px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-medium hover:-translate-y-0.5 shadow-lg shadow-brand-primary/30 transition-all">Contact Us</a>
                     </div>
 

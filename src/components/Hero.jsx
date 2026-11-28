@@ -40,7 +40,7 @@ const Hero = () => {
                 <div className="flex flex-col items-start justify-center w-full h-full lg:h-auto">
 
                     {/* Left Typography Side - Centered Vertically on the left */}
-                    <div className="w-full lg:w-2/3 text-left z-20 pt-20 lg:pt-0">
+                    <div className="w-full lg:w-2/3 text-left z-20 pt-32 lg:pt-36">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
