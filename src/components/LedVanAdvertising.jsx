@@ -81,22 +81,7 @@ const LedVanAdvertising = () => {
         },
     ];
     const [heroImageLoaded, setHeroImageLoaded] = useState(false);
-    const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
 
-    const banners = [
-        {
-            src: "/led-van-gallery-1.png",
-            title: "High Brightness Displays"
-        },
-        {
-            src: "/led-van-gallery-2.png",
-            title: "Night Campaigns"
-        },
-        {
-            src: "/led-van-gallery-3.png",
-            title: "City Wide Reach"
-        }
-    ];
 
     useEffect(() => {
         const heroImage = new Image();
@@ -104,12 +89,6 @@ const LedVanAdvertising = () => {
         heroImage.onload = () => setHeroImageLoaded(true);
     }, []);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentBannerIndex((prevIndex) => (prevIndex + 1) % banners.length);
-        }, 4000);
-        return () => clearInterval(interval);
-    }, [banners.length]);
 
     const benefits = [
         "Unmatched Mobility: Move your advertisement to where the crowd is.",

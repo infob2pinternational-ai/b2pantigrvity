@@ -4,7 +4,7 @@ import { ArrowRight, Sparkles, ChevronDown, MonitorPlay, Sun, Maximize, Wrench, 
 import LocalSEO from './LocalSEO';
 import TrustBar from './TrustBar';
 import Seo from './Seo';
-import { buildBreadcrumbSchema, buildServiceSchema, buildWebPageSchema, buildFaqSchema, localBusinessSchema } from '../lib/seo';
+import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, localBusinessSchema } from '../lib/seo';
 
 const FaqItem = ({ question, answer }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -32,22 +32,17 @@ const FaqItem = ({ question, answer }) => {
 const TITLE = 'LED Wall Rental Thrissur & Kerala | Event LED Screens | B2P';
 const DESCRIPTION = 'Professional LED wall rental in Thrissur and Kerala. We provide indoor and outdoor LED screens for events, stage shows, concerts, and corporate displays.';
 
+const bgImages = [
+    "/led-wall-1.webp",
+    "/led-wall-2.webp",
+    "/led-wall-3.webp"
+];
+
 const LedWall = () => {
-    const [heroImageLoaded, setHeroImageLoaded] = useState(false);
     const [currentBgIndex, setCurrentBgIndex] = useState(0);
 
-    const bgImages = [
-        "/led-wall-1.webp",
-        "/led-wall-2.webp",
-        "/led-wall-3.webp"
-    ];
 
     useEffect(() => {
-        // Preload first image
-        const heroImage = new Image();
-        heroImage.src = bgImages[0];
-        heroImage.onload = () => setHeroImageLoaded(true);
-
         // Rotate images every 4 seconds
         const interval = setInterval(() => {
             setCurrentBgIndex((prev) => (prev + 1) % bgImages.length);

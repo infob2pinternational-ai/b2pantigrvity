@@ -1,16 +1,42 @@
-# React + Vite
+# B2P International website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing site for B2P International (www.b2pinternational.com): LED van advertising, LED wall rental, Lookwalker, vehicle branding and WhatsApp bulk messaging across Kerala.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + Vite 7, Tailwind CSS 4, React Router 7, Framer Motion
+- Pages are prerendered to static HTML at build time (`scripts/prerender.mjs`) for SEO
+- Hosted on Vercel (project `b2pantigrvity`); `vercel.json` holds redirects, security headers and the rewrites that proxy `/billing`, `/doc` and `/api/*` to the document-gen app
+- The contact form writes to the `contact_messages` table in the Supabase project `generator` (schema in `supabase/contact_messages.sql`)
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+cp .env.example .env.local   # add the publishable key
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build + prerender all routes into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | ESLint |
+| `npm test` | Node test runner (`tests/*.test.mjs`) |
+
+## Environment variables
+
+| Name | Where | Purpose |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL` | Vercel (all environments) | Supabase API URL for the contact form |
+| `VITE_SUPABASE_ANON_KEY` | Vercel (all environments) | Supabase publishable key (browser-safe) |
+
+If either is missing at build time the contact form shows "Service Unavailable".
+
+## Adding a page
+
+1. Add the component under `src/components/` and register it in `src/pageLoaders.js` and the routes in `src/App.jsx`.
+2. Add the URL to `public/sitemap.xml` — the prerender step builds every URL listed there.
