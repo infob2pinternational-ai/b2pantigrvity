@@ -4,7 +4,7 @@ import { ArrowRight, Sparkles, ChevronDown, Eye, Sun, MapPin, DollarSign } from 
 import LocalSEO from './LocalSEO';
 import TrustBar from './TrustBar';
 import Seo from './Seo';
-import { buildBreadcrumbSchema, buildServiceSchema, buildWebPageSchema, buildFaqSchema, localBusinessSchema } from '../lib/seo';
+import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, localBusinessSchema } from '../lib/seo';
 
 const FaqItem = ({ question, answer }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -124,7 +124,7 @@ const Lookwalker = () => {
                 buildFaqSchema(faqItems),
                 buildBreadcrumbSchema([
                     { name: 'Home', path: '/' },
-                    { name: 'Lookwalker Advertising', path: '/lookwalker' },
+                    { name: 'Lookwalker Advertising', path: '/lookwalker-advertising' },
                 ]),
             ]}
         />

@@ -100,7 +100,7 @@ const services = [
             "Custom Size Modular Setup",
             "Full On-Site Tech Support"
         ],
-        link: "/led-wall",
+        link: "/led-wall-rental",
         hasBooking: true
     },
     {

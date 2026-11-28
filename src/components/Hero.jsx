@@ -63,7 +63,7 @@ const Hero = () => {
                                 LED Advertising Vans
                             </Link>{" "}
                             or stunning event backdrops through our professional{" "}
-                            <Link to="/led-wall" className="font-semibold text-white underline decoration-brand-primary/70 underline-offset-4 transition-colors hover:text-brand-primary">
+                            <Link to="/led-wall-rental" className="font-semibold text-white underline decoration-brand-primary/70 underline-offset-4 transition-colors hover:text-brand-primary">
                                 LED Wall Rentals
                             </Link>
                             , we ensure your message captures attention and engages thousands.

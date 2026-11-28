@@ -262,7 +262,7 @@ const KochiLocation = () => {
                 <Link to="/services" className="text-brand-secondary font-bold flex items-center gap-2 hover:gap-3 transition-all">
                   View All Services <ArrowRight size={18} />
                 </Link>
-                <Link to="/led-wall" className="text-slate-300 font-bold flex items-center gap-2 hover:text-brand-secondary transition-all">
+                <Link to="/led-wall-rental" className="text-slate-300 font-bold flex items-center gap-2 hover:text-brand-secondary transition-all">
                   LED Wall Rental Kochi <ArrowRight size={18} />
                 </Link>
               </div>
