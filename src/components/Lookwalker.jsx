@@ -124,7 +124,7 @@ const Lookwalker = () => {
                 buildFaqSchema(faqItems),
                 buildBreadcrumbSchema([
                     { name: 'Home', path: '/' },
-                    { name: 'Lookwalker Advertising', path: '/lookwalker' },
+                    { name: 'Lookwalker Advertising', path: '/lookwalker-advertising' },
                 ]),
             ]}
         />
