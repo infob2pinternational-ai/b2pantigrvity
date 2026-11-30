@@ -127,7 +127,7 @@ const Lookwalker = () => {
             {/* Hero Section */}
             <PageHero
                 eyebrow="Mobile brand activation"
-                title="Lookwalker advertising in Kerala that meets customers face to face"
+                title={<>Lookwalker advertising in Kerala that meets customers <em>face to face</em></>}
                 intro="Our LED lookwalkers (also called iWalkers or walking billboards) take your brand directly to the streets, malls, and markets of Kerala, creating real engagement with people at eye level. B2P International provides trained promoters and bright LED displays across Thrissur and the rest of Kerala."
                 image="/lookwalker-hero.webp"
                 imageAlt="Lookwalker promoters carrying LED screens through a busy street"

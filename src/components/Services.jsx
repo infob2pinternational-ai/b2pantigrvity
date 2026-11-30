@@ -323,7 +323,7 @@ const Services = () => {
                 <PageHero
                     underNav={false}
                     eyebrow="Services"
-                    title="Advertising and branding services across Kerala"
+                    title={<>Advertising and branding services <em>across Kerala</em></>}
                     intro="From mobile LED vans and 3D acrylic signage to video production and commercial printing, we deliver complete advertising solutions across all 14 districts of Kerala from our base in Thrissur."
                     image="/led-van-gallery-1.webp"
                     imageAlt="B2P International LED advertising van"

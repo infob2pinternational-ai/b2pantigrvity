@@ -206,7 +206,7 @@ const LedVanAdvertising = () => {
             {/* Hero Section */}
             <PageHero
                 eyebrow="Based in Thrissur · Serving all Kerala"
-                title="Mobile LED van advertising in Kerala & Thrissur"
+                title={<>Mobile LED van advertising in <em>Kerala &amp; Thrissur</em></>}
                 intro="Looking for an LED van on rent near you? Based in Thrissur, B2P International provides high-resolution mobile LED vans for single-day hires, promotional roadshows, and campaigns across all 14 districts in Kerala."
                 image="/led-van-advertising.webp"
                 imageAlt="LED van advertising campaign in a Kerala town street"

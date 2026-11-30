@@ -4,18 +4,34 @@
   --color-brand-primary: #c8432c;
   --color-brand-secondary: #9a2f1d;
   --color-ink: #17140f;
-  --color-paper: #f6f2eb;
-  --font-main: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f5f0e8;
+  --color-gold: #a8875a;
+  --font-main: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", Georgia, serif;
 }
 
-h1, h2, h3, h4 {
+/* Premium serif headings. Unlayered so it overrides weight utilities on headings. */
+h1, h2, h3, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 30, "WONK" 0;
 }
 
-.font-display {
-  font-family: var(--font-display);
+h4 {
+  font-family: var(--font-main);
+  letter-spacing: -0.01em;
+}
+
+h1 em, h2 em, .font-display em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-brand-primary);
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
 }
 
 html {
@@ -25,7 +41,7 @@ html {
 
 body {
   font-family: var(--font-main);
-  background-color: #f6f2eb;
+  background-color: #f5f0e8;
   color: #17140f;
 }
 

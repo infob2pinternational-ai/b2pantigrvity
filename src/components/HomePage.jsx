@@ -97,7 +97,7 @@ const HomePage = () => (
                     <div className="lg:col-span-6">
                         <Eyebrow>Thrissur · Serving all of Kerala since 2012</Eyebrow>
                         <h1 className="font-display mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] font-extrabold tracking-[-0.03em]">
-                            Your ad, driven to the streets your customers use.
+                            Your ad, driven to the streets your <em>customers</em> use.
                         </h1>
                         <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
                             B2P International runs LED van advertising, LED wall rental and walking-screen promotions across Kerala.
@@ -168,7 +168,7 @@ const HomePage = () => (
                     <div className="max-w-2xl">
                         <Eyebrow>What we do</Eyebrow>
                         <h2 className="font-display mt-4 text-4xl md:text-5xl font-extrabold tracking-[-0.02em] leading-[1.05]">
-                            Outdoor advertising that moves, lights up and gets noticed.
+                            Outdoor advertising that <em>moves</em>, lights up and gets noticed.
                         </h2>
                     </div>
                     <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-brand-primary hover:gap-3 transition-all shrink-0">
@@ -211,7 +211,7 @@ const HomePage = () => (
                 <div className="max-w-2xl">
                     <Eyebrow light>How a campaign works</Eyebrow>
                     <h2 className="font-display mt-4 text-4xl md:text-5xl font-extrabold tracking-[-0.02em] leading-[1.05]">
-                        From first call to vans on the road.
+                        From first call to <em>vans on the road</em>.
                     </h2>
                 </div>
                 <ol className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-paper/15 rounded-lg overflow-hidden">
@@ -240,7 +240,7 @@ const HomePage = () => (
                 <div className="lg:col-span-4">
                     <Eyebrow>Why B2P</Eyebrow>
                     <h2 className="font-display mt-4 text-4xl md:text-5xl font-extrabold tracking-[-0.02em] leading-[1.05]">
-                        Built for Kerala roads and Kerala crowds.
+                        Built for Kerala roads and <em>Kerala crowds</em>.
                     </h2>
                     <img src="/led-wall-image2.webp" alt="LED wall set up for an indoor stage event" width="960" height="540" loading="lazy" decoding="async" className="mt-10 hidden lg:block w-full aspect-[4/3] object-cover rounded-lg" />
                 </div>
@@ -260,7 +260,7 @@ const HomePage = () => (
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
                 <Eyebrow>Recent clients</Eyebrow>
                 <h2 className="font-display mt-4 text-4xl md:text-5xl font-extrabold tracking-[-0.02em] leading-[1.05] max-w-2xl">
-                    Campaigns we have run for Kerala brands.
+                    Campaigns we have run for <em>Kerala brands</em>.
                 </h2>
                 <div className="mt-14 grid md:grid-cols-3 gap-6">
                     {campaigns.map((c) => (
@@ -283,7 +283,7 @@ const HomePage = () => (
                 <div className="lg:col-span-5">
                     <Eyebrow>Where we work</Eyebrow>
                     <h2 className="font-display mt-4 text-4xl md:text-5xl font-extrabold tracking-[-0.02em] leading-[1.05]">
-                        Based in Thrissur. On the road across Kerala.
+                        Based in Thrissur. <em>On the road</em> across Kerala.
                     </h2>
                     <p className="mt-6 text-lg leading-relaxed text-ink/70">
                         Our vans and crews run campaigns in all 14 districts, from Kasaragod to Thiruvananthapuram.

@@ -129,7 +129,7 @@ const LedWall = () => {
             {/* Hero Section */}
             <PageHero
                 eyebrow="LED wall & video wall rental"
-                title="LED wall rental in Thrissur & Kerala for stages and events"
+                title={<>LED wall rental in Thrissur &amp; Kerala for <em>stages and events</em></>}
                 intro="B2P International offers LED wall rental and LED video wall hire across Kerala for all types of events. Whether you need an indoor LED wall for a corporate conference or an outdoor LED screen for a stage event, festival, or political gathering, our crew installs and runs it for you."
                 image="/led-wall-2.webp"
                 imageAlt="Outdoor LED wall set up on a stage for an event in Kerala"

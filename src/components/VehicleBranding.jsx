@@ -142,7 +142,7 @@ const VehicleBranding = () => {
                 {/* Hero Section */}
                 <PageHero
                     eyebrow="Vehicle branding Kerala"
-                    title="Turn every vehicle into a moving billboard"
+                    title={<>Turn every vehicle into a <em>moving billboard</em></>}
                     intro="B2P International provides professional vehicle branding and wrap advertising for cars, autos, taxis, and commercial fleets across all 14 districts of Kerala. High-quality vinyl, custom design, and expert installation."
                     image="/vehicle-branding-hero-2.webp"
                     imageAlt="Vehicles being branded with B2P wraps at an installation centre"
