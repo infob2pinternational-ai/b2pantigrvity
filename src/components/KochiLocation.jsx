@@ -125,7 +125,7 @@ const KochiLocation = () => {
               transition={{ delay: 0.2 }}
               className="relative rounded-lg bg-stone-900 p-8 text-white shadow-sm overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full blur-3xl -transtone-y-1/2 transtone-x-1/2 hidden" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 hidden" />
               <h2 className="relative text-2xl font-extrabold mb-4">Why Kochi Matters</h2>
               <p className="relative text-stone-300 leading-relaxed mb-6">
                 Ernakulam district is Kerala's economic powerhouse. Capturing the Kochi audience means reaching a diverse demographic of young IT professionals, established businesses, and high-volume retail shoppers. Relying on just one medium isn't enough; an integrated outdoor and mobile approach ensures saturation.

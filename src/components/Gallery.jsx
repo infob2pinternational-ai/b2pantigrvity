@@ -106,7 +106,7 @@ const Gallery = () => {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <div className="absolute inset-0 mix-blend-overlay opacity-0 group-hover:opacity-60 transition-opacity duration-500 pointer-events-none bg-brand-primary"></div>
-                            <div className="absolute bottom-0 left-0 w-full p-8 transtone-y-8 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                            <div className="absolute bottom-0 left-0 w-full p-8 translate-y-8 opacity-0 group-hover:opacity-100 transition-all duration-500">
                                 <span className="text-xl font-bold text-white tracking-wide">Premium LED Activation</span>
                             </div>
                         </motion.div>
@@ -186,8 +186,8 @@ const Gallery = () => {
                     className="bg-gradient-to-br from-stone-900 to-[#17140f] rounded-lg p-10 md:p-16 text-center text-white relative overflow-hidden shadow-sm"
                 >
                     <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay"></div>
-                    <div className="absolute top-0 right-0 w-96 h-96 bg-brand-primary/20 rounded-full blur-3xl -transtone-y-1/2 transtone-x-1/3 hidden"></div>
-                    <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-secondary/20 rounded-full blur-3xl transtone-y-1/2 -transtone-x-1/3 hidden"></div>
+                    <div className="absolute top-0 right-0 w-96 h-96 bg-brand-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 hidden"></div>
+                    <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-secondary/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 hidden"></div>
                     
                     <div className="relative z-10 max-w-3xl mx-auto">
                         <h2 className="text-3xl md:text-5xl font-extrabold mb-6">Ready to Dominate the Streets?</h2>

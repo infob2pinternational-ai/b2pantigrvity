@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Eye, Lightbulb, Users, Award, ShieldCheck, Globe, Briefcase } from 'lucide-react';
 import Seo from './Seo';
@@ -10,42 +10,6 @@ const ABOUT_DESCRIPTION =
     "Learn about B2P International, Kerala's trusted advertising agency since 2012. Specializing in mobile LED vans, LED walls, outdoor branding, and promotions.";
 
 const About = () => {
-    const [counts, setCounts] = useState({ projects: 0, clients: 0, years: 0 });
-
-    useEffect(() => {
-        let currentProjects = 0;
-        let currentClients = 0;
-        let currentYears = 0;
-
-        const targetProjects = 500;
-        const targetClients = 150;
-        const targetYears = 12; // 2012 to ~2024/2026
-
-        const interval = setInterval(() => {
-            currentProjects += 5;
-            currentClients += 2;
-            currentYears += 1;
-
-            if (currentProjects > targetProjects) currentProjects = targetProjects;
-            if (currentClients > targetClients) currentClients = targetClients;
-            if (currentYears > targetYears) currentYears = targetYears;
-
-            setCounts({
-                projects: currentProjects,
-                clients: currentClients,
-                years: currentYears
-            });
-
-            if (currentProjects === targetProjects && currentClients === targetClients && currentYears === targetYears) {
-                clearInterval(interval);
-            }
-        }, 20);
-
-        return () => {
-            clearInterval(interval);
-        };
-    }, []);
-
     const coreValues = [
         {
             title: "Creativity With Impact",
@@ -110,8 +74,8 @@ const About = () => {
         />
         <section id="about" className="py-24 bg-white relative overflow-hidden">
             {/* Background elements */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl transtone-x-1/3 -transtone-y-1/3 hidden"></div>
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-secondary/5 rounded-full blur-3xl -transtone-x-1/2 transtone-y-1/2 hidden"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3 hidden"></div>
+            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-secondary/5 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2 hidden"></div>
 
             <div className="container mx-auto px-6 max-w-7xl relative z-10">
 
@@ -135,16 +99,16 @@ const About = () => {
 
                         <div className="grid grid-cols-3 gap-8 pt-10 mt-10 border-t border-stone-100">
                             <div>
-                                <h3 className="text-4xl font-extrabold text-brand-primary mb-1">{counts.projects}+</h3>
-                                <p className="text-sm font-medium text-stone-500 uppercase tracking-wider">Successful Advertising Campaigns</p>
+                                <h3 className="text-4xl text-brand-primary mb-1">2012</h3>
+                                <p className="text-sm font-medium text-stone-500 uppercase tracking-wider">Founded in Thrissur</p>
                             </div>
                             <div>
-                                <h3 className="text-4xl font-extrabold text-brand-primary mb-1">{counts.clients}+</h3>
-                                <p className="text-sm font-medium text-stone-500 uppercase tracking-wider">Corporate & Event Clients</p>
+                                <h3 className="text-4xl text-brand-primary mb-1">14</h3>
+                                <p className="text-sm font-medium text-stone-500 uppercase tracking-wider">Kerala districts covered</p>
                             </div>
                             <div>
-                                <h3 className="text-4xl font-extrabold text-brand-primary mb-1">{counts.years}+</h3>
-                                <p className="text-sm font-medium text-stone-500 uppercase tracking-wider">Cities Covered With Mobile LED Advertising</p>
+                                <h3 className="text-4xl text-brand-primary mb-1">1–3</h3>
+                                <p className="text-sm font-medium text-stone-500 uppercase tracking-wider">Sided LED van screens</p>
                             </div>
                         </div>
                     </motion.div>
@@ -181,7 +145,7 @@ const About = () => {
                 {/* 2. Mission & Vision */}
                 <div className="mb-32 relative">
                     {/* Ambient Glowing Orbs Background */}
-                    <div className="absolute top-1/2 left-1/2 -transtone-x-1/2 -transtone-y-1/2 w-[800px] h-[400px] opacity-40 pointer-events-none z-0 hidden md:block">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] opacity-40 pointer-events-none z-0 hidden md:block">
                         <div className="absolute top-0 left-10 w-80 h-80 bg-brand-primary rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-pulse hidden"></div>
                         <div className="absolute top-0 right-10 w-80 h-80 bg-brand-secondary rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-pulse delay-700 hidden"></div>
                         <div className="absolute -bottom-10 left-1/2 w-80 h-80 bg-brand-primary rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-pulse delay-1000 hidden"></div>
@@ -197,7 +161,7 @@ const About = () => {
                             transition={{ duration: 0.7, type: "spring", stiffness: 100 }}
                             className="md:col-span-8 group"
                         >
-                            <div className="h-full bg-white/80 rounded-lg p-10 md:p-14 border border-white transition-all duration-500 relative overflow-hidden">
+                            <div className="h-full bg-white rounded-lg p-10 md:p-14 border border-stone-200 transition-all duration-500 relative overflow-hidden">
                                 {/* Decor */}
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-brand-primary/10 to-transparent rounded-bl-full opacity-50 transition-transform duration-700"></div>
 
@@ -277,19 +241,19 @@ const About = () => {
                         {coreValues.map((value, idx) => {
                             // Assign unique bold colors to each card
                             const bgColors = [
-                                "bg-[#FFEFD5] border-[#FFB649]",
-                                "bg-[#E6F4FF] border-[#66B2FF]",
-                                "bg-[#F3E8FF] border-[#C084FC]"
+                                "bg-white border-stone-200",
+                                "bg-white border-stone-200",
+                                "bg-white border-stone-200"
                             ];
                             const shadowColors = [
-                                "hover:shadow-[-8px_8px_0_0_#FFB649]",
-                                "hover:shadow-[-8px_8px_0_0_#66B2FF]",
-                                "hover:shadow-[-8px_8px_0_0_#C084FC]"
+                                "",
+                                "",
+                                ""
                             ];
                             const iconColors = [
-                                "text-[#F59E0B]",
-                                "text-[#3B82F6]",
-                                "text-[#8B5CF6]"
+                                "text-brand-primary",
+                                "text-brand-primary",
+                                "text-brand-primary"
                             ];
 
                             return (
@@ -299,9 +263,9 @@ const About = () => {
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.1, duration: 0.4 }}
-                                    className={`group rounded-lg p-8 md:p-10 border-2 ${bgColors[idx]} ${shadowColors[idx]} hover:transtone-x-2 transition-all duration-300 flex flex-col relative overflow-hidden`}
+                                    className={`group rounded-lg p-8 md:p-10 border-2 ${bgColors[idx]} ${shadowColors[idx]} hover:translate-x-2 transition-all duration-300 flex flex-col relative overflow-hidden`}
                                 >
-                                    <div className="absolute top-0 right-0 p-4 opacity-10 transform transtone-x-1/4 -transtone-y-1/4 transition-transform duration-700">
+                                    <div className="absolute top-0 right-0 p-4 opacity-10 transform translate-x-1/4 -translate-y-1/4 transition-transform duration-700">
                                         {React.createElement(value.icon, { size: 120 })}
                                     </div>
 
@@ -345,7 +309,7 @@ const About = () => {
                             <div className="absolute bottom-0 left-0 w-32 h-32 bg-brand-secondary/20 rounded-full blur-3xl transition-transform duration-700 hidden"></div>
                             <div className="absolute inset-0 bg-noise-cubes opacity-30"></div>
 
-                            <div className="h-32 w-32 bg-white/40 rounded-lg border border-white/50 shadow-sm flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-500">
+                            <div className="h-32 w-32 bg-white rounded-lg border border-stone-200 shadow-sm flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-500">
                                 <span className="text-5xl font-extrabold text-brand-primary drop-shadow-sm">B2P</span>
                             </div>
                         </div>
@@ -353,7 +317,7 @@ const About = () => {
 
                     <div className="space-y-6 relative z-10">
                         {/* Ambient glow behind list */}
-                        <div className="absolute top-1/2 left-1/2 -transtone-x-1/2 -transtone-y-1/2 w-[120%] h-[120%] bg-brand-primary/5 rounded-full blur-[100px] pointer-events-none -z-10 hidden md:block"></div>
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-brand-primary/5 rounded-full blur-[100px] pointer-events-none -z-10 hidden md:block"></div>
 
                         {whyChooseUs.map((reason, idx) => (
                             <motion.div
@@ -362,7 +326,7 @@ const About = () => {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.2 + (idx * 0.15), duration: 0.6, type: "spring", stiffness: 100 }}
-                                className="group flex flex-col md:flex-row items-center md:items-start gap-6 p-6 rounded-lg bg-white/70 border border-white hover:border-brand-primary/30 hover:-transtone-x-2 transition-all duration-300 text-center md:text-left"
+                                className="group flex flex-col md:flex-row items-center md:items-start gap-6 p-6 rounded-lg bg-white border border-stone-200 hover:border-brand-primary/30 hover:-translate-x-2 transition-all duration-300 text-center md:text-left"
                             >
                                 <div className="w-16 h-16 shrink-0 bg-stone-50 flex items-center justify-center rounded-lg border border-stone-100 group-hover:bg-brand-primary group-hover:text-white group-hover:-rotate-6 transition-all duration-300 shadow-sm text-brand-primary relative overflow-hidden">
                                     <div className="absolute inset-0 bg-white/20 scale-0 transition-transform duration-500 rounded-full"></div>

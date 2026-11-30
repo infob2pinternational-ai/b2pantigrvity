@@ -125,7 +125,7 @@ const KozhikodeLocation = () => {
               transition={{ delay: 0.2 }}
               className="relative rounded-lg bg-stone-900 p-8 text-white shadow-sm overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full blur-3xl -transtone-y-1/2 transtone-x-1/2 hidden" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 hidden" />
               <h2 className="relative text-2xl font-extrabold mb-4">The Kozhikode Advantage</h2>
               <p className="relative text-stone-300 leading-relaxed mb-6">
                 Calicut's unique geography features dense, historic market streets alongside rapidly developing bypass infrastructure. This duality requires an advertising agency that understands how to deploy a mix of hyper-local mobile media and high-visibility static media.

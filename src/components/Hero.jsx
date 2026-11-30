@@ -88,7 +88,7 @@ const Hero = () => {
                             >
                                 <div className="absolute inset-0 w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-brand-primary"></div>
                                 <span className="relative z-10 group-hover:text-white transition-colors duration-300">Start Project</span>
-                                <ArrowRight size={20} className="relative z-10 group-hover:text-white group-hover:transtone-x-1 transition-all duration-300" />
+                                <ArrowRight size={20} className="relative z-10 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
                             </a>
                             <Link
                                 to="/led-van-advertising"
@@ -108,7 +108,7 @@ const Hero = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.5, duration: 1 }}
-                className="absolute bottom-8 left-1/2 -transtone-x-1/2 hidden md:flex flex-col items-center gap-2"
+                className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
             >
                 <a href="#trust" aria-label="Scroll down" className="flex justify-center items-start w-6 h-10 border border-white/30 rounded-full p-1 hover:border-brand-primary transition-colors hover:bg-white/5">
                     <motion.div

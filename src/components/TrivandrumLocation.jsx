@@ -125,7 +125,7 @@ const TrivandrumLocation = () => {
               transition={{ delay: 0.2 }}
               className="relative rounded-lg bg-stone-900 p-8 text-white shadow-sm overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full blur-3xl -transtone-y-1/2 transtone-x-1/2 hidden" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 hidden" />
               <h2 className="relative text-2xl font-extrabold mb-4">The Trivandrum Market</h2>
               <p className="relative text-stone-300 leading-relaxed mb-6">
                 Trivandrum requires a sophisticated advertising approach. The presence of the Secretariat, sprawling IT parks, and major medical institutions means your audience is diverse. An effective strategy here must blend high-visibility transit media with targeted print and outdoor campaigns.

@@ -12,8 +12,8 @@ const seoPoints = [
 const LocalSEO = () => {
     return (
         <section className="py-20 md:py-24 bg-[#17140f] relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[100px] -transtone-y-1/2 pointer-events-none hidden" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-secondary/10 rounded-full blur-[100px] transtone-y-1/2 pointer-events-none hidden" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none hidden" />
+            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-secondary/10 rounded-full blur-[100px] translate-y-1/2 pointer-events-none hidden" />
 
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl relative z-10">
                 <motion.div

@@ -32,7 +32,7 @@ const testimonials = [
 const SocialProof = () => {
     return (
         <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f8fbff_0%,#ffffff_30%,#f8faff_100%)] py-20 md:py-24">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -transtone-x-1/2 rounded-full bg-brand-primary/10 blur-[120px] hidden" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-brand-primary/10 blur-[120px] hidden" />
             <div className="pointer-events-none absolute right-0 top-24 h-[260px] w-[260px] rounded-full bg-brand-secondary/10 blur-[100px] hidden" />
 
             <div className="container relative z-10 mx-auto max-w-7xl px-4 sm:px-6">

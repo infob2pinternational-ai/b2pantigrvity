@@ -206,7 +206,7 @@ const Contact = () => {
                                     <option value="marketing">Exclusive Marketing Campaigns & Implementation</option>
                                     <option value="ai">AI-Driven Social Intelligence & Growth (ASIG)</option>
                                 </select>
-                                <div className="absolute right-6 top-1/2 -transtone-y-1/2 pointer-events-none">
+                                <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
                                     <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </div>
                             </div>
