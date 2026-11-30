@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 const TrustBar = () => {
     // Using all uploaded customer logos
@@ -19,53 +18,26 @@ const TrustBar = () => {
         { id: 13, name: "Tanishq", image: "/tanishq.webp" },
     ];
 
-    // Duplicate list to make infinite scroll completely seamless
-    // Triple it since we only have 5 logos and want to fill wider screens
-    const scrollItems = [...clients, ...clients, ...clients];
-
     return (
-        <section className="py-20 bg-stone-900 border-y border-stone-800 relative z-10 overflow-hidden" id="trust">
-            {/* Subtle Texture */}
-            <div className="absolute inset-0 bg-noise-dots opacity-15"></div>
-
-            <div className="container mx-auto px-6 max-w-7xl relative z-10">
-                <p className="text-center text-sm font-bold tracking-[0.2em] text-stone-400 uppercase mb-12 flex items-center justify-center gap-4">
-                    <span className="w-12 h-px bg-stone-700 hidden md:block"></span>
-                    BRANDS & ORGANIZATIONS WE'VE WORKED WITH
-                    <span className="w-12 h-px bg-stone-700 hidden md:block"></span>
-                </p>
-
-                {/* Scrolling Marquee Container */}
-                <div className="flex overflow-hidden relative w-full max-w-6xl mx-auto">
-                    {/* Left/Right Fade Masks for seamless appearance */}
-                    <div className="absolute top-0 left-0 w-24 md:w-40 h-full bg-gradient-to-r from-stone-900 to-transparent z-10 pointer-events-none"></div>
-                    <div className="absolute top-0 right-0 w-24 md:w-40 h-full bg-gradient-to-l from-stone-900 to-transparent z-10 pointer-events-none"></div>
-
-                    {/* Animated Scroll Track */}
-                    <motion.div
-                        className="flex gap-10 md:gap-16 items-center whitespace-nowrap will-change-transform"
-                        animate={{ x: ["0%", "-33.33%"] }}
-                        transition={{ ease: "linear", duration: 25, repeat: Infinity }}
-                    >
-                        {scrollItems.map((client, index) => (
-                            <div
-                                key={`${client.id}-${index}`}
-                                className="flex items-center justify-center bg-white rounded-lg p-4 md:p-6 transition-all duration-300 cursor-default shrink-0 w-44 md:w-56 h-28 md:h-32 border border-stone-200"
-                            >
-                                <img
-                                    src={client.image}
-                                    alt={`${client.name} logo`}
-                                    loading="lazy"
-                                    decoding="async"
-                                    width="160"
-                                    height="80"
-                                    className="max-w-full max-h-full object-contain"
-                                    title={client.name}
-                                />
-                            </div>
-                        ))}
-                    </motion.div>
-                </div>
+        <section className="bg-white border-b border-ink/10 py-10" id="trust">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+                <p className="text-sm font-medium text-ink/55 text-center lg:text-left">Brands that have advertised with us</p>
+                <ul className="mt-6 grid grid-cols-4 lg:grid-cols-8 gap-x-8 gap-y-8 items-center">
+                    {clients.filter((c) => !['Tata', 'Vasan', 'RBI', 'VSTAR', 'Josco'].includes(c.name)).map((client) => (
+                        <li key={client.id} className="flex justify-center">
+                            <img
+                                src={client.image}
+                                alt={`${client.name} logo`}
+                                loading="lazy"
+                                decoding="async"
+                                width="120"
+                                height="56"
+                                title={client.name}
+                                className="h-12 md:h-14 w-full max-w-[120px] object-contain mix-blend-multiply grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition"
+                            />
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

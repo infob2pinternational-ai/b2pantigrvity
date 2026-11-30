@@ -244,12 +244,12 @@ const KochiLocation = () => {
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="p-6 rounded-lg bg-white/5 border border-white/10">
-                  <p className="text-4xl font-extrabold text-brand-secondary mb-2">500+</p>
-                  <p className="text-sm text-stone-400 font-medium">Campaigns Executed</p>
+                  <p className="text-4xl font-extrabold text-brand-secondary mb-2">2012</p>
+                  <p className="text-sm text-stone-400 font-medium">Running campaigns since</p>
                 </div>
                 <div className="p-6 rounded-lg bg-white/5 border border-white/10">
-                  <p className="text-4xl font-extrabold text-brand-secondary mb-2">1M+</p>
-                  <p className="text-sm text-stone-400 font-medium">Daily Impressions</p>
+                  <p className="text-4xl font-extrabold text-brand-secondary mb-2">14</p>
+                  <p className="text-sm text-stone-400 font-medium">Kerala districts covered</p>
                 </div>
               </div>
             </motion.div>

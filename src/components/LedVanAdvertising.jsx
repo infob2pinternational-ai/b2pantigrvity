@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ChevronDown, CheckCircle2, TrendingUp, MonitorPlay, Users, MapPin, Calculator, ShieldCheck, Target, Check, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -30,6 +30,7 @@ import WhyChooseUs from './WhyChooseUs';
 import LocalSEO from './LocalSEO';
 import TrustBar from './TrustBar';
 import Seo from './Seo';
+import PageHero from './PageHero';
 import { buildBreadcrumbSchema, buildServiceSchema, buildWebPageSchema, buildFaqSchema, localBusinessSchema } from '../lib/seo';
 
 const LED_SERVICE_TITLE = 'LED Van on Rent in Kerala & Thrissur | B2P International';
@@ -80,14 +81,8 @@ const LedVanAdvertising = () => {
             answer: "We accept standard video formats such as MP4, MOV, and AVI. Our technical team assists with aspect ratio formatting and resolution checks to ensure sharp playback on our outdoor screens." 
         },
     ];
-    const [heroImageLoaded, setHeroImageLoaded] = useState(false);
 
 
-    useEffect(() => {
-        const heroImage = new Image();
-        heroImage.src = "/led-van-advertising.png";
-        heroImage.onload = () => setHeroImageLoaded(true);
-    }, []);
 
 
     const benefits = [
@@ -209,72 +204,18 @@ const LedVanAdvertising = () => {
         />
         <div className="bg-stone-50 min-h-screen">
             {/* Hero Section */}
-            <section className="relative pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-48 lg:pb-32 bg-[#17140f] overflow-hidden min-h-[85vh] flex flex-col justify-center">
-                <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
-                    <div className="absolute inset-0 bg-[#17140f]"></div>
-                    <img
-                        src="/led-van-advertising.png"
-                        alt="LED van advertising campaign in Kerala city street"
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${heroImageLoaded ? 'opacity-[0.65]' : 'opacity-0'}`}
-                        loading="eager"
-                        fetchPriority="high"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/40 to-[#17140f]/80"></div>
-                </div>
-                
-                <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-6 sm:mb-8"
-                    >
-                        <Sparkles size={16} className="text-brand-secondary shrink-0" />
-                        <span className="text-xs sm:text-sm font-bold tracking-[0.15em] sm:tracking-[0.2em] text-white uppercase">Based in Thrissur • Serving All Kerala</span>
-                    </motion.div>
-                    
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 }}
-                        className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 sm:mb-8 tracking-tight leading-tight max-w-5xl mx-auto px-2 sm:px-0"
-                    >
-                        Mobile LED Van Advertising in <span className="text-brand-primary">Kerala & Thrissur</span>
-                    </motion.h1>
-                    
-                    <motion.p 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="text-base sm:text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-8 sm:mb-12 leading-relaxed font-light px-2 sm:px-0"
-                    >
-                        Looking for an LED van on rent near you? Based in Thrissur, B2P International provides high-resolution mobile LED vans for single-day hires, promotional roadshows, and campaigns across all 14 districts in Kerala.
-                    </motion.p>
-                    
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="w-full max-w-sm sm:max-w-none mx-auto flex flex-col sm:flex-row gap-3.5 sm:gap-6 justify-center items-stretch sm:items-center px-4 sm:px-0 pb-8 sm:pb-0"
-                    >
-                        <a 
-                            href="https://wa.me/918589909034?text=Hi%20B2P%20International%2C%20I%20came%20from%20the%20LED%20Van%20page%20on%20your%20website%20and%20I%20want%20to%20hire%20an%20LED%20van." 
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-white px-7 py-3.5 sm:px-8 sm:py-4 rounded-full font-bold active:scale-95 transition-all text-base bg-brand-primary"
-                        >
-                            Book an LED Van Today
-                            <ArrowRight size={18} />
-                        </a>
-                        <a 
-                            href="#rental-packages" 
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-3.5 sm:px-8 sm:py-4 font-bold text-white transition-all hover:bg-white/20 hover:border-white/40 active:scale-95 text-base"
-                        >
-                            View Rental Packages
-                            <ChevronDown size={18} />
-                        </a>
-                    </motion.div>
-                </div>
-            </section>
+            <PageHero
+                eyebrow="Based in Thrissur · Serving all Kerala"
+                title="Mobile LED van advertising in Kerala & Thrissur"
+                intro="Looking for an LED van on rent near you? Based in Thrissur, B2P International provides high-resolution mobile LED vans for single-day hires, promotional roadshows, and campaigns across all 14 districts in Kerala."
+                image="/led-van-advertising.webp"
+                imageAlt="LED van advertising campaign in a Kerala town street"
+                imageWidth={1024}
+                imageHeight={1024}
+                caption="Single, double and triple-sided vans"
+                primary={{ label: 'Book an LED van', href: 'https://wa.me/918589909034?text=Hi%20B2P%20International%2C%20I%20came%20from%20the%20LED%20Van%20page%20on%20your%20website%20and%20I%20want%20to%20hire%20an%20LED%20van.' }}
+                secondary={{ label: 'View rental packages', href: '#rental-packages' }}
+            />
             
             <TrustBar />
 

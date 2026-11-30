@@ -189,7 +189,7 @@ const Blog = () => {
                 <h4 class="text-xl font-bold text-stone-900 mb-4 mt-8">Key Benefits of Lookwalker Campaigns</h4>
                 <div class="space-y-4 mb-8">
                     <div>
-                        <strong class="text-stone-900 block mb-1">1. 100% Eye-Level Visibility</strong>
+                        <strong class="text-stone-900 block mb-1">1. Eye-Level Visibility</strong>
                         <p>Because the ad is positioned slightly above the crowd but right at eye level, it creates an immediate visual impact that cannot be ignored.</p>
                     </div>
                     <div>
@@ -262,7 +262,7 @@ const Blog = () => {
                     </div>
                     <div>
                         <strong class="text-stone-900 block mb-1">2. High Engagement with Motion Graphics</strong>
-                        <p>Human eyes are naturally drawn to movement. A bright, high-resolution video playing on a moving van has a 97% recall rate compared to traditional print ads. It doesn’t just show an ad; it creates an experience.</p>
+                        <p>Human eyes are naturally drawn to movement. A bright, high-resolution video playing on a moving van is far more memorable than a traditional print ad. It doesn’t just show an ad; it creates an experience.</p>
                     </div>
                     <div>
                         <strong class="text-stone-900 block mb-1">3. Cost-Effective for Local Brands</strong>

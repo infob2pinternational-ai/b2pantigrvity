@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles, ChevronDown, Car, ShieldCheck, Palette, TrendingU
 import LocalSEO from './LocalSEO';
 import TrustBar from './TrustBar';
 import Seo from './Seo';
+import PageHero from './PageHero';
 import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, buildServiceSchema, localBusinessSchema } from '../lib/seo';
 
 const FaqItem = ({ question, answer }) => {
@@ -31,32 +32,8 @@ const TITLE = 'Vehicle Branding Kerala | Car & Fleet Wrap Advertising | B2P';
 const DESCRIPTION = 'Professional vehicle branding and commercial fleet wraps in Kerala. Turn your cars, autos, and delivery vans into moving billboards with high-grade vinyl wraps.';
 
 const VehicleBranding = () => {
-    const heroImages = [
-        {
-            src: "/vehicle-branding-hero-1.webp",
-            title: "Commercial Fleets, Cars, Autos & Trucks",
-            tag: "Fleet Wrap Advertising"
-        },
-        {
-            src: "/vehicle-branding-hero-2.webp",
-            title: "B2P Professional Installation Center & Design Studio",
-            tag: "Expert Vinyl Installation"
-        },
-        {
-            src: "/vehicle-branding-hero-3.webp",
-            title: "Multi-Vehicle Highway & City Brand Coverage",
-            tag: "Kerala-Wide Reach"
-        }
-    ];
 
-    const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-    React.useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-        }, 4500);
-        return () => clearInterval(interval);
-    }, [heroImages.length]);
 
     const features = [
         {
@@ -163,75 +140,18 @@ const VehicleBranding = () => {
             <div className="bg-stone-50 min-h-screen">
 
                 {/* Hero Section */}
-                <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#17140f] overflow-hidden min-h-[80vh] flex flex-col justify-center">
-                    <div className="absolute inset-0 w-full h-full z-0">
-                        <div className="absolute inset-0 bg-[#17140f]"></div>
-                        {heroImages.map((img, idx) => (
-                            <img
-                                key={img.src}
-                                src={img.src}
-                                alt={`${img.title} - B2P Vehicle Branding Kerala`}
-                                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${idx === currentImageIndex ? 'opacity-[0.70]' : 'opacity-0'}`}
-                                loading={idx === 0 ? "eager" : "lazy"}
-                                fetchPriority={idx === 0 ? "high" : "auto"}
-                                decoding="async"
-                                width="1024"
-                                height="562"
-                            />
-                        ))}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/40 to-[#17140f]/80"></div>
-                    </div>
-
-                    <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-8"
-                        >
-                            <Sparkles size={16} className="text-brand-secondary" />
-                            <span className="text-sm font-bold tracking-[0.2em] text-white uppercase">Vehicle Branding Kerala</span>
-                        </motion.div>
-
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
-                        >
-                            Turn Every <span className="text-brand-primary">Vehicle</span> Into a Moving Billboard
-                        </motion.h1>
-
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
-                        >
-                            B2P International provides professional vehicle branding and wrap advertising for cars, autos, taxis, and commercial fleets across all 14 districts of Kerala. High-quality vinyl, custom design, and expert installation.
-                        </motion.p>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 }}
-                            className="flex flex-col sm:flex-row gap-6 justify-center"
-                        >
-                            <a
-                                href="/#contact"
-                                className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary"
-                            >
-                                Get a Free Quote
-                                <ArrowRight size={20} />
-                            </a>
-                            <a
-                                href="/services"
-                                className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300"
-                            >
-                                View Our Services
-                            </a>
-                        </motion.div>
-                    </div>
-                </section>
+                <PageHero
+                    eyebrow="Vehicle branding Kerala"
+                    title="Turn every vehicle into a moving billboard"
+                    intro="B2P International provides professional vehicle branding and wrap advertising for cars, autos, taxis, and commercial fleets across all 14 districts of Kerala. High-quality vinyl, custom design, and expert installation."
+                    image="/vehicle-branding-hero-2.webp"
+                    imageAlt="Vehicles being branded with B2P wraps at an installation centre"
+                    imageWidth={1024}
+                    imageHeight={558}
+                    caption="Cars, autos, taxis and fleets"
+                    primary={{ label: 'Get a free quote', href: '/#contact' }}
+                    secondary={{ label: 'View our services', href: '/services' }}
+                />
 
                 <TrustBar />
 

@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ChevronDown, MonitorPlay, Sun, Maximize, Wrench, MapPin, ExternalLink } from 'lucide-react';
 import LocalSEO from './LocalSEO';
 import TrustBar from './TrustBar';
 import Seo from './Seo';
+import PageHero from './PageHero';
 import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, localBusinessSchema } from '../lib/seo';
 
 const FaqItem = ({ question, answer }) => {
@@ -32,24 +33,9 @@ const FaqItem = ({ question, answer }) => {
 const TITLE = 'LED Wall Rental Thrissur & Kerala | Event LED Screens | B2P';
 const DESCRIPTION = 'Professional LED wall rental in Thrissur and Kerala. We provide indoor and outdoor LED screens for events, stage shows, concerts, and corporate displays.';
 
-const bgImages = [
-    "/led-wall-1.webp",
-    "/led-wall-2.webp",
-    "/led-wall-3.webp"
-];
-
 const LedWall = () => {
-    const [currentBgIndex, setCurrentBgIndex] = useState(0);
 
 
-    useEffect(() => {
-        // Rotate images every 4 seconds
-        const interval = setInterval(() => {
-            setCurrentBgIndex((prev) => (prev + 1) % bgImages.length);
-        }, 4000);
-
-        return () => clearInterval(interval);
-    }, []);
 
     const reasons = [
         {
@@ -141,69 +127,18 @@ const LedWall = () => {
         />
         <div className="bg-stone-50 min-h-screen">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#17140f] overflow-hidden min-h-[80vh] flex flex-col justify-center">
-                <div className="absolute inset-0 w-full h-full z-0">
-                    <div className="absolute inset-0 bg-[#17140f]"></div>
-                    {bgImages.map((src, index) => (
-                        <img
-                            key={src}
-                            src={src}
-                            alt={`LED Wall Rental in Kerala ${index + 1}`}
-                            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${currentBgIndex === index ? 'opacity-[0.70]' : 'opacity-0'}`}
-                            loading={index === 0 ? "eager" : "lazy"}
-                            fetchPriority={index === 0 ? "high" : "auto"}
-                            decoding="async"
-                            width="1024"
-                            height="682"
-                        />
-                    ))}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/40 to-[#17140f]/80"></div>
-                </div>
-                
-                <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-8"
-                    >
-                        <Sparkles size={16} className="text-brand-secondary" />
-                        <span className="text-sm font-bold tracking-[0.2em] text-white uppercase">LED Wall & Video Wall Rental</span>
-                    </motion.div>
-                    
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 }}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
-                    >
-                        <span className="text-brand-primary">LED Wall Rental in Thrissur & Kerala</span> <br /> Professional Event LED Screens
-                    </motion.h1>
-                    
-                    <motion.p 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
-                    >
-                        B2P International offers LED wall rental and LED video wall hire across Kerala for all types of events. Whether you need an indoor LED wall for a corporate conference or an outdoor LED screen for a stage event, festival, or political gathering, we have the right solution for you. Our LED display walls deliver sharp, vibrant visuals that captivate audiences even in bright daylight.
-                    </motion.p>
-                    
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="flex flex-col sm:flex-row gap-6 justify-center"
-                    >
-                        <a href="/#contact" className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary">
-                            Get a Free Quote
-                            <ArrowRight size={20} />
-                        </a>
-                        <a href="/services" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
-                            View Our Services
-                        </a>
-                    </motion.div>
-                </div>
-            </section>
+            <PageHero
+                eyebrow="LED wall & video wall rental"
+                title="LED wall rental in Thrissur & Kerala for stages and events"
+                intro="B2P International offers LED wall rental and LED video wall hire across Kerala for all types of events. Whether you need an indoor LED wall for a corporate conference or an outdoor LED screen for a stage event, festival, or political gathering, our crew installs and runs it for you."
+                image="/led-wall-2.webp"
+                imageAlt="Outdoor LED wall set up on a stage for an event in Kerala"
+                imageWidth={1024}
+                imageHeight={576}
+                caption="Indoor and outdoor LED screens"
+                primary={{ label: 'Get a free quote', href: '/#contact' }}
+                secondary={{ label: 'View our services', href: '/services' }}
+            />
             
             <TrustBar />
             

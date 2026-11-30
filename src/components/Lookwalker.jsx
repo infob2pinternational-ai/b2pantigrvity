@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ChevronDown, Eye, Sun, MapPin, DollarSign } from 'lucide-react';
 import LocalSEO from './LocalSEO';
 import TrustBar from './TrustBar';
 import Seo from './Seo';
+import PageHero from './PageHero';
 import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, localBusinessSchema } from '../lib/seo';
 
 const FaqItem = ({ question, answer }) => {
@@ -33,13 +34,7 @@ const TITLE = 'Lookwalker Advertising Kerala | LED iWalker on Rent | B2P';
 const DESCRIPTION = 'Hire LED lookwalkers & iWalkers across Kerala. Eye-level human billboards for mall activations, store openings, and street promotions in Thrissur & Kochi.';
 
 const Lookwalker = () => {
-    const [heroImageLoaded, setHeroImageLoaded] = useState(false);
 
-    useEffect(() => {
-        const heroImage = new Image();
-        heroImage.src = "/lookwalker-gallery-1.webp";
-        heroImage.onload = () => setHeroImageLoaded(true);
-    }, []);
 
     const reasons = [
         {
@@ -130,68 +125,18 @@ const Lookwalker = () => {
         />
         <div className="bg-stone-50 min-h-screen">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#17140f] overflow-hidden min-h-[80vh] flex flex-col justify-center">
-                <div className="absolute inset-0 w-full h-full z-0">
-                    <div className="absolute inset-0 bg-[#17140f]"></div>
-                    <img
-                        src="/lookwalker-gallery-1.webp"
-                        alt="Lookwalker advertising campaign"
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${heroImageLoaded ? 'opacity-[0.65]' : 'opacity-0'}`}
-                        loading="eager"
-                        fetchPriority="high"
-                        decoding="async"
-                        width="1200"
-                        height="600"
-                        onLoad={() => setHeroImageLoaded(true)}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-transparent to-[#17140f]/60"></div>
-                    <div className="absolute inset-0 bg-[#17140f]/40 mix-blend-overlay"></div>
-                </div>
-                
-                <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-8"
-                    >
-                        <Sparkles size={16} className="text-brand-secondary" />
-                        <span className="text-sm font-bold tracking-[0.2em] text-white uppercase">Mobile Brand Activation</span>
-                    </motion.div>
-                    
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 }}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
-                    >
-                        <span className="text-brand-primary">Lookwalker Advertising</span> in Kerala That Puts Your Brand Face to Face With Customers
-                    </motion.h1>
-                    
-                    <motion.p 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
-                    >
-                        Our LED lookwalkers (also called iWalkers or walking billboards) take your brand directly to the streets, malls, and markets of Kerala — creating real engagement with real people at eye level. For businesses looking for lookwalker advertising in Thrissur and across Kerala, B2P International delivers trained promoters and bright LED displays that are impossible to ignore.
-                    </motion.p>
-                    
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="flex flex-col sm:flex-row gap-6 justify-center"
-                    >
-                        <a href="/#contact" className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary">
-                            Book Lookwalkers Now
-                            <ArrowRight size={20} />
-                        </a>
-                        <a href="/services" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
-                            View Our Services
-                        </a>
-                    </motion.div>
-                </div>
-            </section>
+            <PageHero
+                eyebrow="Mobile brand activation"
+                title="Lookwalker advertising in Kerala that meets customers face to face"
+                intro="Our LED lookwalkers (also called iWalkers or walking billboards) take your brand directly to the streets, malls, and markets of Kerala, creating real engagement with people at eye level. B2P International provides trained promoters and bright LED displays across Thrissur and the rest of Kerala."
+                image="/lookwalker-hero.webp"
+                imageAlt="Lookwalker promoters carrying LED screens through a busy street"
+                imageWidth={1024}
+                imageHeight={1024}
+                caption="Trained promoters with LED screens"
+                primary={{ label: 'Book lookwalkers', href: '/#contact' }}
+                secondary={{ label: 'View our services', href: '/services' }}
+            />
             
             <TrustBar />
             
