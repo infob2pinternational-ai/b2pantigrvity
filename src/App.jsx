@@ -1,13 +1,9 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import HomePage from './components/HomePage';
 import HomeSeo from './components/HomeSeo';
-import TrustBar from './components/TrustBar';
-import SocialProof from './components/SocialProof';
 import FloatButtons from './components/FloatButtons';
-import WhyChooseUs from './components/WhyChooseUs';
-import LocalSEO from './components/LocalSEO';
 import { pageLoaders } from './pageLoaders';
 
 const Contact = lazy(() => import('./components/Contact'));
@@ -63,11 +59,7 @@ const DeferredSection = ({ children, height }) => {
 const Home = () => (
   <>
     <HomeSeo />
-    <Hero />
-    <TrustBar />
-    <WhyChooseUs />
-    <SocialProof />
-    <LocalSEO />
+    <HomePage />
   </>
 );
 
@@ -87,7 +79,7 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
   return (
     <Router {...routerProps}>
       <ScrollToTop />
-      <div className="font-outfit text-slate-900 bg-slate-50 antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen">
+      <div className="text-ink bg-paper antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen">
         <Navbar />
 
         <main className="flex-grow flex flex-col">

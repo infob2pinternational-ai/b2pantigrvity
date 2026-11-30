@@ -8,7 +8,7 @@ const Contact = () => {
     const mapEmbedUrl = "https://www.google.com/maps?q=B2P%20International,%2010.5526103,76.1577759&z=17&output=embed";
     const mapDirectionsUrl = "https://www.google.com/maps/place/B2P+International/@10.5526103,76.1577759,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba7ed9e0cd49fcd:0xc11fbcc27327b5c0!8m2!3d10.5526103!4d76.1577759!16s%2Fg%2F11f66qsbkt?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D";
     const [btnText, setBtnText] = useState("Send Message");
-    const [btnColor, setBtnColor] = useState("bg-gradient-to-r from-brand-primary to-brand-secondary");
+    const [btnColor, setBtnColor] = useState("bg-brand-primary hover:bg-brand-secondary");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleSubmit = async (e) => {
@@ -50,13 +50,13 @@ const Contact = () => {
 
             setTimeout(() => {
                 setBtnText("Send Message");
-                setBtnColor("bg-gradient-to-r from-brand-primary to-brand-secondary");
+                setBtnColor("bg-brand-primary hover:bg-brand-secondary");
             }, 3000);
         }
     };
 
     return (
-        <section id="contact" className="py-20 md:py-24 bg-slate-50 relative">
+        <section id="contact" className="py-20 md:py-28 bg-white border-t border-ink/10 relative">
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
 
@@ -66,7 +66,7 @@ const Contact = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-6">Get In <span className="text-brand-primary">Touch</span></h2>
+                        <h2 className="font-display text-4xl md:text-5xl font-extrabold tracking-[-0.02em] text-ink mb-6">Get In <span className="text-brand-primary">Touch</span></h2>
                         <p className="text-base sm:text-lg text-slate-600 mb-10 md:mb-12">
                             Ready to promote your brand with LED Van Advertising or LED Wall Displays? Contact our team today to discuss your advertising campaign and discover how our mobile LED advertising solutions can help your business reach thousands of potential customers.
                         </p>
@@ -115,10 +115,9 @@ const Contact = () => {
                             </div>
                         </div>
 
-                        <div className="mt-12 overflow-hidden rounded-[2rem] border border-slate-200 bg-[#071120] shadow-[0_20px_60px_rgba(15,23,42,0.18)]">
+                        <div className="mt-12 overflow-hidden rounded-lg bg-ink">
                             <div className="relative overflow-hidden px-6 py-6 md:px-8 md:py-7">
-                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.35),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.25),transparent_30%)]" />
-                                <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+                                                                <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                                     <div>
                                         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-slate-300">
                                             <MapPin size={14} className="text-brand-primary" />
@@ -142,7 +141,7 @@ const Contact = () => {
 
                             <div className="relative p-4 md:p-5">
                                 <div className="mb-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-                                    <div className="rounded-3xl border border-slate-200 bg-white/95 p-5 shadow-2xl backdrop-blur">
+                                    <div className="rounded-md bg-paper p-5">
                                         <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-primary">Thrissur Office</p>
                                         <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-900">
                                             {mapAddress}
@@ -163,7 +162,7 @@ const Contact = () => {
                                     </div>
                                 </div>
 
-                                <div className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                                <div className="overflow-hidden rounded-md bg-ink">
                                     <div className="h-[320px] md:h-[380px] bg-slate-100">
                                         <iframe
                                             title="B2P International office location"
@@ -183,24 +182,24 @@ const Contact = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-100 shadow-xl shadow-slate-200/50"
+                        className="bg-paper rounded-lg p-6 sm:p-8 md:p-10 border border-ink/10"
                     >
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div className="relative group">
-                                <input type="text" id="name" name="name" required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
-                                <label htmlFor="name" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Name</label>
+                                <input type="text" id="name" name="name" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
+                                <label htmlFor="name" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Name</label>
                             </div>
 
                             <div className="relative group">
-                                <input type="email" id="email" name="email" required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
-                                <label htmlFor="email" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Email</label>
+                                <input type="email" id="email" name="email" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
+                                <label htmlFor="email" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Email</label>
                             </div>
 
                             <div className="relative group">
                                 <label htmlFor="service" className="mb-2 block text-sm font-semibold text-slate-700">
                                     Select a Service
                                 </label>
-                                <select id="service" name="service" required defaultValue="" className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-600 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors appearance-none">
+                                <select id="service" name="service" required defaultValue="" className="w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-600 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors appearance-none">
                                     <option value="" disabled>Select a Service</option>
                                     <option value="led">LED Van Services</option>
                                     <option value="led-wall">LED Wall & Stage Rental</option>
@@ -213,11 +212,11 @@ const Contact = () => {
                             </div>
 
                             <div className="relative group">
-                                <textarea id="message" name="message" rows="4" required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors resize-none" placeholder=" "></textarea>
-                                <label htmlFor="message" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Message</label>
+                                <textarea id="message" name="message" rows="4" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors resize-none" placeholder=" "></textarea>
+                                <label htmlFor="message" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Message</label>
                             </div>
 
-                            <button type="submit" disabled={isSubmitting} className={`w-full py-4 rounded-xl text-white font-bold text-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-80 ${btnColor}`}>
+                            <button type="submit" disabled={isSubmitting} className={`w-full py-4 rounded-md text-white font-semibold text-lg transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-80 ${btnColor}`}>
                                 {btnText}
                             </button>
 

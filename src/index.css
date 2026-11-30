@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-primary: #2563eb;
-  --color-brand-secondary: #7c3aed;
-  --font-main: "Outfit", sans-serif;
+  --color-brand-primary: #c8432c;
+  --color-brand-secondary: #9a2f1d;
+  --color-ink: #17140f;
+  --color-paper: #f6f2eb;
+  --font-main: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -13,8 +16,8 @@ html {
 
 body {
   font-family: var(--font-main);
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #f6f2eb;
+  color: #17140f;
 }
 
 @keyframes heroFloat {
