@@ -9,6 +9,15 @@
   --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
@@ -99,6 +108,6 @@ body {
 /* Base custom utilities */
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-br from-brand-primary to-brand-secondary;
+    @apply text-brand-primary;
   }
 }

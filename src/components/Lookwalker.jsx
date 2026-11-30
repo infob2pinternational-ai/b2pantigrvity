@@ -9,19 +9,19 @@ import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, localBusines
 const FaqItem = ({ question, answer }) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
-        <div className="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+        <div className="border border-stone-200 rounded-lg bg-white overflow-hidden">
             <button 
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none"
             >
-                <span className="font-bold text-slate-900">{question}</span>
-                <ChevronDown className={`text-slate-400 transform transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} size={20} />
+                <span className="font-bold text-stone-900">{question}</span>
+                <ChevronDown className={`text-stone-400 transform transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} size={20} />
             </button>
             <div 
                 className={`transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
             >
                 <div 
-                    className="px-6 pb-4 text-slate-600 leading-relaxed"
+                    className="px-6 pb-4 text-stone-600 leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: answer }}
                 ></div>
             </div>
@@ -71,7 +71,7 @@ const Lookwalker = () => {
         },
         {
             question: "What is the lookwalker advertising price per day in Kerala?",
-            answer: "Lookwalker advertising cost in Kerala depends on the number of promoters deployed, the campaign duration, and the location. We offer flexible pricing for single-day campaigns and multi-day activations. Contact B2P International for a customised quote for your campaign."
+            answer: "Lookwalker advertising cost in Kerala depends on the number of promoters deployed, campaign duration, and location. We offer flexible pricing for single-day campaigns multi-day activations. Contact B2P International a customised quote your campaign."
         },
         {
             question: "What is the difference between a lookwalker and an iWalker?",
@@ -128,11 +128,11 @@ const Lookwalker = () => {
                 ]),
             ]}
         />
-        <div className="bg-slate-50 min-h-screen">
+        <div className="bg-stone-50 min-h-screen">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#050914] overflow-hidden min-h-[80vh] flex flex-col justify-center">
+            <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#17140f] overflow-hidden min-h-[80vh] flex flex-col justify-center">
                 <div className="absolute inset-0 w-full h-full z-0">
-                    <div className="absolute inset-0 bg-[#050914]"></div>
+                    <div className="absolute inset-0 bg-[#17140f]"></div>
                     <img
                         src="/lookwalker-gallery-1.webp"
                         alt="Lookwalker advertising campaign"
@@ -144,15 +144,15 @@ const Lookwalker = () => {
                         height="600"
                         onLoad={() => setHeroImageLoaded(true)}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-transparent to-[#050914]/60"></div>
-                    <div className="absolute inset-0 bg-[#050914]/40 mix-blend-overlay"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-transparent to-[#17140f]/60"></div>
+                    <div className="absolute inset-0 bg-[#17140f]/40 mix-blend-overlay"></div>
                 </div>
                 
                 <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 backdrop-blur-md mb-8"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-8"
                     >
                         <Sparkles size={16} className="text-brand-secondary" />
                         <span className="text-sm font-bold tracking-[0.2em] text-white uppercase">Mobile Brand Activation</span>
@@ -162,16 +162,16 @@ const Lookwalker = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
+                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
                     >
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Lookwalker Advertising</span> in Kerala That Puts Your Brand Face to Face With Customers
+                        <span className="text-brand-primary">Lookwalker Advertising</span> in Kerala That Puts Your Brand Face to Face With Customers
                     </motion.h1>
                     
                     <motion.p 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="text-lg md:text-2xl text-slate-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
+                        className="text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
                     >
                         Our LED lookwalkers (also called iWalkers or walking billboards) take your brand directly to the streets, malls, and markets of Kerala — creating real engagement with real people at eye level. For businesses looking for lookwalker advertising in Thrissur and across Kerala, B2P International delivers trained promoters and bright LED displays that are impossible to ignore.
                     </motion.p>
@@ -182,11 +182,11 @@ const Lookwalker = () => {
                         transition={{ delay: 0.3 }}
                         className="flex flex-col sm:flex-row gap-6 justify-center"
                     >
-                        <a href="/#contact" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300">
+                        <a href="/#contact" className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary">
                             Book Lookwalkers Now
                             <ArrowRight size={20} />
                         </a>
-                        <a href="/services" className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
+                        <a href="/services" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
                             View Our Services
                         </a>
                     </motion.div>
@@ -196,7 +196,7 @@ const Lookwalker = () => {
             <TrustBar />
             
             {/* What is a Lookwalker Section */}
-            <section className="py-20 bg-white border-b border-slate-100">
+            <section className="py-20 bg-white border-b border-stone-100">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <motion.div
@@ -205,8 +205,8 @@ const Lookwalker = () => {
                             viewport={{ once: true }}
                             className="order-2 lg:order-1"
                         >
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">What is a Lookwalker?</h2>
-                            <div className="text-lg text-slate-600 leading-relaxed space-y-6 text-left">
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6">What is a Lookwalker?</h2>
+                            <div className="text-lg text-stone-600 leading-relaxed space-y-6 text-left">
                                 <p>
                                     A lookwalker (also called an iWalker, walking billboard, or human billboard) is a wearable LED advertising board carried by a trained brand promoter. The promoter walks through busy, high-footfall areas displaying your brand's visuals, videos, or promotional content on a bright LED screen visible from a distance.
                                 </p>
@@ -225,7 +225,7 @@ const Lookwalker = () => {
                             viewport={{ once: true }}
                             className="order-1 lg:order-2 relative"
                         >
-                            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border border-slate-100 bg-slate-50">
+                            <div className="relative rounded-lg overflow-hidden shadow-sm border border-stone-100 bg-stone-50">
                                 <img 
                                     src="/lookwalker-demo.webp" 
                                     alt="Lookwalker advertising unit demonstration" 
@@ -233,9 +233,9 @@ const Lookwalker = () => {
                                     decoding="async"
                                     width="1024"
                                     height="1536"
-                                    className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700" 
+                                    className="w-full h-auto object-cover transform transition-transform duration-700" 
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent pointer-events-none"></div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-stone-900/30 to-transparent pointer-events-none"></div>
                             </div>
                         </motion.div>
                     </div>
@@ -243,7 +243,7 @@ const Lookwalker = () => {
             </section>
 
             {/* Feature Cards Section */}
-            <section className="py-24 bg-slate-50 border-b border-slate-200">
+            <section className="py-24 bg-stone-50 border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                         {reasons.map((reason, idx) => (
@@ -253,13 +253,13 @@ const Lookwalker = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="p-8 rounded-3xl bg-white border border-slate-100 hover:border-brand-primary/30 hover:shadow-xl transition-all duration-300 group shadow-sm"
+                                className="p-8 rounded-lg bg-white border border-stone-100 hover:border-brand-primary/30 hover:shadow-sm transition-all duration-300 group shadow-sm"
                             >
-                                <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 shadow-sm group-hover:-translate-y-2 transition-transform duration-300">
+                                <div className="w-16 h-16 rounded-lg bg-stone-50 flex items-center justify-center mb-6 shadow-sm transition-transform duration-300">
                                     {reason.icon}
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900 mb-4">{reason.title}</h3>
-                                <p className="text-slate-600 leading-relaxed font-light">{reason.desc}</p>
+                                <h3 className="text-xl font-bold text-stone-900 mb-4">{reason.title}</h3>
+                                <p className="text-stone-600 leading-relaxed font-light">{reason.desc}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -267,7 +267,7 @@ const Lookwalker = () => {
             </section>
 
             {/* Where We Deploy Section */}
-            <section className="py-20 bg-white border-b border-slate-100">
+            <section className="py-20 bg-white border-b border-stone-100">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="max-w-4xl mx-auto text-center">
                         <motion.div
@@ -275,10 +275,10 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                         >
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-8">Where We Deploy Lookwalkers in Kerala</h2>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-8">Where We Deploy Lookwalkers in Kerala</h2>
                             <div className="flex flex-wrap justify-center gap-4">
                                 {["Shopping malls", "Busy junctions", "Market areas", "Trade fairs and exhibitions", "Store launches and openings", "Bus stops", "Residential areas", "Election campaign zones", "Festivals and public gatherings", "Corporate events"].map((tag, idx) => (
-                                    <span key={idx} className="px-6 py-3 bg-slate-50 border border-slate-200 rounded-full text-slate-700 font-medium hover:bg-brand-primary/10 hover:border-brand-primary/30 transition-colors">
+                                    <span key={idx} className="px-6 py-3 bg-stone-50 border border-stone-200 rounded-full text-stone-700 font-medium hover:bg-brand-primary/10 hover:border-brand-primary/30 transition-colors">
                                         {tag}
                                     </span>
                                 ))}
@@ -289,18 +289,18 @@ const Lookwalker = () => {
             </section>
 
             {/* Campaign Gallery Section */}
-            <section className="py-20 bg-slate-50 border-b border-slate-200">
+            <section className="py-20 bg-stone-50 border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="text-center mb-12">
                         <motion.h2 
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="text-3xl md:text-4xl font-black text-slate-900 mb-6"
+                            className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6"
                         >
                             Our Lookwalker Campaigns
                         </motion.h2>
-                        <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                        <p className="text-lg text-stone-600 max-w-2xl mx-auto">
                             See how our lookwalker advertising units perform in crowded spaces, malls, and public events across Kerala.
                         </p>
                     </div>
@@ -310,7 +310,7 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="rounded-3xl overflow-hidden shadow-lg border border-slate-200 group"
+                            className="rounded-lg overflow-hidden shadow-lg border border-stone-200 group"
                         >
                             <div className="aspect-[4/5] relative overflow-hidden">
                                 <img 
@@ -320,7 +320,7 @@ const Lookwalker = () => {
                                     decoding="async"
                                     width="1200"
                                     height="600"
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    className="w-full h-full object-cover transition-transform duration-500"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                                     <div className="p-6">
@@ -334,7 +334,7 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 }}
-                            className="rounded-3xl overflow-hidden shadow-lg border border-slate-200 group"
+                            className="rounded-lg overflow-hidden shadow-lg border border-stone-200 group"
                         >
                             <div className="aspect-[4/5] relative overflow-hidden">
                                 <img 
@@ -344,7 +344,7 @@ const Lookwalker = () => {
                                     decoding="async"
                                     width="1200"
                                     height="600"
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    className="w-full h-full object-cover transition-transform duration-500"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                                     <div className="p-6">
@@ -358,7 +358,7 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 }}
-                            className="rounded-3xl overflow-hidden shadow-lg border border-slate-200 group"
+                            className="rounded-lg overflow-hidden shadow-lg border border-stone-200 group"
                         >
                             <div className="aspect-[4/5] relative overflow-hidden">
                                 <img 
@@ -368,7 +368,7 @@ const Lookwalker = () => {
                                     decoding="async"
                                     width="696"
                                     height="522"
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    className="w-full h-full object-cover transition-transform duration-500"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                                     <div className="p-6">
@@ -382,7 +382,7 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.4 }}
-                            className="rounded-3xl overflow-hidden shadow-lg border border-slate-200 group"
+                            className="rounded-lg overflow-hidden shadow-lg border border-stone-200 group"
                         >
                             <div className="aspect-[4/5] relative overflow-hidden">
                                 <img 
@@ -392,7 +392,7 @@ const Lookwalker = () => {
                                     decoding="async"
                                     width="1024"
                                     height="585"
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    className="w-full h-full object-cover transition-transform duration-500"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                                     <div className="p-6">
@@ -406,17 +406,17 @@ const Lookwalker = () => {
             </section>
 
             {/* Use Cases Section */}
-            <section className="py-20 bg-white border-b border-slate-200">
+            <section className="py-20 bg-white border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <motion.div 
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Product Launches & Store Openings</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Product Launches & Store Openings</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 A lookwalker team is one of the most effective tools for generating buzz on launch day. Deploy a group of LED lookwalkers around your launch venue or in nearby high-footfall areas to build awareness, attract footfall, and create the kind of street-level excitement that no hoarding can deliver. Ideal for FMCG brands, retail stores, restaurants, and new business openings across Kerala.
                             </p>
                         </motion.div>
@@ -425,10 +425,10 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Mall & Retail Activations</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Mall & Retail Activations</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 Our lookwalkers are perfectly suited for in-mall brand activations in Thrissur, Kochi, and beyond. Walking through mall corridors and food courts, our trained promoters attract shoppers' attention, engage them directly, and direct them to your store or stall — increasing footfall and driving in-store conversions in a way static signage simply cannot.
                             </p>
                         </motion.div>
@@ -437,10 +437,10 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Election & Political Campaigns</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Election & Political Campaigns</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 Lookwalker advertising is growing fast as a campaign tool in Kerala elections. Deploy a team of lookwalkers carrying your candidate's image and message in busy voter areas, market zones, and residential streets to maximise visibility in the final days of your campaign. Highly effective at ward level and constituency level across all districts.
                             </p>
                         </motion.div>
@@ -449,10 +449,10 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Sales, Offers & Store Promotions</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Sales, Offers & Store Promotions</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 Running a sale or a limited-time offer? A lookwalker team deployed near your store or in the surrounding market area is an instant, affordable way to spread the word and drive customers through your door. Perfect for Onam sales, clearance events, new menu launches, and festive promotions across Kerala.
                             </p>
                         </motion.div>
@@ -461,7 +461,7 @@ const Lookwalker = () => {
             </section>
 
             {/* Coverage Area Section */}
-            <section className="py-20 bg-slate-50 border-b border-slate-100">
+            <section className="py-20 bg-stone-50 border-b border-stone-100">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="max-w-4xl mx-auto text-center">
                         <motion.div
@@ -469,8 +469,8 @@ const Lookwalker = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                         >
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">Lookwalker Advertising Across Kerala</h2>
-                            <p className="text-lg text-slate-600 leading-relaxed text-left md:text-center">
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6">Lookwalker Advertising Across Kerala</h2>
+                            <p className="text-lg text-stone-600 leading-relaxed text-left md:text-center">
                                 We provide lookwalker advertising in Thrissur, Kochi, Palakkad, Kozhikode, Malappuram, Ernakulam, Kannur, Kollam, Kottayam, Thiruvananthapuram, and all major towns across Kerala. We deploy single lookwalkers for small local campaigns and full teams of 10+ for large-scale brand activations and political campaigns. Contact us to plan your campaign.
                             </p>
                         </motion.div>
@@ -479,10 +479,10 @@ const Lookwalker = () => {
             </section>
 
             {/* FAQ Section */}
-            <section className="py-20 bg-white border-b border-slate-200">
+            <section className="py-20 bg-white border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-3xl">
                     <div className="text-center mb-12">
-                        <h2 className="text-3xl md:text-4xl font-black text-slate-900">Frequently Asked Questions</h2>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900">Frequently Asked Questions</h2>
                     </div>
                     <div className="space-y-4">
                         {faqItems.map((item, idx) => (
@@ -493,17 +493,17 @@ const Lookwalker = () => {
             </section>
 
             {/* Closing CTA */}
-            <section className="py-20 bg-[#050914] text-center">
+            <section className="py-20 bg-[#17140f] text-center">
                 <div className="container mx-auto px-6 max-w-3xl relative z-10">
-                    <h2 className="text-3xl md:text-4xl font-black text-white mb-6">Ready to Put Your Brand on the Move?</h2>
-                    <p className="text-lg text-slate-300 mb-10 leading-relaxed">
+                    <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">Ready to Put Your Brand on the Move?</h2>
+                    <p className="text-lg text-stone-300 mb-10 leading-relaxed">
                         Contact B2P International today to book lookwalker advertising in Thrissur, Kochi, or anywhere across Kerala. WhatsApp us for instant pricing or call our Thrissur office to plan your campaign.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                        <a href="https://wa.me/918589909034" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300">
+                        <a href="https://wa.me/918589909034" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary">
                             WhatsApp Us Now
                         </a>
-                        <a href="tel:+918589909034" className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
+                        <a href="tel:+918589909034" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
                             Call Now
                         </a>
                     </div>

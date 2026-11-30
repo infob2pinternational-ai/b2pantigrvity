@@ -8,7 +8,7 @@ const FloatButtons = () => {
                 {/* Call Now Button */}
                 <a
                     href="tel:+918589909034"
-                    className="fixed bottom-[70px] md:bottom-[106px] right-3 sm:right-5 md:right-8 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-brand-primary text-white rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(37,99,235,0.45)] hover:-translate-y-1 hover:scale-110 active:scale-95 transition-all duration-300 touch-manipulation"
+                    className="fixed bottom-[70px] md:bottom-[106px] right-3 sm:right-5 md:right-8 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-brand-primary text-white rounded-full flex items-center justify-center active:scale-95 transition-all duration-300 touch-manipulation"
                     title="Call Now: +91 85899 09034"
                     aria-label="Call B2P International now"
                 >
@@ -20,7 +20,7 @@ const FloatButtons = () => {
                     href="https://wa.me/918589909034?text=Hi%20B2P%20International%2C%20I%20came%20from%20your%20website%20and%20I%20have%20an%20inquiry."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="fixed bottom-3 sm:bottom-4 md:bottom-8 right-3 sm:right-5 md:right-8 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-[#25d366] text-white rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(37,211,102,0.45)] hover:-translate-y-1 hover:scale-110 active:scale-95 transition-all duration-300 touch-manipulation"
+                    className="fixed bottom-3 sm:bottom-4 md:bottom-8 right-3 sm:right-5 md:right-8 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-[#25d366] text-white rounded-full flex items-center justify-center active:scale-95 transition-all duration-300 touch-manipulation"
                     title="WhatsApp Us"
                     aria-label="Chat with B2P International on WhatsApp"
                 >

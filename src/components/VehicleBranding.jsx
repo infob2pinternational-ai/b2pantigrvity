@@ -9,17 +9,17 @@ import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, buildService
 const FaqItem = ({ question, answer }) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
-        <div className="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+        <div className="border border-stone-200 rounded-lg bg-white overflow-hidden">
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none"
             >
-                <span className="font-bold text-slate-900">{question}</span>
-                <ChevronDown className={`text-slate-400 transform transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} size={20} />
+                <span className="font-bold text-stone-900">{question}</span>
+                <ChevronDown className={`text-stone-400 transform transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} size={20} />
             </button>
             <div className={`transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
                 <div
-                    className="px-6 pb-4 text-slate-600 leading-relaxed"
+                    className="px-6 pb-4 text-stone-600 leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: answer }}
                 />
             </div>
@@ -160,12 +160,12 @@ const VehicleBranding = () => {
                 ]}
             />
 
-            <div className="bg-slate-50 min-h-screen">
+            <div className="bg-stone-50 min-h-screen">
 
                 {/* Hero Section */}
-                <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#050914] overflow-hidden min-h-[80vh] flex flex-col justify-center">
+                <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#17140f] overflow-hidden min-h-[80vh] flex flex-col justify-center">
                     <div className="absolute inset-0 w-full h-full z-0">
-                        <div className="absolute inset-0 bg-[#050914]"></div>
+                        <div className="absolute inset-0 bg-[#17140f]"></div>
                         {heroImages.map((img, idx) => (
                             <img
                                 key={img.src}
@@ -179,14 +179,14 @@ const VehicleBranding = () => {
                                 height="562"
                             />
                         ))}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/40 to-[#050914]/80"></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/40 to-[#17140f]/80"></div>
                     </div>
 
                     <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 backdrop-blur-md mb-8"
+                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-8"
                         >
                             <Sparkles size={16} className="text-brand-secondary" />
                             <span className="text-sm font-bold tracking-[0.2em] text-white uppercase">Vehicle Branding Kerala</span>
@@ -196,16 +196,16 @@ const VehicleBranding = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
+                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
                         >
-                            Turn Every <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Vehicle</span> Into a Moving Billboard
+                            Turn Every <span className="text-brand-primary">Vehicle</span> Into a Moving Billboard
                         </motion.h1>
 
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-lg md:text-2xl text-slate-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
+                            className="text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
                         >
                             B2P International provides professional vehicle branding and wrap advertising for cars, autos, taxis, and commercial fleets across all 14 districts of Kerala. High-quality vinyl, custom design, and expert installation.
                         </motion.p>
@@ -218,14 +218,14 @@ const VehicleBranding = () => {
                         >
                             <a
                                 href="/#contact"
-                                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300"
+                                className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary"
                             >
                                 Get a Free Quote
                                 <ArrowRight size={20} />
                             </a>
                             <a
                                 href="/services"
-                                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300"
+                                className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300"
                             >
                                 View Our Services
                             </a>
@@ -236,7 +236,7 @@ const VehicleBranding = () => {
                 <TrustBar />
 
                 {/* Why Vehicle Branding Works */}
-                <section className="py-20 bg-white border-b border-slate-100">
+                <section className="py-20 bg-white border-b border-stone-100">
                     <div className="container mx-auto px-6 max-w-7xl">
                         <div className="max-w-4xl mx-auto text-center">
                             <motion.div
@@ -244,8 +244,8 @@ const VehicleBranding = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                             >
-                                <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">Why Vehicle Branding Works in Kerala</h2>
-                                <div className="text-lg text-slate-600 leading-relaxed space-y-6 text-left md:text-center">
+                                <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6">Why Vehicle Branding Works in Kerala</h2>
+                                <div className="text-lg text-stone-600 leading-relaxed space-y-6 text-left md:text-center">
                                     <p>
                                         Kerala's dense urban traffic and high vehicle density make vehicle branding one of the most cost-effective advertising formats available. A single branded vehicle generates thousands of impressions daily as it moves through busy roads, parking areas, and traffic signals across Thrissur, Kochi, Kozhikode, and beyond.
                                     </p>
@@ -262,10 +262,10 @@ const VehicleBranding = () => {
                 </section>
 
                 {/* Feature Cards */}
-                <section className="py-24 bg-slate-50 border-b border-slate-200">
+                <section className="py-24 bg-stone-50 border-b border-stone-200">
                     <div className="container mx-auto px-6 max-w-7xl">
                         <div className="text-center mb-14">
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900">What We Offer</h2>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900">What We Offer</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                             {features.map((feature, idx) => (
@@ -275,13 +275,13 @@ const VehicleBranding = () => {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.1 }}
-                                    className="p-8 rounded-3xl bg-white border border-slate-100 hover:border-brand-primary/30 hover:shadow-xl transition-all duration-300 group shadow-sm"
+                                    className="p-8 rounded-lg bg-white border border-stone-100 hover:border-brand-primary/30 hover:shadow-sm transition-all duration-300 group shadow-sm"
                                 >
-                                    <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 shadow-sm group-hover:-translate-y-2 transition-transform duration-300">
+                                    <div className="w-16 h-16 rounded-lg bg-stone-50 flex items-center justify-center mb-6 shadow-sm transition-transform duration-300">
                                         {feature.icon}
                                     </div>
-                                    <h3 className="text-xl font-bold text-slate-900 mb-4">{feature.title}</h3>
-                                    <p className="text-slate-600 leading-relaxed font-light">{feature.desc}</p>
+                                    <h3 className="text-xl font-bold text-stone-900 mb-4">{feature.title}</h3>
+                                    <p className="text-stone-600 leading-relaxed font-light">{feature.desc}</p>
                                 </motion.div>
                             ))}
                         </div>
@@ -289,16 +289,16 @@ const VehicleBranding = () => {
                 </section>
 
                 {/* How It Works */}
-                <section className="py-20 bg-white border-b border-slate-100">
+                <section className="py-20 bg-white border-b border-stone-100">
                     <div className="container mx-auto px-6 max-w-7xl">
                         <div className="max-w-4xl mx-auto">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className="bg-slate-50 rounded-3xl p-8 md:p-12 border border-slate-200"
+                                className="bg-stone-50 rounded-lg p-8 md:p-12 border border-stone-200"
                             >
-                                <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-8 text-center">How It Works</h2>
+                                <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-8 text-center">How It Works</h2>
                                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
                                     {[
                                         { step: '01', text: 'Share your vehicle type, quantity, and branding goals' },
@@ -310,9 +310,9 @@ const VehicleBranding = () => {
                                     ].map((item, idx) => (
                                         <li key={idx} className="flex items-start gap-4">
                                             <div className="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                                                <span className="text-sm font-black text-brand-primary">{item.step}</span>
+                                                <span className="text-sm font-extrabold text-brand-primary">{item.step}</span>
                                             </div>
-                                            <span className="text-slate-700 leading-relaxed pt-1.5">{item.text}</span>
+                                            <span className="text-stone-700 leading-relaxed pt-1.5">{item.text}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -322,18 +322,18 @@ const VehicleBranding = () => {
                 </section>
 
                 {/* Use Cases */}
-                <section className="py-20 bg-slate-50 border-b border-slate-200">
+                <section className="py-20 bg-stone-50 border-b border-stone-200">
                     <div className="container mx-auto px-6 max-w-7xl">
                         <div className="text-center mb-12">
                             <motion.h2
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className="text-3xl md:text-4xl font-black text-slate-900 mb-4"
+                                className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-4"
                             >
                                 Who Uses Our Vehicle Branding Service
                             </motion.h2>
-                            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                            <p className="text-lg text-stone-600 max-w-2xl mx-auto">
                                 From single cars to full commercial fleets — vehicle branding works for every type of business in Kerala.
                             </p>
                         </div>
@@ -345,10 +345,10 @@ const VehicleBranding = () => {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.1 }}
-                                    className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                                    className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                                 >
-                                    <h3 className="text-xl font-bold text-slate-900 mb-4">{item.title}</h3>
-                                    <p className="text-slate-600 leading-relaxed">{item.desc}</p>
+                                    <h3 className="text-xl font-bold text-stone-900 mb-4">{item.title}</h3>
+                                    <p className="text-stone-600 leading-relaxed">{item.desc}</p>
                                 </motion.div>
                             ))}
                         </div>
@@ -356,7 +356,7 @@ const VehicleBranding = () => {
                 </section>
 
                 {/* Coverage Area */}
-                <section className="py-20 bg-white border-b border-slate-100">
+                <section className="py-20 bg-white border-b border-stone-100">
                     <div className="container mx-auto px-6 max-w-7xl">
                         <div className="max-w-4xl mx-auto text-center">
                             <motion.div
@@ -364,8 +364,8 @@ const VehicleBranding = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                             >
-                                <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">Coverage Across All 14 Kerala Districts</h2>
-                                <p className="text-lg text-slate-600 leading-relaxed mb-10">
+                                <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6">Coverage Across All 14 Kerala Districts</h2>
+                                <p className="text-lg text-stone-600 leading-relaxed mb-10">
                                     Our vehicle branding service is available across every district in Kerala. Whether it's a single vehicle or a state-wide fleet, we have the design and installation capability to deliver.
                                 </p>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -376,7 +376,7 @@ const VehicleBranding = () => {
                                             whileInView={{ opacity: 1, scale: 1 }}
                                             viewport={{ once: true }}
                                             transition={{ delay: idx * 0.04 }}
-                                            className="bg-slate-50 border border-slate-200 rounded-2xl py-3 px-4 text-slate-700 font-medium text-sm hover:border-brand-primary/40 hover:bg-brand-primary/5 transition-all duration-200"
+                                            className="bg-stone-50 border border-stone-200 rounded-lg py-3 px-4 text-stone-700 font-medium text-sm hover:border-brand-primary/40 hover:bg-brand-primary/5 transition-all duration-200"
                                         >
                                             {district}
                                         </motion.div>
@@ -388,10 +388,10 @@ const VehicleBranding = () => {
                 </section>
 
                 {/* FAQ */}
-                <section className="py-20 bg-slate-50 border-b border-slate-200">
+                <section className="py-20 bg-stone-50 border-b border-stone-200">
                     <div className="container mx-auto px-6 max-w-3xl">
                         <div className="text-center mb-12">
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900">Frequently Asked Questions</h2>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900">Frequently Asked Questions</h2>
                         </div>
                         <div className="space-y-4">
                             {faqItems.map((item, idx) => (
@@ -402,10 +402,10 @@ const VehicleBranding = () => {
                 </section>
 
                 {/* CTA */}
-                <section className="py-20 bg-[#050914] text-center">
+                <section className="py-20 bg-[#17140f] text-center">
                     <div className="container mx-auto px-6 max-w-3xl relative z-10">
-                        <h2 className="text-3xl md:text-4xl font-black text-white mb-6">Ready to Brand Your Vehicle?</h2>
-                        <p className="text-lg text-slate-300 mb-10 leading-relaxed">
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">Ready to Brand Your Vehicle?</h2>
+                        <p className="text-lg text-stone-300 mb-10 leading-relaxed">
                             Contact B2P International today for vehicle branding and wrap advertising across Kerala. WhatsApp us for instant pricing or call our Thrissur office to discuss your fleet requirements.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-6 justify-center">
@@ -413,13 +413,13 @@ const VehicleBranding = () => {
                                 href="https://wa.me/918589909034"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300"
+                                className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary"
                             >
                                 WhatsApp Us Now
                             </a>
                             <a
                                 href="tel:+918589909034"
-                                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300"
+                                className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300"
                             >
                                 Call Now
                             </a>

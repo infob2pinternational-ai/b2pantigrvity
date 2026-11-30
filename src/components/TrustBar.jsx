@@ -24,22 +24,22 @@ const TrustBar = () => {
     const scrollItems = [...clients, ...clients, ...clients];
 
     return (
-        <section className="py-20 bg-slate-900 border-y border-slate-800 relative z-10 overflow-hidden" id="trust">
+        <section className="py-20 bg-stone-900 border-y border-stone-800 relative z-10 overflow-hidden" id="trust">
             {/* Subtle Texture */}
             <div className="absolute inset-0 bg-noise-dots opacity-15"></div>
 
             <div className="container mx-auto px-6 max-w-7xl relative z-10">
-                <p className="text-center text-sm font-bold tracking-[0.2em] text-slate-400 uppercase mb-12 flex items-center justify-center gap-4">
-                    <span className="w-12 h-px bg-slate-700 hidden md:block"></span>
+                <p className="text-center text-sm font-bold tracking-[0.2em] text-stone-400 uppercase mb-12 flex items-center justify-center gap-4">
+                    <span className="w-12 h-px bg-stone-700 hidden md:block"></span>
                     BRANDS & ORGANIZATIONS WE'VE WORKED WITH
-                    <span className="w-12 h-px bg-slate-700 hidden md:block"></span>
+                    <span className="w-12 h-px bg-stone-700 hidden md:block"></span>
                 </p>
 
                 {/* Scrolling Marquee Container */}
                 <div className="flex overflow-hidden relative w-full max-w-6xl mx-auto">
                     {/* Left/Right Fade Masks for seamless appearance */}
-                    <div className="absolute top-0 left-0 w-24 md:w-40 h-full bg-gradient-to-r from-slate-900 to-transparent z-10 pointer-events-none"></div>
-                    <div className="absolute top-0 right-0 w-24 md:w-40 h-full bg-gradient-to-l from-slate-900 to-transparent z-10 pointer-events-none"></div>
+                    <div className="absolute top-0 left-0 w-24 md:w-40 h-full bg-gradient-to-r from-stone-900 to-transparent z-10 pointer-events-none"></div>
+                    <div className="absolute top-0 right-0 w-24 md:w-40 h-full bg-gradient-to-l from-stone-900 to-transparent z-10 pointer-events-none"></div>
 
                     {/* Animated Scroll Track */}
                     <motion.div
@@ -50,7 +50,7 @@ const TrustBar = () => {
                         {scrollItems.map((client, index) => (
                             <div
                                 key={`${client.id}-${index}`}
-                                className="flex items-center justify-center bg-white rounded-2xl p-4 md:p-6 transition-all duration-300 cursor-default hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(var(--brand-primary-rgb),0.3)] hover:scale-105 shrink-0 w-44 md:w-56 h-28 md:h-32 border border-slate-200"
+                                className="flex items-center justify-center bg-white rounded-lg p-4 md:p-6 transition-all duration-300 cursor-default shrink-0 w-44 md:w-56 h-28 md:h-32 border border-stone-200"
                             >
                                 <img
                                     src={client.image}

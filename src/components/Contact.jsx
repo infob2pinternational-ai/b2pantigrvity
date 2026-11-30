@@ -67,18 +67,18 @@ const Contact = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <h2 className="font-display text-4xl md:text-5xl font-extrabold tracking-[-0.02em] text-ink mb-6">Get In <span className="text-brand-primary">Touch</span></h2>
-                        <p className="text-base sm:text-lg text-slate-600 mb-10 md:mb-12">
+                        <p className="text-base sm:text-lg text-stone-600 mb-10 md:mb-12">
                             Ready to promote your brand with LED Van Advertising or LED Wall Displays? Contact our team today to discuss your advertising campaign and discover how our mobile LED advertising solutions can help your business reach thousands of potential customers.
                         </p>
 
                         <div className="space-y-8">
                             <div className="flex items-start gap-6 group">
-                                <div className="w-14 h-14 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center justify-center text-brand-primary group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
+                                <div className="w-14 h-14 bg-white rounded-lg border border-stone-100 shadow-sm flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
                                     <MapPin size={24} />
                                 </div>
                                 <div>
-                                    <h4 className="text-lg font-bold text-slate-900 mb-1">Visit Us</h4>
-                                    <p className="text-slate-600 leading-relaxed">
+                                    <h4 className="text-lg font-bold text-stone-900 mb-1">Visit Us</h4>
+                                    <p className="text-stone-600 leading-relaxed">
                                         <a href="https://maps.app.goo.gl/qTYF3SKCdYkrLUrLA" target="_blank" rel="noreferrer" className="hover:text-brand-primary transition-colors">
                                             10/15 Devassy Square, Marathakam Centre,<br />Puranattukara, Thrissur
                                         </a>
@@ -87,12 +87,12 @@ const Contact = () => {
                             </div>
 
                             <div className="flex items-start gap-6 group">
-                                <div className="w-14 h-14 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center justify-center text-brand-primary group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
+                                <div className="w-14 h-14 bg-white rounded-lg border border-stone-100 shadow-sm flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
                                     <Mail size={24} />
                                 </div>
                                 <div>
-                                    <h4 className="text-lg font-bold text-slate-900 mb-1">Email Us</h4>
-                                    <p className="text-slate-600 leading-relaxed">
+                                    <h4 className="text-lg font-bold text-stone-900 mb-1">Email Us</h4>
+                                    <p className="text-stone-600 leading-relaxed">
                                         <a href="mailto:info@b2pinternational.com" className="hover:text-brand-primary transition-colors">
                                             info@b2pinternational.com
                                         </a>
@@ -101,12 +101,12 @@ const Contact = () => {
                             </div>
 
                             <div className="flex items-start gap-6 group">
-                                <div className="w-14 h-14 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center justify-center text-brand-primary group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
+                                <div className="w-14 h-14 bg-white rounded-lg border border-stone-100 shadow-sm flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
                                     <Phone size={24} />
                                 </div>
                                 <div>
-                                    <h4 className="text-lg font-bold text-slate-900 mb-1">Call Us</h4>
-                                    <p className="text-slate-600 leading-relaxed">
+                                    <h4 className="text-lg font-bold text-stone-900 mb-1">Call Us</h4>
+                                    <p className="text-stone-600 leading-relaxed">
                                         <a href="tel:+918589909034" className="hover:text-brand-primary transition-colors">
                                             +91 85899 09034
                                         </a>
@@ -119,12 +119,12 @@ const Contact = () => {
                             <div className="relative overflow-hidden px-6 py-6 md:px-8 md:py-7">
                                                                 <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                                     <div>
-                                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-slate-300">
+                                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-stone-300">
                                             <MapPin size={14} className="text-brand-primary" />
                                             Office Location
                                         </div>
-                                        <h4 className="text-2xl font-black text-white">Visit B2P International</h4>
-                                        <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
+                                        <h4 className="text-2xl font-extrabold text-white">Visit B2P International</h4>
+                                        <p className="mt-2 max-w-md text-sm leading-relaxed text-stone-300">
                                             Step into our Thrissur office for campaign planning, LED van bookings, and brand consultation.
                                         </p>
                                     </div>
@@ -132,7 +132,7 @@ const Contact = () => {
                                         href={mapDirectionsUrl}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-primary hover:text-white"
+                                        className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-stone-950 transition-all duration-300 hover:bg-brand-primary hover:text-white"
                                     >
                                         Get Directions
                                     </a>
@@ -143,10 +143,10 @@ const Contact = () => {
                                 <div className="mb-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
                                     <div className="rounded-md bg-paper p-5">
                                         <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-primary">Thrissur Office</p>
-                                        <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-900">
+                                        <p className="mt-2 text-sm font-semibold leading-relaxed text-stone-900">
                                             {mapAddress}
                                         </p>
-                                        <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                                        <p className="mt-2 text-xs leading-relaxed text-stone-500">
                                             Easy to find, easy to reach, and mapped directly to our Google listing.
                                         </p>
                                     </div>
@@ -163,7 +163,7 @@ const Contact = () => {
                                 </div>
 
                                 <div className="overflow-hidden rounded-md bg-ink">
-                                    <div className="h-[320px] md:h-[380px] bg-slate-100">
+                                    <div className="h-[320px] md:h-[380px] bg-stone-100">
                                         <iframe
                                             title="B2P International office location"
                                             src={mapEmbedUrl}
@@ -186,34 +186,34 @@ const Contact = () => {
                     >
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div className="relative group">
-                                <input type="text" id="name" name="name" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
-                                <label htmlFor="name" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Name</label>
+                                <input type="text" id="name" name="name" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-stone-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
+                                <label htmlFor="name" className="absolute left-6 top-4 text-stone-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Name</label>
                             </div>
 
                             <div className="relative group">
-                                <input type="email" id="email" name="email" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
-                                <label htmlFor="email" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Email</label>
+                                <input type="email" id="email" name="email" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-stone-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
+                                <label htmlFor="email" className="absolute left-6 top-4 text-stone-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Email</label>
                             </div>
 
                             <div className="relative group">
-                                <label htmlFor="service" className="mb-2 block text-sm font-semibold text-slate-700">
+                                <label htmlFor="service" className="mb-2 block text-sm font-semibold text-stone-700">
                                     Select a Service
                                 </label>
-                                <select id="service" name="service" required defaultValue="" className="w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-600 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors appearance-none">
+                                <select id="service" name="service" required defaultValue="" className="w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-stone-600 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors appearance-none">
                                     <option value="" disabled>Select a Service</option>
                                     <option value="led">LED Van Services</option>
                                     <option value="led-wall">LED Wall & Stage Rental</option>
                                     <option value="marketing">Exclusive Marketing Campaigns & Implementation</option>
                                     <option value="ai">AI-Driven Social Intelligence & Growth (ASIG)</option>
                                 </select>
-                                <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
-                                    <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <div className="absolute right-6 top-1/2 -transtone-y-1/2 pointer-events-none">
+                                    <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </div>
                             </div>
 
                             <div className="relative group">
-                                <textarea id="message" name="message" rows="4" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors resize-none" placeholder=" "></textarea>
-                                <label htmlFor="message" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Message</label>
+                                <textarea id="message" name="message" rows="4" required className="peer w-full px-6 py-4 bg-white border border-ink/15 rounded-md text-stone-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors resize-none" placeholder=" "></textarea>
+                                <label htmlFor="message" className="absolute left-6 top-4 text-stone-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-paper peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Message</label>
                             </div>
 
                             <button type="submit" disabled={isSubmitting} className={`w-full py-4 rounded-md text-white font-semibold text-lg transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-80 ${btnColor}`}>

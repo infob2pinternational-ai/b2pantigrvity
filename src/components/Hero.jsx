@@ -7,7 +7,7 @@ const Hero = () => {
     return (
         <section
             id="home"
-            className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050914]"
+            className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#17140f]"
         >
             {/* Background Image with 85% Opacity - Optimized Picture element for LCP */}
             <picture className="absolute inset-0 w-full h-full z-0 pointer-events-none">
@@ -30,10 +30,10 @@ const Hero = () => {
                 <div className="hero-orb hero-orb-primary"></div>
                 <div className="hero-orb hero-orb-secondary"></div>
                 <div className="hero-orb hero-orb-accent"></div>
-                <div className="absolute inset-0 bg-[#050914]/50 mix-blend-multiply"></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/15 to-[#050914]/30"></div>
+                <div className="absolute inset-0 bg-[#17140f]/50 mix-blend-multiply"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/15 to-[#17140f]/30"></div>
                 <div className="absolute inset-0 bg-noise-dots opacity-20 mix-blend-overlay"></div>
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
+                <div className="absolute inset-0"></div>
             </div>
 
             <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl flex items-center pt-28 pb-24 md:pt-32 xl:pt-36">
@@ -45,19 +45,19 @@ const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-8"
                         >
                             <Sparkles size={16} className="text-brand-secondary" />
-                            <span className="text-xs font-bold tracking-[0.2em] text-slate-300 uppercase">Next-Gen Marketing Agency</span>
+                            <span className="text-xs font-bold tracking-[0.2em] text-stone-300 uppercase">Marketing Agency</span>
                         </motion.div>
 
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter text-white leading-[1.05]">
+                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 tracking-tighter text-white leading-[1.05]">
                             Mobile Advertising & Event LED Screens That Make <br className="hidden lg:block"/>
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-white to-brand-secondary bg-[length:200%_auto] animate-gradient">
+                            <span className="bg-[length:200%_auto] animate-gradient text-brand-primary">
                                 Your Brand Impossible to Ignore
                             </span>
                         </h1>
-                        <p className="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl font-light leading-relaxed">
+                        <p className="text-lg sm:text-xl text-stone-400 mb-8 max-w-2xl font-light leading-relaxed">
                             B2P International delivers high-impact visual solutions across Kerala. Whether you need powerful mobile marketing via our{" "}
                             <Link to="/led-van-advertising" className="font-semibold text-white underline decoration-brand-primary/70 underline-offset-4 transition-colors hover:text-brand-primary">
                                 LED Advertising Vans
@@ -84,15 +84,15 @@ const Hero = () => {
                                 href="https://wa.me/918589909034?text=Hi%20B2P%20International%2C%20I%20came%20from%20your%20website%20and%20I%20want%20to%20start%20a%20project."
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group relative px-8 py-4 rounded-full bg-white text-[#050914] font-black overflow-hidden flex items-center justify-center gap-3 transition-transform hover:scale-105 active:scale-95 text-center shadow-lg"
+                                className="group relative px-8 py-4 rounded-full bg-white text-[#17140f] font-extrabold overflow-hidden flex items-center justify-center gap-3 transition-transform active:scale-95 text-center shadow-lg"
                             >
-                                <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-primary to-brand-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="absolute inset-0 w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-brand-primary"></div>
                                 <span className="relative z-10 group-hover:text-white transition-colors duration-300">Start Project</span>
-                                <ArrowRight size={20} className="relative z-10 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
+                                <ArrowRight size={20} className="relative z-10 group-hover:text-white group-hover:transtone-x-1 transition-all duration-300" />
                             </a>
                             <Link
                                 to="/led-van-advertising"
-                                className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/5 px-8 py-4 font-black text-white backdrop-blur-md transition-all hover:border-brand-primary hover:bg-white/10 active:scale-95 text-center"
+                                className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/5 px-8 py-4 font-extrabold text-white transition-all hover:border-brand-primary hover:bg-white/10 active:scale-95 text-center"
                             >
                                 View LED Van Advertising Service
                                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -108,9 +108,9 @@ const Hero = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.5, duration: 1 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
+                className="absolute bottom-8 left-1/2 -transtone-x-1/2 hidden md:flex flex-col items-center gap-2"
             >
-                <a href="#trust" aria-label="Scroll down" className="flex justify-center items-start w-6 h-10 border border-white/30 rounded-full p-1 hover:border-brand-primary transition-colors hover:bg-white/5 backdrop-blur-sm">
+                <a href="#trust" aria-label="Scroll down" className="flex justify-center items-start w-6 h-10 border border-white/30 rounded-full p-1 hover:border-brand-primary transition-colors hover:bg-white/5">
                     <motion.div
                         animate={{ y: [0, 12, 0], opacity: [1, 0.5, 1] }}
                         transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}

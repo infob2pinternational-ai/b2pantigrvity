@@ -82,7 +82,7 @@ const ThrissurLocation = () => {
       />
 
       <section className="relative overflow-hidden bg-white px-6 py-24">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.10),transparent_30%)]" />
+        <div className="absolute inset-0" />
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
             <motion.div
@@ -90,14 +90,14 @@ const ThrissurLocation = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-primary/15 bg-slate-50 px-4 py-2 text-xs font-black uppercase tracking-[0.26em] text-brand-primary shadow-sm">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-primary/15 bg-stone-50 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.26em] text-brand-primary shadow-sm">
                 <MapPin size={14} />
                 Thrissur Location Page
               </div>
-              <h1 className="text-4xl font-black tracking-tight text-slate-900 md:text-6xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-stone-900 md:text-6xl">
                 LED Van Advertising Campaigns Built for <span className="text-brand-primary">Thrissur</span>
               </h1>
-              <p className="mt-6 text-lg leading-relaxed text-slate-600 md:text-xl">
+              <p className="mt-6 text-lg leading-relaxed text-stone-600 md:text-xl">
                 If you are targeting shoppers, commuters, event visitors, or residential catchments in Thrissur,
                 LED van advertising gives you a more flexible option than static outdoor space. B2P International
                 helps brands plan moving digital campaigns for launches, roadshows, store activations, and
@@ -106,14 +106,14 @@ const ThrissurLocation = () => {
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                 <a
                   href="/#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-primary px-7 py-4 text-sm font-black text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-secondary"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-primary px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:bg-brand-secondary"
                 >
                   Plan a Thrissur Campaign
                   <ArrowRight size={18} />
                 </a>
                 <Link
                   to="/locations"
-                  className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-black text-slate-900 transition-all duration-300 hover:border-brand-primary hover:text-brand-primary"
+                  className="inline-flex items-center justify-center rounded-full border border-stone-200 bg-white px-7 py-4 text-sm font-extrabold text-stone-900 transition-all duration-300 hover:border-brand-primary hover:text-brand-primary"
                 >
                   See All Service Areas
                 </Link>
@@ -124,25 +124,25 @@ const ThrissurLocation = () => {
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="rounded-[2.5rem] bg-[#071120] p-8 text-white shadow-2xl"
+              className="rounded-lg bg-[#17140f] p-8 text-white shadow-sm"
             >
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-300">Why local pages matter</p>
-              <h2 className="mt-4 text-3xl font-black">Stronger signals for “LED van near me” searches</h2>
-              <p className="mt-5 leading-relaxed text-slate-300">
+              <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-stone-300">Why local pages matter</p>
+              <h2 className="mt-4 text-3xl font-extrabold">Stronger signals for “LED van near me” searches</h2>
+              <p className="mt-5 leading-relaxed text-stone-300">
                 This page is focused on Thrissur-specific intent, which helps both users and Google connect your
                 service with a real local market. It supports the main service page instead of replacing it.
               </p>
               <div className="mt-8 space-y-4">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                  <p className="text-sm font-black uppercase tracking-[0.22em] text-brand-primary">Best fit campaigns</p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-5">
+                  <p className="text-sm font-extrabold uppercase tracking-[0.22em] text-brand-primary">Best fit campaigns</p>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-300">
                     Retail launches, hypermarket promotions, roadshows, exhibition visibility, and real estate
                     project awareness in and around Thrissur.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                  <p className="text-sm font-black uppercase tracking-[0.22em] text-brand-primary">Local reach strategy</p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-5">
+                  <p className="text-sm font-extrabold uppercase tracking-[0.22em] text-brand-primary">Local reach strategy</p>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-300">
                     We help map the right route, timing, and message frequency so the same campaign keeps showing
                     up where your target audience actually moves through the city.
                   </p>
@@ -159,13 +159,13 @@ const ThrissurLocation = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="rounded-[2rem] border border-slate-200 bg-slate-50 p-8 shadow-lg shadow-slate-200/40"
+                className="rounded-lg border border-stone-200 bg-stone-50 p-8 shadow-lg"
               >
-                <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-primary shadow-sm">
+                <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-lg bg-white text-brand-primary shadow-sm">
                   <spot.icon size={28} />
                 </div>
-                <h2 className="text-2xl font-black text-slate-900">{spot.name}</h2>
-                <p className="mt-4 leading-relaxed text-slate-600">{spot.detail}</p>
+                <h2 className="text-2xl font-extrabold text-stone-900">{spot.name}</h2>
+                <p className="mt-4 leading-relaxed text-stone-600">{spot.detail}</p>
               </motion.article>
             ))}
           </div>
@@ -175,13 +175,13 @@ const ThrissurLocation = () => {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg shadow-slate-200/50"
+              className="rounded-lg border border-stone-200 bg-white p-8 shadow-lg"
             >
-              <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-primary/10 text-brand-primary">
+              <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-lg bg-brand-primary/10 text-brand-primary">
                 <Store size={28} />
               </div>
-              <h2 className="text-3xl font-black text-slate-900">When a Thrissur campaign works best</h2>
-              <ul className="mt-6 space-y-4 text-slate-600">
+              <h2 className="text-3xl font-extrabold text-stone-900">When a Thrissur campaign works best</h2>
+              <ul className="mt-6 space-y-4 text-stone-600">
                 <li>Store openings that need awareness in a short launch window.</li>
                 <li>Weekend or festival campaigns that rely on crowd concentration.</li>
                 <li>Repeated neighborhood promotions where message recall matters.</li>
@@ -194,20 +194,20 @@ const ThrissurLocation = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.08 }}
-              className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg shadow-slate-200/50"
+              className="rounded-lg border border-stone-200 bg-white p-8 shadow-lg"
             >
-              <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-secondary/10 text-brand-secondary">
+              <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-lg bg-brand-secondary/10 text-brand-secondary">
                 <Megaphone size={28} />
               </div>
-              <h2 className="text-3xl font-black text-slate-900">How we plan local visibility</h2>
-              <p className="mt-4 leading-relaxed text-slate-600">
+              <h2 className="text-3xl font-extrabold text-stone-900">How we plan local visibility</h2>
+              <p className="mt-4 leading-relaxed text-stone-600">
                 We combine route logic, local timing, message length, and campaign objectives so your LED van
                 creative is seen in the right parts of Thrissur at the right time. That means fewer wasted passes
                 and better brand recall.
               </p>
               <Link
                 to="/services"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-primary transition-colors hover:text-brand-secondary"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-brand-primary transition-colors hover:text-brand-secondary"
               >
                 Explore all services
                 <ArrowRight size={16} />
@@ -219,14 +219,14 @@ const ThrissurLocation = () => {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-20 rounded-[2.5rem] bg-slate-950 p-10 text-white shadow-2xl"
+            className="mt-20 rounded-lg bg-stone-950 p-10 text-white shadow-sm"
           >
-            <h2 className="text-3xl font-black md:text-4xl">Frequently asked questions about Thrissur campaigns</h2>
+            <h2 className="text-3xl font-extrabold md:text-4xl">Frequently asked questions about Thrissur campaigns</h2>
             <div className="mt-8 grid gap-5">
               {thrissurFaqs.map((item) => (
-                <div key={item.question} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                  <h3 className="text-xl font-black text-white">{item.question}</h3>
-                  <p className="mt-3 leading-relaxed text-slate-300">{item.answer}</p>
+                <div key={item.question} className="rounded-lg border border-white/10 bg-white/5 p-6">
+                  <h3 className="text-xl font-extrabold text-white">{item.question}</h3>
+                  <p className="mt-3 leading-relaxed text-stone-300">{item.answer}</p>
                 </div>
               ))}
             </div>

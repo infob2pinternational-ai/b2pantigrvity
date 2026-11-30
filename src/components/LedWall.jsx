@@ -9,19 +9,19 @@ import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema, localBusines
 const FaqItem = ({ question, answer }) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
-        <div className="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+        <div className="border border-stone-200 rounded-lg bg-white overflow-hidden">
             <button 
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none"
             >
-                <span className="font-bold text-slate-900">{question}</span>
-                <ChevronDown className={`text-slate-400 transform transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} size={20} />
+                <span className="font-bold text-stone-900">{question}</span>
+                <ChevronDown className={`text-stone-400 transform transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} size={20} />
             </button>
             <div 
                 className={`transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
             >
                 <div 
-                    className="px-6 pb-4 text-slate-600 leading-relaxed"
+                    className="px-6 pb-4 text-stone-600 leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: answer }}
                 ></div>
             </div>
@@ -139,11 +139,11 @@ const LedWall = () => {
                 ]),
             ]}
         />
-        <div className="bg-slate-50 min-h-screen">
+        <div className="bg-stone-50 min-h-screen">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#050914] overflow-hidden min-h-[80vh] flex flex-col justify-center">
+            <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#17140f] overflow-hidden min-h-[80vh] flex flex-col justify-center">
                 <div className="absolute inset-0 w-full h-full z-0">
-                    <div className="absolute inset-0 bg-[#050914]"></div>
+                    <div className="absolute inset-0 bg-[#17140f]"></div>
                     {bgImages.map((src, index) => (
                         <img
                             key={src}
@@ -157,14 +157,14 @@ const LedWall = () => {
                             height="682"
                         />
                     ))}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/40 to-[#050914]/80"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/40 to-[#17140f]/80"></div>
                 </div>
                 
                 <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 backdrop-blur-md mb-8"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-8"
                     >
                         <Sparkles size={16} className="text-brand-secondary" />
                         <span className="text-sm font-bold tracking-[0.2em] text-white uppercase">LED Wall & Video Wall Rental</span>
@@ -174,16 +174,16 @@ const LedWall = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
+                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 tracking-tight leading-tight max-w-5xl mx-auto"
                     >
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">LED Wall Rental in Thrissur & Kerala</span> <br /> Professional Event LED Screens
+                        <span className="text-brand-primary">LED Wall Rental in Thrissur & Kerala</span> <br /> Professional Event LED Screens
                     </motion.h1>
                     
                     <motion.p 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="text-lg md:text-2xl text-slate-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
+                        className="text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
                     >
                         B2P International offers LED wall rental and LED video wall hire across Kerala for all types of events. Whether you need an indoor LED wall for a corporate conference or an outdoor LED screen for a stage event, festival, or political gathering, we have the right solution for you. Our LED display walls deliver sharp, vibrant visuals that captivate audiences even in bright daylight.
                     </motion.p>
@@ -194,11 +194,11 @@ const LedWall = () => {
                         transition={{ delay: 0.3 }}
                         className="flex flex-col sm:flex-row gap-6 justify-center"
                     >
-                        <a href="/#contact" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300">
+                        <a href="/#contact" className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary">
                             Get a Free Quote
                             <ArrowRight size={20} />
                         </a>
-                        <a href="/services" className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
+                        <a href="/services" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
                             View Our Services
                         </a>
                     </motion.div>
@@ -208,7 +208,7 @@ const LedWall = () => {
             <TrustBar />
             
             {/* What is an LED Wall Section */}
-            <section className="py-20 bg-white border-b border-slate-100">
+            <section className="py-20 bg-white border-b border-stone-100">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="max-w-4xl mx-auto text-center">
                         <motion.div
@@ -216,8 +216,8 @@ const LedWall = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                         >
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">Event LED Screen Solutions</h2>
-                            <div className="text-lg text-slate-600 leading-relaxed space-y-6 text-left md:text-center">
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6">Event LED Screen Solutions</h2>
+                            <div className="text-lg text-stone-600 leading-relaxed space-y-6 text-left md:text-center">
                                 <p>
                                     An LED wall (also called an LED video wall or event LED screen) is a large modular display made up of individual LED panels joined together. These screens can be configured in any size and are used to display live video feeds, presentations, brand videos, stage graphics, and more.
                                 </p>
@@ -234,14 +234,14 @@ const LedWall = () => {
             </section>
 
             {/* Feature Cards Section */}
-            <section className="py-24 bg-slate-50 border-b border-slate-200">
+            <section className="py-24 bg-stone-50 border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="text-center mb-16">
                         <motion.h2 
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="text-3xl md:text-4xl font-black text-slate-900 mb-6"
+                            className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6"
                         >
                             Why Choose B2P for Stage & Event Displays?
                         </motion.h2>
@@ -254,13 +254,13 @@ const LedWall = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="p-8 rounded-3xl bg-white border border-slate-100 hover:border-brand-primary/30 hover:shadow-xl transition-all duration-300 group shadow-sm"
+                                className="p-8 rounded-lg bg-white border border-stone-100 hover:border-brand-primary/30 hover:shadow-sm transition-all duration-300 group shadow-sm"
                             >
-                                <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 shadow-sm group-hover:-translate-y-2 transition-transform duration-300">
+                                <div className="w-16 h-16 rounded-lg bg-stone-50 flex items-center justify-center mb-6 shadow-sm transition-transform duration-300">
                                     {reason.icon}
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900 mb-4">{reason.title}</h3>
-                                <p className="text-slate-600 leading-relaxed font-light">{reason.desc}</p>
+                                <h3 className="text-xl font-bold text-stone-900 mb-4">{reason.title}</h3>
+                                <p className="text-stone-600 leading-relaxed font-light">{reason.desc}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -268,82 +268,82 @@ const LedWall = () => {
             </section>
 
             {/* Technical Specs Section */}
-            <section className="py-20 bg-white border-b border-slate-100">
+            <section className="py-20 bg-white border-b border-stone-100">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="max-w-4xl mx-auto">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="bg-slate-50 rounded-3xl p-8 md:p-12 border border-slate-200"
+                            className="bg-stone-50 rounded-lg p-8 md:p-12 border border-stone-200"
                         >
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-8 text-center">LED Wall Technical Specifications</h2>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-8 text-center">LED Wall Technical Specifications</h2>
                             <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Indoor Screens:</strong> Tight pixel pitch for sharp visuals when audiences are seated close</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Indoor Screens:</strong> Tight pixel pitch for sharp visuals when audiences are seated close</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Outdoor Screens:</strong> High brightness configuration to cut through direct sunlight</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Outdoor Screens:</strong> High brightness configuration to cut through direct sunlight</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Refresh Rate:</strong> High refresh rate for smooth, flicker-free event recordings</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Refresh Rate:</strong> High refresh rate for smooth, flicker-free event recordings</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Screen Quality:</strong> Well-maintained, high-resolution display panels</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Screen Quality:</strong> Well-maintained, high-resolution display panels</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Modular panels:</strong> configure any screen size required</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Modular panels:</strong> configure any screen size required</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Brightness:</strong> high-brightness panels visible in direct sunlight</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Brightness:</strong> high-brightness panels visible in direct sunlight</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Content compatibility:</strong> Full HD and 4K video</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Content compatibility:</strong> Full HD and 4K video</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Audio:</strong> compatible with event PA systems</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Audio:</strong> compatible with event PA systems</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Setup:</strong> professional installation by trained technicians</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Setup:</strong> professional installation by trained technicians</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Support:</strong> on-site technician throughout your event</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Support:</strong> on-site technician throughout your event</span>
                                 </li>
                                 <li className="flex items-start gap-3 md:col-span-2">
                                     <div className="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center mt-1 shrink-0">
                                         <div className="w-2 h-2 rounded-full bg-brand-primary"></div>
                                     </div>
-                                    <span className="text-slate-700 leading-relaxed"><strong>Rental:</strong> daily, weekly, and long-term rental available</span>
+                                    <span className="text-stone-700 leading-relaxed"><strong>Rental:</strong> daily, weekly, and long-term rental available</span>
                                 </li>
                             </ul>
                         </motion.div>
@@ -352,18 +352,18 @@ const LedWall = () => {
             </section>
 
             {/* Event Gallery Section */}
-            <section className="py-20 bg-slate-50 border-b border-slate-200">
+            <section className="py-20 bg-stone-50 border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="text-center mb-12">
                         <motion.h2 
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="text-3xl md:text-4xl font-black text-slate-900 mb-6"
+                            className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6"
                         >
                             Our Work: Recent LED Wall Projects & Case Studies
                         </motion.h2>
-                        <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                        <p className="text-lg text-stone-600 max-w-2xl mx-auto">
                             Explore our recent LED wall setups and event display projects across Kerala.
                         </p>
                     </div>
@@ -374,11 +374,11 @@ const LedWall = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="bg-white rounded-[2rem] overflow-hidden shadow-xl border border-slate-200 flex flex-col lg:flex-row"
+                            className="bg-white rounded-lg overflow-hidden shadow-sm border border-stone-200 flex flex-col lg:flex-row"
                         >
-                            <div className="lg:w-3/5 bg-slate-950 flex flex-col items-center justify-center p-6 sm:p-8 min-h-[620px] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-800">
+                            <div className="lg:w-3/5 bg-stone-950 flex flex-col items-center justify-center p-6 sm:p-8 min-h-[620px] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-stone-800">
                                 <div className="w-full max-w-[325px] flex flex-col items-center justify-center">
-                                    <div className="w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-800 bg-black flex items-center justify-center min-h-[560px]">
+                                    <div className="w-full rounded-lg overflow-hidden shadow-sm border border-stone-800 bg-black flex items-center justify-center min-h-[560px]">
                                         <iframe 
                                             src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F3041441926206057&show_text=false&width=315" 
                                             width="315" 
@@ -407,21 +407,21 @@ const LedWall = () => {
                             </div>
                             <div className="lg:w-2/5 p-10 lg:p-12 flex flex-col justify-center">
                                 <div className="flex items-center gap-3 mb-6">
-                                    <span className="bg-brand-primary text-white text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full">Featured Project</span>
-                                    <span className="bg-slate-100 text-slate-600 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1"><MapPin size={12} /> Thrissur</span>
+                                    <span className="bg-brand-primary text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">Featured Project</span>
+                                    <span className="bg-stone-100 text-stone-600 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1"><MapPin size={12} /> Thrissur</span>
                                 </div>
-                                <h3 className="text-3xl lg:text-4xl font-black text-slate-900 mb-4 leading-tight">FIFA World Cup 2026 Final — Large-Scale LED Visual Setup</h3>
-                                <p className="text-slate-600 text-lg leading-relaxed mb-8">
+                                <h3 className="text-3xl lg:text-4xl font-extrabold text-stone-900 mb-4 leading-tight">FIFA World Cup 2026 Final — Large-Scale LED Visual Setup</h3>
+                                <p className="text-stone-600 text-lg leading-relaxed mb-8">
                                     B2P International delivered a large-scale LED visual setup for the FIFA World Cup 2026 Final viewing experience, featuring an approximately 400-foot-wide LED display setup.
                                 </p>
-                                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-3">
-                                    <div className="flex justify-between items-center border-b border-slate-200 pb-3">
-                                        <span className="text-slate-500 font-medium text-sm uppercase tracking-wider">Location</span>
-                                        <span className="text-slate-900 font-bold">HiLITE Mall, Kerala</span>
+                                <div className="bg-stone-50 p-6 rounded-lg border border-stone-100 space-y-3">
+                                    <div className="flex justify-between items-center border-b border-stone-200 pb-3">
+                                        <span className="text-stone-500 font-medium text-sm uppercase tracking-wider">Location</span>
+                                        <span className="text-stone-900 font-bold">HiLITE Mall, Kerala</span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-slate-500 font-medium text-sm uppercase tracking-wider">B2P Involvement</span>
-                                        <span className="text-slate-900 font-bold">Complete Event Visual Setup</span>
+                                        <span className="text-stone-500 font-medium text-sm uppercase tracking-wider">B2P Involvement</span>
+                                        <span className="text-stone-900 font-bold">Complete Event Visual Setup</span>
                                     </div>
                                 </div>
                             </div>
@@ -435,17 +435,17 @@ const LedWall = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.1 }}
-                                className="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200"
+                                className="bg-white rounded-lg overflow-hidden shadow-lg border border-stone-200"
                             >
-                                <div className="flex flex-col gap-1 border-b border-slate-200">
-                                    <div className="aspect-video bg-slate-100 relative overflow-hidden">
+                                <div className="flex flex-col gap-1 border-b border-stone-200">
+                                    <div className="aspect-video bg-stone-100 relative overflow-hidden">
                                         <img src="/adat-1.webp" alt="B2P LED wall setup for Adat Farmers Bank meeting in Thrissur" loading="lazy" decoding="async" width="485" height="1024" className="w-full h-full object-cover" />
                                     </div>
                                     <div className="grid grid-cols-2 gap-1">
-                                        <div className="aspect-video bg-slate-100 relative overflow-hidden">
+                                        <div className="aspect-video bg-stone-100 relative overflow-hidden">
                                             <img src="/adat-2.webp" alt="LED wall installation by B2P International at Adat Farmers Bank event" loading="lazy" decoding="async" width="485" height="1024" className="w-full h-full object-cover" />
                                         </div>
-                                        <div className="aspect-video bg-slate-100 relative overflow-hidden">
+                                        <div className="aspect-video bg-stone-100 relative overflow-hidden">
                                             <img src="/adat-3.webp" alt="B2P technician installing LED wall for Adat Farmers Bank event in Thrissur" loading="lazy" decoding="async" width="485" height="1024" className="w-full h-full object-cover" />
                                         </div>
                                     </div>
@@ -453,14 +453,14 @@ const LedWall = () => {
                                 <div className="p-8">
                                     <div className="flex items-center gap-2 mb-4">
                                         <span className="bg-brand-secondary/10 text-brand-secondary text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Corporate Event</span>
-                                        <span className="bg-slate-100 text-slate-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1"><MapPin size={12} /> Thrissur</span>
+                                        <span className="bg-stone-100 text-stone-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1"><MapPin size={12} /> Thrissur</span>
                                     </div>
-                                    <h3 className="text-2xl font-black text-slate-900 mb-3">Adat Farmers Bank Meeting</h3>
-                                    <p className="text-slate-600 leading-relaxed mb-6">
+                                    <h3 className="text-2xl font-extrabold text-stone-900 mb-3">Adat Farmers Bank Meeting</h3>
+                                    <p className="text-stone-600 leading-relaxed mb-6">
                                         Provided a professional LED visual backdrop for the Adat Farmers Bank meeting, which featured a celebrity guest appearance. The setup featured an approximately 100-foot LED wall.
                                     </p>
-                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-                                        <p className="text-sm text-slate-700"><strong>Scale:</strong> Approximately 100-foot LED wall setup</p>
+                                    <div className="bg-stone-50 p-4 rounded-xl border border-stone-100">
+                                        <p className="text-sm text-stone-700"><strong>Scale:</strong> Approximately 100-foot LED wall setup</p>
                                     </div>
                                 </div>
                             </motion.div>
@@ -471,10 +471,10 @@ const LedWall = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.2 }}
-                                className="rounded-3xl border-2 border-dashed border-slate-300 bg-slate-50 p-12 text-center flex flex-col items-center justify-center min-h-[300px]"
+                                className="rounded-lg border-2 border-dashed border-stone-300 bg-stone-50 p-12 text-center flex flex-col items-center justify-center min-h-[300px]"
                             >
-                                <p className="text-slate-500 font-medium text-lg">More Case Studies Coming Soon</p>
-                                <p className="text-slate-400 text-sm mt-2">Space reserved for additional genuine B2P project evidence.</p>
+                                <p className="text-stone-500 font-medium text-lg">More Case Studies Coming Soon</p>
+                                <p className="text-stone-400 text-sm mt-2">Space reserved for additional genuine B2P project evidence.</p>
                             </motion.div>
                         </div>
                     </div>
@@ -482,17 +482,17 @@ const LedWall = () => {
             </section>
 
             {/* Use Cases Section */}
-            <section className="py-20 bg-white border-b border-slate-200">
+            <section className="py-20 bg-white border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <motion.div 
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Weddings & Receptions</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Weddings & Receptions</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 Add a spectacular visual centrepiece to your Kerala wedding with an LED video wall from B2P International. Display live camera feeds so every guest sees the ceremony clearly, run beautiful photo slideshows during dinner, or screen cinematic wedding films. Our LED wall rental for weddings in Kerala is available across all districts — from intimate indoor receptions to grand outdoor celebrations.
                             </p>
                         </motion.div>
@@ -501,10 +501,10 @@ const LedWall = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Corporate Events & Conferences</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Corporate Events & Conferences</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 Make your product launch, annual day, or corporate conference unforgettable with a professional LED video wall. Display presentations, live demos, brand videos, and speaker feeds in stunning high definition. Our corporate LED screen rental service covers Thrissur, Kochi, Ernakulam, and all major business hubs across Kerala.
                             </p>
                         </motion.div>
@@ -513,10 +513,10 @@ const LedWall = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Political Rallies & Public Meetings</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Political Rallies & Public Meetings</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 LED walls are essential for large political gatherings and public meetings in Kerala. Ensure your candidate's message reaches every corner of the crowd with our high-brightness outdoor LED screens. We offer LED wall hire for political events and election rallies across all constituencies and districts in Kerala, with fast setup and reliable on-site technical support.
                             </p>
                         </motion.div>
@@ -525,10 +525,10 @@ const LedWall = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 }}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+                            className="bg-white p-8 rounded-lg shadow-sm border border-stone-100"
                         >
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">Concerts, Stage Shows & Cultural Events</h3>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h3 className="text-xl font-bold text-stone-900 mb-4">Concerts, Stage Shows & Cultural Events</h3>
+                            <p className="text-stone-600 leading-relaxed">
                                 Elevate the audience experience at concerts, cultural festivals, Onam celebrations, and entertainment events with our large-format outdoor LED display walls. Our screens deliver vibrant, lag-free visuals that make every performance more impressive — visible clearly from the front row to the back of the largest venues in Kerala.
                             </p>
                         </motion.div>
@@ -537,7 +537,7 @@ const LedWall = () => {
             </section>
 
             {/* Coverage Area Section */}
-            <section className="py-20 bg-slate-50 border-b border-slate-100">
+            <section className="py-20 bg-stone-50 border-b border-stone-100">
                 <div className="container mx-auto px-6 max-w-7xl">
                     <div className="max-w-4xl mx-auto text-center">
                         <motion.div
@@ -545,8 +545,8 @@ const LedWall = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                         >
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">LED Wall Rental in Thrissur & Kerala</h2>
-                            <p className="text-lg text-slate-600 leading-relaxed text-left md:text-center">
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6">LED Wall Rental in Thrissur & Kerala</h2>
+                            <p className="text-lg text-stone-600 leading-relaxed text-left md:text-center">
                                 We provide LED wall rental and LED video wall hire across Thrissur, Kochi, Ernakulam, Palakkad, Kozhikode, Malappuram, Kannur, Kollam, Kottayam, Thiruvananthapuram, and all major towns and venues across Kerala. Contact us early to check availability for your event date — especially during peak wedding and election seasons.
                             </p>
                         </motion.div>
@@ -555,10 +555,10 @@ const LedWall = () => {
             </section>
 
             {/* FAQ Section */}
-            <section className="py-20 bg-white border-b border-slate-200">
+            <section className="py-20 bg-white border-b border-stone-200">
                 <div className="container mx-auto px-6 max-w-3xl">
                     <div className="text-center mb-12">
-                        <h2 className="text-3xl md:text-4xl font-black text-slate-900">Frequently Asked Questions</h2>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-stone-900">Frequently Asked Questions</h2>
                     </div>
                     <div className="space-y-4">
                         {faqItems.map((item, idx) => (
@@ -569,17 +569,17 @@ const LedWall = () => {
             </section>
 
             {/* Closing CTA */}
-            <section className="py-20 bg-[#050914] text-center">
+            <section className="py-20 bg-[#17140f] text-center">
                 <div className="container mx-auto px-6 max-w-3xl relative z-10">
-                    <h2 className="text-3xl md:text-4xl font-black text-white mb-6">Need an LED Wall for Your Next Event?</h2>
-                    <p className="text-lg text-slate-300 mb-10 leading-relaxed">
+                    <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">Need an LED Wall for Your Next Event?</h2>
+                    <p className="text-lg text-stone-300 mb-10 leading-relaxed">
                         Contact B2P International today for LED wall rental in Thrissur, Kochi, or anywhere across Kerala. WhatsApp us for instant pricing or call our Thrissur office to discuss your event requirements.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                        <a href="https://wa.me/918589909034" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300">
+                        <a href="https://wa.me/918589909034" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 bg-brand-primary">
                             WhatsApp Us Now
                         </a>
-                        <a href="tel:+918589909034" className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
+                        <a href="tel:+918589909034" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/20 transition-all duration-300">
                             Call Now
                         </a>
                     </div>

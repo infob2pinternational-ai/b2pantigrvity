@@ -78,7 +78,7 @@ const services = [
         desc: "Dynamic moving billboards with ultra-bright LED screens, audio system, and GPS tracking to dominate city streets.",
         icon: <Truck size={32} className="text-brand-primary" />,
         image: "/led-van-advertising.webp",
-        badge: "🔥 High Demand",
+        badge: "High Demand",
         highlights: [
             "14 Kerala Districts Coverage",
             "High Brightness Daylight Video",
@@ -94,7 +94,7 @@ const services = [
         desc: "High-resolution indoor and outdoor modular LED video screens for concerts, corporate events, and rallies.",
         icon: <Zap size={32} className="text-brand-secondary" />,
         image: "/led-wall-1.webp",
-        badge: "⚡ Event Favorite",
+        badge: "Event Favorite",
         highlights: [
             "Indoor & Outdoor Event Screens",
             "Custom Size Modular Setup",
@@ -110,7 +110,7 @@ const services = [
         desc: "Illuminated mobile backpack displays carried by trained promoters into high-footfall markets, malls, and events.",
         icon: <PersonStanding size={32} className="text-brand-primary" />,
         image: "/lookwalker-demo.webp",
-        badge: "🚶 Hyper-Local",
+        badge: "Hyper-Local",
         highlights: [
             "Front & Back Lit Displays",
             "Trained Brand Ambassadors",
@@ -126,7 +126,7 @@ const services = [
         desc: "Professional vehicle wraps for commercial trucks, cars, taxis, and autos using weatherproof, fade-resistant vinyl.",
         icon: <Car size={32} className="text-brand-secondary" />,
         image: "/vehicle-branding-hero-1.webp",
-        badge: "🚗 Long Lasting",
+        badge: "Long Lasting",
         highlights: [
             "Full & Partial Vinyl Wraps",
             "Custom Design & Installation",
@@ -142,7 +142,7 @@ const services = [
         desc: "End-to-end commercial ad shoots, corporate films, product launch videos, and social media reels filmed in crisp 4K.",
         icon: <Video size={32} className="text-brand-primary" />,
         image: "/video-production-preview.webp",
-        badge: "🎬 4K Cinematic",
+        badge: "4K Cinematic",
         highlights: [
             "Corporate & Brand Ad Shoots",
             "Motion Graphics & Editing",
@@ -156,7 +156,7 @@ const services = [
         category: "design_print",
         desc: "High-impact visual identity, logo design, campaign posters, social media graphics, and in-shop branding artwork.",
         icon: <Palette size={32} className="text-brand-secondary" />,
-        badge: "🎨 Custom Design",
+        badge: "Custom Design",
         highlights: [
             "Brand Identity & Logo Design",
             "Social Media Creative Kits",
@@ -171,7 +171,7 @@ const services = [
         desc: "High-speed offset & digital printing for flyers, brochures, dangles, visiting cards, pamphlets, and letterheads.",
         icon: <Printer size={32} className="text-brand-primary" />,
         image: "/printing-preview.webp",
-        badge: "🖨️ Premium Finish",
+        badge: "Premium Finish",
         highlights: [
             "Flyers, Pamphlets & Brochures",
             "Visiting Cards & Letterheads",
@@ -186,7 +186,7 @@ const services = [
         desc: "Custom 3D illuminated acrylic LED letters, glow sign boards, shopfront nameplates, and directional signs.",
         icon: <Monitor size={32} className="text-brand-secondary" />,
         image: "/signage-preview.webp",
-        badge: "✨ Illuminated 3D",
+        badge: "Illuminated 3D",
         highlights: [
             "3D Acrylic & LED Channel Letters",
             "Weatherproof Glow Sign Boards",
@@ -200,7 +200,7 @@ const services = [
         category: "outdoor",
         desc: "Prime hoarding spots, mini billboards, traffic island branding, and highway kiosks across key Kerala cities.",
         icon: <Building size={32} className="text-brand-primary" />,
-        badge: "📍 Prime Locations",
+        badge: "Prime Locations",
         highlights: [
             "High Traffic Highway Spots",
             "City Junction Kiosks",
@@ -215,7 +215,7 @@ const services = [
         desc: "Automated customer acquisition, AI chatbots, data analytics, and digital lead engines for modern businesses.",
         icon: <Bot size={32} className="text-brand-primary" />,
         image: "/ai-growth.webp",
-        badge: "🤖 Next-Gen AI",
+        badge: "AI",
         highlights: [
             "Lead Generation Automation",
             "AI Customer Support Bots",
@@ -229,7 +229,7 @@ const services = [
         category: "outdoor",
         desc: "Turnkey promotional activations combining LED vans, Lookwalkers, sound systems, and promoter teams for launches.",
         icon: <Calendar size={32} className="text-brand-primary" />,
-        badge: "🎉 Full Activation",
+        badge: "Full Activation",
         highlights: [
             "Product Launch Campaigns",
             "Mall & Festival Roadshows",
@@ -244,7 +244,7 @@ const services = [
         desc: "Strategic multi-channel advertising campaigns tailored to enterprise clients seeking regional market leadership.",
         icon: <Megaphone size={32} className="text-brand-secondary" />,
         image: "/global-marketing.webp",
-        badge: "📊 Enterprise 360°",
+        badge: "Enterprise 360°",
         highlights: [
             "Multi-Media Strategy",
             "Targeted Regional Campaigns",
@@ -258,7 +258,7 @@ const services = [
         category: "digital",
         desc: "Press release dissemination, newspaper coverage, digital PR, and event media coordination across Kerala.",
         icon: <Radio size={32} className="text-brand-secondary" />,
-        badge: "📰 Media Coverage",
+        badge: "Media Coverage",
         highlights: [
             "Kerala Print & TV Media PR",
             "Press Conference Setup",
@@ -343,16 +343,16 @@ const Services = () => {
                 ]}
             />
 
-            <div className="bg-[#0B0F19] min-h-screen text-slate-100 relative overflow-hidden">
+            <div className="bg-[#17140f] min-h-screen text-stone-100 relative overflow-hidden">
                 {/* Background Ambient Glows & Mesh Grids */}
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(var(--brand-primary-rgb),0.15),transparent_50%),radial-gradient(circle_at_bottom_right,rgba(37,99,235,0.12),transparent_40%)] pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
                 {/* Hero Header Section */}
                 <section className="relative pt-32 pb-16 lg:pt-44 lg:pb-24 z-10 overflow-hidden min-h-[85vh] flex flex-col justify-center">
                     {/* Background Dynamic Image Crossfade */}
                     <div className="absolute inset-0 w-full h-full z-0">
-                        <div className="absolute inset-0 bg-[#0B0F19]"></div>
+                        <div className="absolute inset-0 bg-[#17140f]"></div>
                         {heroImages.map((img, idx) => (
                             <img
                                 key={img.src}
@@ -366,14 +366,14 @@ const Services = () => {
                                 height="545"
                             />
                         ))}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/40 to-[#0B0F19]/80"></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/40 to-[#17140f]/80"></div>
                     </div>
 
                     <div className="container mx-auto px-6 max-w-7xl relative z-10 text-center flex flex-col items-center">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-brand-primary/30 bg-brand-primary/10 backdrop-blur-md mb-6"
+                            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-6"
                         >
                             <Sparkles size={16} className="text-brand-secondary" />
                             <span className="text-xs sm:text-sm font-bold tracking-[0.2em] text-white uppercase">
@@ -385,10 +385,10 @@ const Services = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight leading-tight max-w-5xl"
+                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight max-w-5xl"
                         >
                             Transform Your Brand with Our <br className="hidden md:inline" />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-cyan-400 to-brand-secondary">
+                            <span className="text-brand-primary">
                                 Premium Services
                             </span>
                         </motion.h1>
@@ -397,7 +397,7 @@ const Services = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-lg md:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light"
+                            className="text-lg md:text-2xl text-stone-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light"
                         >
                             From dynamic mobile LED vans and 3D acrylic signage to 4K video production and commercial printing — we deliver complete advertising solutions across all 14 districts of Kerala.
                         </motion.p>
@@ -410,18 +410,18 @@ const Services = () => {
                             className="w-full max-w-2xl relative mb-12"
                         >
                             <div className="relative flex items-center">
-                                <Search className="absolute left-5 text-slate-400" size={22} />
+                                <Search className="absolute left-5 text-stone-400" size={22} />
                                 <input
                                     type="text"
                                     placeholder="Search any service (e.g. LED Van, Video Shoot, 3D Signage, Printing)..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full pl-14 pr-6 py-4 rounded-2xl bg-white/10 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 backdrop-blur-xl transition-all shadow-xl text-base"
+                                    className="w-full pl-14 pr-6 py-4 rounded-lg bg-white/10 border border-white/15 text-white placeholder-stone-400 focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 transition-all shadow-sm text-base"
                                 />
                                 {searchQuery && (
                                     <button
                                         onClick={() => setSearchQuery('')}
-                                        className="absolute right-4 text-xs font-semibold px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg text-slate-200 transition-colors"
+                                        className="absolute right-4 text-xs font-semibold px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg text-stone-200 transition-colors"
                                     >
                                         Clear
                                     </button>
@@ -434,23 +434,23 @@ const Services = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4 }}
-                            className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl shadow-2xl"
+                            className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl bg-white/5 border border-white/10 rounded-lg p-6 shadow-sm"
                         >
                             <div className="flex flex-col items-center p-3 border-r border-white/10 last:border-0 md:last:border-r">
-                                <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-cyan-400">500+</span>
-                                <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Campaigns Executed</span>
+                                <span className="text-3xl font-extrabold text-brand-primary">500+</span>
+                                <span className="text-xs text-stone-400 uppercase tracking-wider font-semibold mt-1">Campaigns Executed</span>
                             </div>
                             <div className="flex flex-col items-center p-3 border-r border-white/10 md:border-r">
-                                <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-brand-secondary">14</span>
-                                <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Kerala Districts</span>
+                                <span className="text-3xl font-extrabold text-brand-primary">14</span>
+                                <span className="text-xs text-stone-400 uppercase tracking-wider font-semibold mt-1">Kerala Districts</span>
                             </div>
                             <div className="flex flex-col items-center p-3 border-r border-white/10 last:border-0">
-                                <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-secondary to-purple-400">100%</span>
-                                <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Full Setup Included</span>
+                                <span className="text-3xl font-extrabold text-brand-primary">100%</span>
+                                <span className="text-xs text-stone-400 uppercase tracking-wider font-semibold mt-1">Full Setup Included</span>
                             </div>
                             <div className="flex flex-col items-center p-3">
-                                <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">4.9 ★</span>
-                                <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Client Rating</span>
+                                <span className="text-3xl font-extrabold text-brand-primary">4.9 </span>
+                                <span className="text-xs text-stone-400 uppercase tracking-wider font-semibold mt-1">Client Rating</span>
                             </div>
                         </motion.div>
                     </div>
@@ -459,7 +459,7 @@ const Services = () => {
                 {/* Filter Tabs Section */}
                 <section className="relative z-20 pb-8">
                     <div className="container mx-auto px-6 max-w-7xl">
-                        <div className="flex items-center justify-center gap-3 flex-wrap bg-white/5 border border-white/10 p-3 rounded-2xl backdrop-blur-xl max-w-5xl mx-auto">
+                        <div className="flex items-center justify-center gap-3 flex-wrap bg-white/5 border border-white/10 p-3 rounded-lg max-w-5xl mx-auto">
                             {categories.map((cat) => {
                                 const count = cat.id === 'all'
                                     ? services.length
@@ -472,13 +472,13 @@ const Services = () => {
                                         onClick={() => setActiveTab(cat.id)}
                                         className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-300 ${
                                             isActive
-                                                ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-lg shadow-brand-primary/20 scale-105'
-                                                : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
+                                                ? 'text-white shadow-lg scale-105 bg-brand-primary'
+                                                : 'bg-white/5 text-stone-300 hover:bg-white/10 hover:text-white'
                                         }`}
                                     >
                                         {cat.icon}
                                         <span>{cat.label}</span>
-                                        <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-slate-400'}`}>
+                                        <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-stone-400'}`}>
                                             {count}
                                         </span>
                                     </button>
@@ -492,10 +492,10 @@ const Services = () => {
                 <section className="py-12 relative z-10">
                     <div className="container mx-auto px-6 max-w-7xl">
                         {filteredServices.length === 0 ? (
-                            <div className="text-center py-16 bg-white/5 rounded-3xl border border-white/10 max-w-2xl mx-auto">
-                                <SlidersHorizontal size={48} className="text-slate-500 mx-auto mb-4" />
+                            <div className="text-center py-16 bg-white/5 rounded-lg border border-white/10 max-w-2xl mx-auto">
+                                <SlidersHorizontal size={48} className="text-stone-500 mx-auto mb-4" />
                                 <h3 className="text-2xl font-bold text-white mb-2">No Services Found</h3>
-                                <p className="text-slate-400 mb-6">No matching service found for "{searchQuery}". Try searching another keyword.</p>
+                                <p className="text-stone-400 mb-6">No matching service found for "{searchQuery}". Try searching another keyword.</p>
                                 <button
                                     onClick={() => { setSearchQuery(''); setActiveTab('all'); }}
                                     className="px-6 py-3 rounded-xl bg-brand-primary text-white font-bold hover:bg-brand-primary/80 transition-colors"
@@ -514,9 +514,9 @@ const Services = () => {
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={{ opacity: 0, scale: 0.9 }}
                                             transition={{ duration: 0.4, delay: index * 0.05 }}
-                                            className="group relative rounded-3xl p-[1px] bg-gradient-to-br from-white/15 via-white/5 to-transparent hover:from-brand-primary/60 hover:to-brand-secondary/60 transition-all duration-500 overflow-hidden flex flex-col h-full shadow-xl hover:shadow-2xl hover:shadow-brand-primary/10"
+                                            className="group relative rounded-lg p-[1px] bg-gradient-to-br from-white/15 via-white/5 to-transparent hover:from-brand-primary/60 hover:to-brand-secondary/60 transition-all duration-500 overflow-hidden flex flex-col h-full shadow-sm hover:shadow-sm"
                                         >
-                                            <div className="relative h-full bg-[#131B2C]/90 backdrop-blur-2xl rounded-[1.4rem] overflow-hidden flex flex-col z-10">
+                                            <div className="relative h-full bg-[#17140f]/90 rounded-lg overflow-hidden flex flex-col z-10">
                                                 
                                                 {/* Header Image Preview or Gradient Box */}
                                                 {service.image ? (
@@ -530,17 +530,17 @@ const Services = () => {
                                                             height="576"
                                                             className="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-700 ease-out"
                                                         />
-                                                        <div className="absolute inset-0 bg-gradient-to-t from-[#131B2C] via-[#131B2C]/40 to-transparent"></div>
-                                                        <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold bg-brand-primary/90 backdrop-blur-md text-white shadow-lg uppercase tracking-wider">
+                                                        <div className="absolute inset-0 bg-gradient-to-t from-[#17140f] via-[#17140f]/40 to-transparent"></div>
+                                                        <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold bg-brand-primary/90 text-white shadow-lg uppercase tracking-wider">
                                                             {service.badge}
                                                         </span>
                                                     </div>
                                                 ) : (
                                                     <div className="relative p-6 bg-gradient-to-br from-white/10 to-white/5 border-b border-white/10 flex items-center justify-between">
-                                                        <div className="w-14 h-14 rounded-2xl bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center shadow-lg">
+                                                        <div className="w-14 h-14 rounded-lg bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center shadow-lg">
                                                             {service.icon}
                                                         </div>
-                                                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-white/10 backdrop-blur-md text-slate-200 border border-white/15 uppercase tracking-wider">
+                                                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-white/10 text-stone-200 border border-white/15 uppercase tracking-wider">
                                                             {service.badge}
                                                         </span>
                                                     </div>
@@ -554,12 +554,12 @@ const Services = () => {
                                                                 {React.cloneElement(service.icon, { size: 24 })}
                                                             </div>
                                                         )}
-                                                        <h3 className="text-2xl font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-300 transition-all">
+                                                        <h3 className="text-2xl font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-stone-300 transition-all">
                                                             {service.title}
                                                         </h3>
                                                     </div>
 
-                                                    <p className="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+                                                    <p className="text-stone-400 text-sm leading-relaxed mb-6 font-light">
                                                         {service.desc}
                                                     </p>
 
@@ -567,7 +567,7 @@ const Services = () => {
                                                     {service.highlights && (
                                                         <ul className="space-y-2 mb-8 mt-auto pt-4 border-t border-white/10">
                                                             {service.highlights.map((h, i) => (
-                                                                <li key={i} className="flex items-center gap-2 text-xs font-medium text-slate-300">
+                                                                <li key={i} className="flex items-center gap-2 text-xs font-medium text-stone-300">
                                                                     <CheckCircle2 size={15} className="text-brand-primary shrink-0" />
                                                                     <span>{h}</span>
                                                                 </li>
@@ -608,16 +608,16 @@ const Services = () => {
                 </section>
 
                 {/* FAQ Accordion Section */}
-                <section className="py-20 relative z-10 border-t border-white/10 bg-[#070A12]">
+                <section className="py-20 relative z-10 border-t border-white/10 bg-[#17140f]">
                     <div className="container mx-auto px-6 max-w-4xl">
                         <div className="text-center mb-16">
                             <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-brand-primary/10 border border-brand-primary/30 text-brand-primary uppercase tracking-widest mb-4 inline-block">
                                 Have Questions?
                             </span>
-                            <h2 className="text-3xl md:text-4xl font-black text-white mb-4">
-                                Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Questions</span>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
+                                Frequently Asked <span className="text-brand-primary">Questions</span>
                             </h2>
-                            <p className="text-slate-400 text-lg">
+                            <p className="text-stone-400 text-lg">
                                 Quick answers regarding our advertising timelines, pricing, and Kerala campaign planning.
                             </p>
                         </div>
@@ -629,7 +629,7 @@ const Services = () => {
                                 return (
                                     <div
                                         key={index}
-                                        className="rounded-2xl border border-white/10 bg-[#131B2C]/90 overflow-hidden transition-colors"
+                                        className="rounded-lg border border-white/10 bg-[#17140f]/90 overflow-hidden transition-colors"
                                     >
                                         <button
                                             onClick={() => setOpenFaqIndex(isOpen ? null : index)}
@@ -648,7 +648,7 @@ const Services = () => {
                                                     exit={{ height: 0, opacity: 0 }}
                                                     transition={{ duration: 0.3 }}
                                                 >
-                                                    <div className="px-6 pb-6 text-slate-300 leading-relaxed border-t border-white/5 pt-4 text-base font-light">
+                                                    <div className="px-6 pb-6 text-stone-300 leading-relaxed border-t border-white/5 pt-4 text-base font-light">
                                                         {faq.answer}
                                                     </div>
                                                 </motion.div>
@@ -664,17 +664,17 @@ const Services = () => {
                 {/* Instant Consultation Bottom Banner */}
                 <section className="py-20 relative z-10">
                     <div className="container mx-auto px-6 max-w-6xl">
-                        <div className="relative rounded-3xl p-10 md:p-14 bg-gradient-to-r from-brand-primary/20 via-brand-secondary/20 to-purple-900/20 border border-white/20 backdrop-blur-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div className="relative rounded-lg p-10 md:p-14 bg-ink border border-white/10 overflow-hidden shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
                             <div className="absolute inset-0 bg-gradient-to-r from-brand-primary/10 to-transparent pointer-events-none"></div>
 
                             <div className="relative z-10 max-w-2xl text-left">
                                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white uppercase tracking-wider mb-4 inline-block border border-white/15">
                                     Instant Campaign Consultation
                                 </span>
-                                <h3 className="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">
-                                    Ready to Launch Your Next <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-cyan-400 to-brand-secondary">Kerala Campaign?</span>
+                                <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">
+                                    Ready to Launch Your Next <span className="text-brand-primary">Kerala Campaign?</span>
                                 </h3>
-                                <p className="text-slate-300 text-lg font-light">
+                                <p className="text-stone-300 text-lg font-light">
                                     Talk directly with our campaign specialists for route selection, venue permits, video production rates, and customized packages.
                                 </p>
                             </div>
@@ -682,14 +682,14 @@ const Services = () => {
                             <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0 w-full md:w-auto">
                                 <button
                                     onClick={() => handleWhatsAppBooking('Custom Marketing Campaign')}
-                                    className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300"
+                                    className="inline-flex items-center justify-center gap-3 text-white px-8 py-4 rounded-lg font-bold transition-all duration-300 bg-brand-primary"
                                 >
                                     <MessageCircle size={20} />
                                     WhatsApp Us Now
                                 </button>
                                 <a
                                     href="tel:+918589909034"
-                                    className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all duration-300"
+                                    className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-lg font-bold hover:bg-white/20 transition-all duration-300"
                                 >
                                     <PhoneCall size={20} />
                                     Call Now

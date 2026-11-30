@@ -88,8 +88,8 @@ const Locations = () => {
         ]}
       />
 
-      <section className="relative overflow-hidden bg-slate-50 px-6 py-24">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.12),transparent_30%)]" />
+      <section className="relative overflow-hidden bg-stone-50 px-6 py-24">
+        <div className="absolute inset-0" />
         <div className="relative mx-auto max-w-7xl">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -97,21 +97,21 @@ const Locations = () => {
             viewport={{ once: true }}
             className="mx-auto mb-16 max-w-4xl text-center"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-primary/15 bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.28em] text-brand-primary shadow-sm">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-primary/15 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.28em] text-brand-primary shadow-sm">
               <MapPin size={14} />
               Kerala Service Areas
             </div>
-            <h1 className="text-4xl font-black tracking-tight text-slate-900 md:text-6xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-stone-900 md:text-6xl">
               LED Van Advertising Coverage for <span className="text-brand-primary">Thrissur and Kerala</span>
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-600 md:text-xl">
+            <p className="mt-6 text-lg leading-relaxed text-stone-600 md:text-xl">
               Planning a showroom launch, a district roadshow, or a campaign across several towns? Explore the local pages below for examples of routes and campaign stops in Kerala. When requesting a quote, share your dates, the neighbourhoods you want to cover, and whether the vehicle should travel between locations or spend time at selected stops.
             </p>
           </motion.div>
 
-          <div className="mx-auto mb-12 max-w-4xl rounded-[2rem] border border-slate-200 bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-black text-slate-900 sm:text-2xl">Choose the right format for your route</h2>
-            <p className="mt-3 leading-relaxed text-slate-600">
+          <div className="mx-auto mb-12 max-w-4xl rounded-lg border border-stone-200 bg-white p-6 sm:p-8">
+            <h2 className="text-xl font-extrabold text-stone-900 sm:text-2xl">Choose the right format for your route</h2>
+            <p className="mt-3 leading-relaxed text-stone-600">
               For a single shop opening, start with the streets customers use to reach the shop and identify a stop where people can see the screen. For a multi-town roadshow, list the priority towns and the time you want to spend in each. If your campaign centres on a stage or a crowded venue, share the proposed vehicle position so we can discuss the viewing angle and screen height.
             </p>
             <a href="/led-van-advertising" className="mt-4 inline-flex items-center gap-2 font-bold text-brand-primary">
@@ -127,15 +127,15 @@ const Locations = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/60"
+                className="rounded-lg border border-stone-200 bg-white p-7 shadow-lg"
               >
-                <p className="text-xs font-black uppercase tracking-[0.24em] text-brand-primary">Coverage Area</p>
-                <h2 className="mt-4 text-2xl font-black text-slate-900">{area.name}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.label}</p>
+                <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-brand-primary">Coverage Area</p>
+                <h2 className="mt-4 text-2xl font-extrabold text-stone-900">{area.name}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-stone-600">{area.label}</p>
                 {area.path ? (
                   <Link
                     to={area.path}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-primary transition-colors hover:text-brand-secondary"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-brand-primary transition-colors hover:text-brand-secondary"
                   >
                     View local page
                     <ArrowRight size={16} />
@@ -143,7 +143,7 @@ const Locations = () => {
                 ) : (
                   <a
                     href="/#contact"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-black text-brand-primary transition-colors hover:text-brand-secondary"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-brand-primary transition-colors hover:text-brand-secondary"
                   >
                     Ask about coverage
                     <ArrowRight size={16} />
@@ -161,13 +161,13 @@ const Locations = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg shadow-slate-200/50"
+                className="rounded-lg border border-stone-200 bg-white p-8 shadow-lg"
               >
-                <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-primary/10 text-brand-primary">
+                <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-lg bg-brand-primary/10 text-brand-primary">
                   <item.icon size={28} />
                 </div>
-                <h3 className="text-2xl font-black text-slate-900">{item.title}</h3>
-                <p className="mt-4 leading-relaxed text-slate-600">{item.description}</p>
+                <h3 className="text-2xl font-extrabold text-stone-900">{item.title}</h3>
+                <p className="mt-4 leading-relaxed text-stone-600">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -176,39 +176,39 @@ const Locations = () => {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-20 rounded-[2.5rem] bg-[#071120] p-10 text-white shadow-2xl"
+            className="mt-20 rounded-lg bg-[#17140f] p-10 text-white shadow-sm"
           >
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-300">Local SEO Landing Pages</p>
-            <h2 className="mt-4 text-3xl font-black md:text-4xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-stone-300">Local SEO Landing Pages</p>
+            <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">
               Start with our <span className="text-brand-primary">Thrissur location page</span>
             </h2>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-300 md:text-lg">
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-stone-300 md:text-lg">
               We now have dedicated location pages for Thrissur, Kochi, and Kozhikode. These pages are built to
               support city-specific indexing, stronger internal linking, and better relevance for local search terms.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <Link
                 to="/locations/thrissur"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-black text-slate-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-primary hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-extrabold text-stone-950 transition-all duration-300 hover:bg-brand-primary hover:text-white"
               >
                 Open Thrissur Page
                 <ArrowRight size={18} />
               </Link>
               <Link
                 to="/locations/kochi"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-black text-white transition-all duration-300 hover:border-brand-primary hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:border-brand-primary hover:bg-white/10"
               >
                 Open Kochi Page
               </Link>
               <Link
                 to="/locations/kozhikode"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-black text-white transition-all duration-300 hover:border-brand-primary hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:border-brand-primary hover:bg-white/10"
               >
                 Open Kozhikode Page
               </Link>
               <Link
                 to="/locations/trivandrum"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-black text-white transition-all duration-300 hover:border-brand-primary hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:border-brand-primary hover:bg-white/10"
               >
                 Open Trivandrum Page
               </Link>
