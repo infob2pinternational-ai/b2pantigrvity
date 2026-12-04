@@ -1,9 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import van1 from '../assets/images/van1.webp';
-import van2 from '../assets/images/van2.webp';
-import van3 from '../assets/images/van3.webp';
+import { Link } from 'react-router-dom';
 import Seo from './Seo';
 import { buildBreadcrumbSchema, buildFaqSchema, buildWebPageSchema, localBusinessSchema } from '../lib/seo';
 
@@ -12,10 +10,62 @@ const GALLERY_DESCRIPTION =
     'Explore campaign photos and case studies of LED van roadshows, LED wall installations, and lookwalker promotions across Thrissur, Kochi, and all of Kerala.';
 
 const Gallery = () => {
-    const images = [
-        { id: 1, src: van1, alt: "B2P International LED advertising van campaign in Thrissur Kerala" },
-        { id: 2, src: van2, alt: "Mobile LED advertising van by B2P International during a Kerala brand campaign" },
-        { id: 3, src: van3, alt: "B2P International LED van advertising display for outdoor promotion in Kerala" }
+    const groups = [
+        {
+            id: 'led-vans',
+            title: 'LED van advertising',
+            blurb: 'Single, double and triple-sided vans that carry your video ad through city streets, markets and highways.',
+            link: { to: '/led-van-advertising', label: 'See LED van rental packages' },
+            items: [
+                { src: '/led-van-gallery-1.webp', w: 1536, h: 1024, alt: 'White B2P LED advertising van with a large side screen parked on a wet city street at dusk', caption: 'Single-screen LED van at dusk, where a bright screen is easiest to notice.' },
+                { src: '/led-van-gallery-2.webp', w: 1448, h: 1086, alt: 'Two black B2P LED vans showing advertising videos in a city at night', caption: 'Double-sided LED vans show the same ad to traffic on both sides of the road.' },
+                { src: '/led-van-gallery-3.webp', w: 1448, h: 1086, alt: 'Black B2P LED van with a lit side screen on a waterfront road', caption: 'High-brightness van screens stay readable in daylight and stand out after dark.' },
+                { src: '/led-van-gallery-4.webp', w: 1448, h: 1086, alt: 'B2P LED van advertising display parked in front of a city skyline', caption: 'Route and timing planned around where your audience gathers.' },
+            ],
+        },
+        {
+            id: 'led-walls',
+            title: 'LED wall rental for events',
+            blurb: 'Indoor and outdoor LED screens for stages, launches, weddings, rallies and corporate events.',
+            link: { to: '/led-wall-rental', label: 'See LED wall rental' },
+            items: [
+                { src: '/led-wall-1.webp', w: 1024, h: 682, alt: 'Large LED wall on an outdoor stage with seating and lighting rigs', caption: 'Outdoor stage LED wall with truss and lighting.' },
+                { src: '/led-wall-2.webp', w: 1024, h: 576, alt: 'LED video wall behind a stage at a seated evening event', caption: 'Seated event with a full-width LED backdrop.' },
+                { src: '/led-wall-3.webp', w: 1024, h: 576, alt: 'Crowd in front of a large LED screen at a live event', caption: 'Large-audience event where the screen is visible from the back rows.' },
+                { src: '/led-wall-image2.webp', w: 960, h: 540, alt: 'Indoor hall stage with LED screens showing a live programme', caption: 'Indoor hall setup with multiple LED screens.' },
+            ],
+        },
+        {
+            id: 'lookwalkers',
+            title: 'Lookwalker advertising',
+            blurb: 'Walking LED screens worn by trained promoters in malls, markets and busy streets.',
+            link: { to: '/lookwalker-advertising', label: 'See lookwalker advertising' },
+            items: [
+                { src: '/lookwalker-hero.webp', w: 1024, h: 1024, alt: 'Promoters carrying lookwalker LED screens through a busy city street', caption: 'Promoters in a high-footfall street.' },
+                { src: '/lookwalker-gallery-1.webp', w: 1200, h: 600, alt: 'Two lookwalker promoters walking down a tree-lined road', caption: 'Walking screens put your message at eye level.' },
+            ],
+        },
+        {
+            id: 'vehicle-branding',
+            title: 'Vehicle branding',
+            blurb: 'Full and partial wraps for cars, autos, taxis and commercial fleets.',
+            link: { to: '/vehicle-branding', label: 'See vehicle branding' },
+            items: [
+                { src: '/vehicle-branding-hero-1.webp', w: 1024, h: 562, alt: 'Branded car, truck, auto-rickshaw and taxi with advertising wraps', caption: 'A mixed fleet of cars, autos and trucks carrying one campaign.' },
+                { src: '/vehicle-branding-hero-2.webp', w: 1024, h: 558, alt: 'Vehicles being wrapped at a vehicle branding installation centre', caption: 'Vinyl wraps being fitted at an installation centre.' },
+            ],
+        },
+        {
+            id: 'signage-print-video',
+            title: 'Signage, printing and video',
+            blurb: 'The rest of our work: shop signage, commercial printing and corporate video.',
+            link: { to: '/services', label: 'See all services' },
+            items: [
+                { src: '/signage-preview.webp', w: 1376, h: 768, alt: 'Illuminated 3D shopfront sign at dusk', caption: '3D illuminated shopfront signage.' },
+                { src: '/printing-preview.webp', w: 1376, h: 768, alt: 'Commercial printing press producing colourful print jobs', caption: 'Commercial printing for brochures, flyers and large formats.' },
+                { src: '/video-production-preview.webp', w: 1376, h: 768, alt: 'Video production studio with cameras and lighting', caption: 'Corporate and promotional video production.' },
+            ],
+        },
     ];
 
     const benefits = [
@@ -84,32 +134,36 @@ const Gallery = () => {
                     </motion.p>
                 </div>
 
-                {/* Image Gallery */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-                    {images.map((img, index) => (
-                        <motion.div
-                            key={img.id}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1, duration: 0.5 }}
-                            className="relative group rounded-3xl overflow-hidden shadow-lg h-80 bg-white"
-                        >
-                            <img
-                                src={img.src}
-                                alt={img.alt}
-                                loading="lazy"
-                                decoding="async"
-                                width="1024"
-                                height="682"
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            <div className="absolute inset-0 bg-gradient-to-br from-brand-primary to-brand-secondary mix-blend-overlay opacity-0 group-hover:opacity-60 transition-opacity duration-500 pointer-events-none"></div>
-                            <div className="absolute bottom-0 left-0 w-full p-8 translate-y-8 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                                <span className="text-xl font-bold text-white tracking-wide">Premium LED Activation</span>
+                {/* Image Gallery, grouped by service */}
+                <div className="space-y-20 mb-20">
+                    {groups.map((group) => (
+                        <section key={group.id} aria-labelledby={`gallery-${group.id}`}>
+                            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+                                <div className="max-w-2xl">
+                                    <h2 id={`gallery-${group.id}`} className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">{group.title}</h2>
+                                    <p className="text-slate-600 text-lg leading-relaxed">{group.blurb}</p>
+                                </div>
+                                <Link to={group.link.to} className="inline-flex items-center gap-2 font-semibold text-brand-primary hover:gap-3 transition-all shrink-0">
+                                    {group.link.label} <ArrowRight size={18} />
+                                </Link>
                             </div>
-                        </motion.div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {group.items.map((img) => (
+                                    <figure key={img.src} className="rounded-2xl overflow-hidden bg-white border border-slate-200">
+                                        <img
+                                            src={img.src}
+                                            alt={img.alt}
+                                            loading="lazy"
+                                            decoding="async"
+                                            width={img.w}
+                                            height={img.h}
+                                            className="w-full aspect-[4/3] object-cover"
+                                        />
+                                        <figcaption className="p-4 text-sm text-slate-600 leading-relaxed">{img.caption}</figcaption>
+                                    </figure>
+                                ))}
+                            </div>
+                        </section>
                     ))}
                 </div>
 
