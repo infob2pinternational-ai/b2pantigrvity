@@ -38,6 +38,10 @@ try {
       throw new Error(`Expected one H1 and a canonical link for ${pathname}`);
     }
 
+    if ((body.match(/id="contact"/g) ?? []).length !== 1) {
+      throw new Error(`Expected exactly one contact anchor for ${pathname}`);
+    }
+
     const page = template
       .replace('<!-- page-head -->', () => head.replace(/<(title|meta|link)(?=[\s>])/g, '<$1 data-prerendered-head=""'))
       .replace('<div id="root"></div>', () => body);

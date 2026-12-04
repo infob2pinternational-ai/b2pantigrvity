@@ -16,11 +16,20 @@ const lazyPages = Object.fromEntries(
   Object.entries(pageLoaders).map(([name, load]) => [name, lazy(load)]),
 );
 
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
+const ScrollToLocation = () => {
+  const { pathname, hash } = useLocation();
+  const previousPath = useRef(null);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const changedPage = previousPath.current !== pathname;
+    previousPath.current = pathname;
+    if (hash === '#contact') {
+      document.getElementById('contact')?.scrollIntoView();
+    } else if (changedPage && !hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+
   return null;
 };
 
@@ -28,14 +37,21 @@ const LoadingBlock = ({ height = 'min-h-[160px]' }) => (
   <div className={`${height} w-full animate-pulse bg-slate-50`} aria-hidden="true" />
 );
 
-const DeferredSection = ({ children, height }) => {
+const ContactSection = () => {
+  const { hash } = useLocation();
   const containerRef = useRef(null);
   const [shouldRender, setShouldRender] = useState(false);
+  const placeholder = <LoadingBlock height="min-h-[760px]" />;
 
   useEffect(() => {
     const node = containerRef.current;
     if (!node || shouldRender) {
       return undefined;
+    }
+
+    if (hash === '#contact' || !('IntersectionObserver' in window)) {
+      const frame = window.requestAnimationFrame(() => setShouldRender(true));
+      return () => window.cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(
@@ -51,12 +67,12 @@ const DeferredSection = ({ children, height }) => {
     observer.observe(node);
 
     return () => observer.disconnect();
-  }, [shouldRender]);
+  }, [hash, shouldRender]);
 
   return (
-    <div ref={containerRef}>
-      {shouldRender ? children : <LoadingBlock height={height} />}
-    </div>
+    <section id="contact" aria-label="Contact B2P International" tabIndex={-1} ref={containerRef} className="scroll-mt-24">
+      {shouldRender ? <Suspense fallback={placeholder}><Contact /></Suspense> : placeholder}
+    </section>
   );
 };
 
@@ -86,7 +102,7 @@ const RouteElement = ({ children, height = 'min-h-[70vh]' }) => (
 function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } = {}) {
   return (
     <Router {...routerProps}>
-      <ScrollToTop />
+      <ScrollToLocation />
       <div className="font-outfit text-slate-900 bg-slate-50 antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen">
         <Navbar />
 
@@ -117,11 +133,7 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
           </Routes>
         </main>
 
-        <DeferredSection height="min-h-[760px]">
-          <Suspense fallback={<LoadingBlock height="min-h-[760px]" />}>
-            <Contact />
-          </Suspense>
-        </DeferredSection>
+        <ContactSection />
         <Suspense fallback={<LoadingBlock height="min-h-[280px]" />}>
           <pages.Footer />
         </Suspense>

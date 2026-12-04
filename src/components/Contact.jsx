@@ -56,7 +56,7 @@ const Contact = () => {
     };
 
     return (
-        <section id="contact" className="py-20 md:py-24 bg-slate-50 relative">
+        <div className="py-20 md:py-24 bg-slate-50 relative">
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
 
@@ -227,7 +227,7 @@ const Contact = () => {
 
                 </div>
             </div>
-        </section>
+        </div>
     );
 };
 
