@@ -1,3 +1,4 @@
+import { matchesServiceSearch } from '../lib/serviceSearch.js';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -301,17 +302,14 @@ const Services = () => {
 
     const phoneNumber = "918589909034";
 
-    const handleWhatsAppBooking = (serviceName) => {
+    const getWhatsAppBookingUrl = (serviceName) => {
         const message = `Hello B2P International! I would like to get a quote and details for your ${serviceName} service in Kerala.`;
-        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-        window.open(whatsappUrl, '_blank');
+        return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     };
 
     const filteredServices = services.filter((service) => {
         const matchesCategory = activeTab === 'all' || service.category === activeTab;
-        const matchesSearch =
-            service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            service.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesSearch = matchesServiceSearch(service, searchQuery);
         return matchesCategory && matchesSearch;
     });
 
@@ -413,6 +411,7 @@ const Services = () => {
                                 <Search className="absolute left-5 text-slate-400" size={22} />
                                 <input
                                     type="text"
+                                    aria-label="Search services"
                                     placeholder="Search any service (e.g. LED Van, Video Shoot, 3D Signage, Printing)..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -586,8 +585,8 @@ const Services = () => {
                                                                 <ArrowRight size={18} className="group-hover/link:translate-x-1 transition-transform" />
                                                             </Link>
                                                         )}
-                                                        <button
-                                                            onClick={() => handleWhatsAppBooking(service.title)}
+                                                        <a
+                                                            href={getWhatsAppBookingUrl(service.title)} target="_blank" rel="noopener noreferrer"
                                                             className="w-full flex items-center justify-between py-3 px-5 bg-white/5 border border-white/10 hover:border-brand-secondary/50 text-white rounded-xl font-bold text-sm hover:bg-gradient-to-r hover:from-brand-primary hover:to-brand-secondary transition-all duration-300 group/btn"
                                                         >
                                                             <span className="flex items-center gap-2">
@@ -595,7 +594,7 @@ const Services = () => {
                                                                 Book / Get Free Quote
                                                             </span>
                                                             <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
-                                                        </button>
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -680,13 +679,13 @@ const Services = () => {
                             </div>
 
                             <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0 w-full md:w-auto">
-                                <button
-                                    onClick={() => handleWhatsAppBooking('Custom Marketing Campaign')}
+                                <a
+                                    href={getWhatsAppBookingUrl('Custom Marketing Campaign')} target="_blank" rel="noopener noreferrer"
                                     className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 hover:shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.5)] transition-all duration-300"
                                 >
                                     <MessageCircle size={20} />
                                     WhatsApp Us Now
-                                </button>
+                                </a>
                                 <a
                                     href="tel:+918589909034"
                                     className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all duration-300"

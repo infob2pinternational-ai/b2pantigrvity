@@ -34,9 +34,13 @@ npm run dev
 | `VITE_SUPABASE_URL` | Vercel (all environments) | Supabase API URL for the contact form |
 | `VITE_SUPABASE_ANON_KEY` | Vercel (all environments) | Supabase publishable key (browser-safe) |
 
-If either is missing at build time the contact form shows "Service Unavailable".
+If either is missing at build time, the contact form shows an unavailable message and offers phone and WhatsApp alternatives.
 
 ## Adding a page
 
 1. Add the component under `src/components/` and register it in `src/pageLoaders.js` and the routes in `src/App.jsx`.
 2. Add the URL to `public/sitemap.xml` — the prerender step builds every URL listed there.
+
+### Inquiry measurement
+
+The public site sends GA4 `generate_lead` only once the database accepts a contact form submission. `whatsapp_click` and `phone_click` measure contact-link intent separately, not messages sent or calls completed. The custom events include the current page path, not the form data or contact-link destination. A successful form submission means the record was saved; it does not indicate that an email or other notification reached staff.

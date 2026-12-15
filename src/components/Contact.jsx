@@ -1,19 +1,21 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Mail, Phone } from 'lucide-react';
+import { trackInquiry } from '../lib/inquiryAnalytics.js';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 const Contact = () => {
     const mapAddress = "10/15 Devassy Square, Marathakam Centre, Puranattukara, Thrissur";
     const mapEmbedUrl = "https://www.google.com/maps?q=B2P%20International,%2010.5526103,76.1577759&z=17&output=embed";
     const mapDirectionsUrl = "https://www.google.com/maps/place/B2P+International/@10.5526103,76.1577759,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba7ed9e0cd49fcd:0xc11fbcc27327b5c0!8m2!3d10.5526103!4d76.1577759!16s%2Fg%2F11f66qsbkt?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D";
-    const [btnText, setBtnText] = useState("Send Message");
-    const [btnColor, setBtnColor] = useState("bg-gradient-to-r from-brand-primary to-brand-secondary");
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [status, setStatus] = useState('idle');
+    const submitting = useRef(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const form = e.target;
+        if (submitting.current) return;
+
+        const form = e.currentTarget;
         const formData = new FormData(form);
         const payload = {
             name: String(formData.get('name') || '').trim(),
@@ -22,38 +24,36 @@ const Contact = () => {
             message: String(formData.get('message') || '').trim(),
         };
 
-        setIsSubmitting(true);
-        setBtnText("Sending...");
+        if (!payload.name || !payload.email || !payload.service || !payload.message) {
+            setStatus('invalid');
+            return;
+        }
+        if (!isSupabaseConfigured || !supabase) {
+            setStatus('unavailable');
+            return;
+        }
 
+        submitting.current = true;
+        setStatus('sending');
         try {
-            if (!isSupabaseConfigured || !supabase) {
-                setBtnText("Service Unavailable");
-                setBtnColor("bg-amber-500");
-                return;
-            }
-
             const { error } = await supabase.from('contact_messages').insert(payload);
+            if (error) throw error;
 
-            if (error) {
-                throw error;
-            }
-
-            setBtnText("Message Sent!");
-            setBtnColor("bg-green-500");
             form.reset();
-        } catch (error) {
-            console.error('Supabase form submission failed:', error);
-            setBtnText("Send Failed");
-            setBtnColor("bg-red-500");
+            setStatus('success');
+            trackInquiry('generate_lead');
+        } catch {
+            setStatus('error');
         } finally {
-            setIsSubmitting(false);
-
-            setTimeout(() => {
-                setBtnText("Send Message");
-                setBtnColor("bg-gradient-to-r from-brand-primary to-brand-secondary");
-            }, 3000);
+            submitting.current = false;
         }
     };
+
+    const errorMessage = {
+        invalid: 'Please fill in all fields, including your name and message.',
+        unavailable: 'The form is temporarily unavailable. Please contact us by WhatsApp or phone.',
+        error: 'We couldn’t confirm your message was received. Your entries are still here. Retry or contact us directly.',
+    }[status];
 
     return (
         <div className="py-20 md:py-24 bg-slate-50 relative">
@@ -185,14 +185,15 @@ const Contact = () => {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-100 shadow-xl shadow-slate-200/50"
                     >
-                        <form onSubmit={handleSubmit} className="space-y-6">
+                        <form name="b2p-inquiry" onSubmit={handleSubmit} className="space-y-6">
+                            <fieldset disabled={status === 'sending'} className="space-y-6 min-w-0">
                             <div className="relative group">
-                                <input type="text" id="name" name="name" required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
+                                <input type="text" id="name" name="name" autoComplete="name" maxLength={200} required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
                                 <label htmlFor="name" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Name</label>
                             </div>
 
                             <div className="relative group">
-                                <input type="email" id="email" name="email" required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
+                                <input type="email" id="email" name="email" autoComplete="email" maxLength={320} required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors" placeholder=" " />
                                 <label htmlFor="email" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Email</label>
                             </div>
 
@@ -206,6 +207,7 @@ const Contact = () => {
                                     <option value="led-wall">LED Wall & Stage Rental</option>
                                     <option value="marketing">Exclusive Marketing Campaigns & Implementation</option>
                                     <option value="ai">AI-Driven Social Intelligence & Growth (ASIG)</option>
+                                    <option value="other">Other / Not sure</option>
                                 </select>
                                 <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
                                     <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -213,15 +215,29 @@ const Contact = () => {
                             </div>
 
                             <div className="relative group">
-                                <textarea id="message" name="message" rows="4" required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors resize-none" placeholder=" "></textarea>
+                                <textarea id="message" name="message" rows="4" maxLength={5000} required className="peer w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl text-slate-900 focus:outline-none focus:border-brand-primary focus:bg-white transition-colors resize-none" placeholder=" "></textarea>
                                 <label htmlFor="message" className="absolute left-6 top-4 text-slate-400 pointer-events-none transition-all duration-200 peer-focus:-top-3 peer-focus:left-4 peer-focus:text-xs peer-focus:bg-white peer-focus:px-2 peer-focus:text-brand-primary peer-focus:rounded-md peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:left-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:rounded-md">Your Message</label>
                             </div>
 
-                            <button type="submit" disabled={isSubmitting} className={`w-full py-4 rounded-xl text-white font-bold text-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-80 ${btnColor}`}>
-                                {btnText}
+                            <button type="submit" className="w-full py-4 rounded-xl text-white font-bold text-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-80 bg-gradient-to-r from-brand-primary to-brand-secondary">
+                                {status === 'sending' ? 'Sending…' : 'Send Message'}
                             </button>
+                            </fieldset>
 
-
+                            <div role="status" aria-atomic="true">
+                                {status === 'success' && (
+                                    <p className="rounded-xl bg-green-50 px-4 py-3 text-green-900">Thanks! Your inquiry has been saved.</p>
+                                )}
+                            </div>
+                            <div role="alert" aria-atomic="true">
+                                {errorMessage && <p className="rounded-xl bg-red-50 px-4 py-3 text-red-900">{errorMessage}</p>}
+                            </div>
+                            <p className="text-sm text-slate-600">
+                                Prefer to contact us directly?{' '}
+                                <a href="https://wa.me/918589909034" target="_blank" rel="noopener noreferrer" className="underline font-semibold">WhatsApp</a>
+                                {' or '}
+                                <a href="tel:+918589909034" className="underline font-semibold">call us</a>.
+                            </p>
                         </form>
                     </motion.div>
 

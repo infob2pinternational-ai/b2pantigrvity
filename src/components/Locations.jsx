@@ -12,7 +12,7 @@ import {
 
 const LOCATIONS_TITLE = 'Service Areas in Kerala | LED Van Advertising | B2P';
 const LOCATIONS_DESCRIPTION =
-  'Explore B2P International service areas across Kerala. Mobile LED van advertising and outdoor branding routes covering Thrissur, Kochi, Calicut, and Trivandrum.';
+  'Explore B2P International service areas across Kerala. Mobile LED van advertising and outdoor branding routes with local guides for eight districts.';
 
 const coverageAreas = [
   {
@@ -34,6 +34,26 @@ const coverageAreas = [
     name: 'Trivandrum',
     label: 'Government, exhibition, and capital-city promotions',
     path: '/locations/trivandrum',
+  },
+  {
+    name: 'Malappuram',
+    label: 'Local route ideas for retail openings and town-to-town campaigns',
+    path: '/locations/malappuram',
+  },
+  {
+    name: 'Palakkad',
+    label: 'Campaign planning for Palakkad town and nearby markets',
+    path: '/locations/palakkad',
+  },
+  {
+    name: 'Kannur',
+    label: 'Local routes for launches, events, and roadshows',
+    path: '/locations/kannur',
+  },
+  {
+    name: 'Kottayam',
+    label: 'Plan campaign stops around Kottayam and nearby towns',
+    path: '/locations/kottayam',
   },
 ];
 
