@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ChevronDown, CheckCircle2, TrendingUp, MonitorPlay, Users, MapPin, Calculator, ShieldCheck, Target, Check, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -80,16 +80,6 @@ const LedVanAdvertising = () => {
             answer: "We accept standard video formats such as MP4, MOV, and AVI. Our technical team assists with aspect ratio formatting and resolution checks to ensure sharp playback on our outdoor screens." 
         },
     ];
-    const [heroImageLoaded, setHeroImageLoaded] = useState(false);
-
-
-    useEffect(() => {
-        const heroImage = new Image();
-        heroImage.src = "/led-van-advertising.png";
-        heroImage.onload = () => setHeroImageLoaded(true);
-    }, []);
-
-
     const benefits = [
         "Unmatched Mobility: Move your advertisement to where the crowd is.",
         "High-Resolution Impact: Bright, clear video playback catches the eye even in broad daylight.",
@@ -213,9 +203,9 @@ const LedVanAdvertising = () => {
                 <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
                     <div className="absolute inset-0 bg-[#050914]"></div>
                     <img
-                        src="/led-van-advertising.png"
+                        src="/led-van-advertising.webp"
                         alt="LED van advertising campaign in Kerala city street"
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${heroImageLoaded ? 'opacity-[0.65]' : 'opacity-0'}`}
+                        className="absolute inset-0 w-full h-full object-cover opacity-[0.65]"
                         loading="eager"
                         fetchPriority="high"
                     />

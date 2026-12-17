@@ -1,11 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, User, ArrowRight } from 'lucide-react';
+import { Calendar, User } from 'lucide-react';
 import Seo from './Seo';
 import {
-    buildBlogPostingSchema,
     buildBreadcrumbSchema,
-    buildItemListSchema,
     buildWebPageSchema,
     websiteSchema,
     localBusinessSchema,
@@ -13,12 +11,7 @@ import {
 
 const BLOG_TITLE = 'LED Van Advertising Blog | B2P International Thrissur';
 const BLOG_DESCRIPTION =
-    'Read B2P International blog updates on LED van advertising, local marketing trends, AI growth, and campaign strategy for Thrissur, Kerala, and beyond.';
-
-const toIsoDate = (value) => {
-    const parsedDate = new Date(value);
-    return Number.isNaN(parsedDate.getTime()) ? null : parsedDate.toISOString();
-};
+    'Browse B2P International’s marketing topics, from LED van advertising and local campaigns in Thrissur and Kerala to wider B2B marketing strategies.';
 
 const Blog = () => {
     // Placeholder blog data
@@ -30,7 +23,7 @@ const Blog = () => {
             author: "B2P Marketing Team",
             date: "June 19, 2026",
             category: "Outdoor Advertising",
-            image: "/led-van-advertising.png",
+            image: "/led-van-advertising.webp",
             content: `
                 <p class="mb-4">Kerala's advertising landscape has evolved dramatically over the past few years. With increasing competition across every sector — from FMCG to real estate to political campaigns — businesses need outdoor advertising formats that are dynamic, measurable, and cost-effective. In this guide, we break down the best outdoor advertising options available across Kerala in 2025 and help you choose the right format for your campaign.</p>
 
@@ -112,7 +105,7 @@ const Blog = () => {
             author: "B2P Marketing Team",
             date: "June 19, 2026",
             category: "Outdoor Advertising",
-            image: "/led-van-advertising.png",
+            image: "/led-van-advertising.webp",
             content: `
                 <p class="mb-4">When planning an outdoor advertising campaign in Kerala, two formats dominate the conversation: traditional hoardings (static billboards) and LED van advertising (mobile video screens). Both have their strengths, but they serve fundamentally different campaign objectives. In this post we compare them head-to-head so you can make the right choice for your brand.</p>
 
@@ -244,7 +237,7 @@ const Blog = () => {
             author: "B2P Expert Team",
             date: "March 13, 2026",
             category: "Marketing Trends",
-            image: "/led-van-advertising.png",
+            image: "/led-van-advertising.webp",
             content: `
                 <p class="mb-4">In a world where digital ads are often skipped or blocked, businesses are looking for ways to capture attention in the real world. Enter Digital LED Van Advertising—the mobile powerhouse of modern marketing.</p>
                 
@@ -377,25 +370,7 @@ const Blog = () => {
                     { name: 'Home', path: '/' },
                     { name: 'Blog', path: '/blog' },
                 ]),
-                buildItemListSchema({
-                    name: 'B2P International blog topics',
-                    items: blogPosts.map((post) => ({
-                        name: post.title,
-                        path: '/blog',
-                    })),
-                }),
                 websiteSchema,
-                ...blogPosts.map((post) =>
-                    buildBlogPostingSchema({
-                        headline: post.title,
-                        description: post.excerpt,
-                        image: post.image,
-                        datePublished: toIsoDate(post.date),
-                        author: post.author,
-                        path: '/blog',
-                        keywords: [post.category, 'LED van advertising', 'Thrissur', 'Kerala'],
-                    })
-                ),
             ]}
         />
         <section id="blog" className="py-24 bg-slate-50 relative overflow-hidden">
@@ -416,7 +391,7 @@ const Blog = () => {
                         transition={{ delay: 0.1 }}
                         className="text-lg text-slate-600 leading-relaxed"
                     >
-                        Insights, strategies, and news from the frontlines of global B2B connectivity.
+                        Browse topics on LED van advertising, local campaigns in Kerala, and B2B marketing.
                     </motion.p>
                 </div>
 
@@ -454,18 +429,14 @@ const Blog = () => {
                                     </div>
                                 </div>
 
-                                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-primary transition-colors line-clamp-2">
+                                <h2 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-primary transition-colors line-clamp-2">
                                     {post.title}
-                                </h3>
+                                </h2>
 
                                 <p className="text-slate-600 mb-6 flex-grow line-clamp-3">
                                     {post.excerpt}
                                 </p>
 
-                                <button className="inline-flex items-center gap-2 text-brand-primary font-bold hover:text-brand-secondary transition-colors mt-auto w-max py-2 group/btn">
-                                    Read Article
-                                    <ArrowRight size={18} className="transform group-hover/btn:translate-x-1 transition-transform" />
-                                </button>
                             </div>
                         </motion.article>
                     ))}
