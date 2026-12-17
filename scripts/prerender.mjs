@@ -3,6 +3,12 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
+// Match the homepage <picture> so each viewport prioritizes only its own image.
+const homeHeroPreloads = [
+  '<link rel="preload" as="image" href="/led-van-hero-bg-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />',
+  '<link rel="preload" as="image" href="/led-van-hero-bg.webp" type="image/webp" media="(width > 768px)" fetchpriority="high" />',
+].join('\n');
+
 const dist = resolve('dist');
 const temp = await mkdtemp(resolve('node_modules/.site-render-'));
 
@@ -43,7 +49,10 @@ try {
     }
 
     const page = template
-      .replace('<!-- page-head -->', () => head.replace(/<(title|meta|link)(?=[\s>])/g, '<$1 data-prerendered-head=""'))
+      .replace('<!-- page-head -->', () => {
+        const pageHead = head.replace(/<(title|meta|link)(?=[\s>])/g, '<$1 data-prerendered-head=""');
+        return pathname === '/' ? homeHeroPreloads + '\n' + pageHead : pageHead;
+      })
       .replace('<div id="root"></div>', () => body);
     const file = join(dist, pathname === '/' ? 'index.html' : `${pathname.slice(1)}.html`);
     await mkdir(dirname(file), { recursive: true });
