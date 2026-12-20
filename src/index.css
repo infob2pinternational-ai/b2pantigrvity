@@ -170,18 +170,6 @@ body {
               radial-gradient(ellipse at bottom right, rgb(21 135 91 / 18%), transparent 54%);
 }
 
-.holiday-ornaments {
-  display: none;
-  position: absolute;
-  right: clamp(1.5rem, 6vw, 8rem);
-  top: 3.75rem;
-  width: clamp(7.5rem, 15vw, 14rem);
-}
-
-@media (min-width: 1024px) {
-  .holiday-ornaments { display: block; }
-}
-
 /* Festive home snow sits behind content. Move only the two composited layers. */
 .holiday-snow {
   position: absolute;
@@ -248,4 +236,32 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .holiday-snow-layer { animation: none; }
   .holiday-snow-toggle { display: none; }
+}
+
+.holiday-hero-greeting {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: 1.25rem;
+}
+
+.holiday-hero-greeting > div { margin-bottom: 0; }
+
+.holiday-santa {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(84px, 22vw, 140px);
+  height: auto;
+  filter: drop-shadow(0 7px 13px rgb(5 18 16 / 40%));
+}
+
+@media (min-width: 1024px) {
+  .holiday-hero-greeting { margin-bottom: 2rem; }
+  .holiday-santa {
+    position: absolute;
+    top: clamp(3.4rem, 10vh, 6.5rem);
+    right: clamp(1rem, 3.2vw, 3.6rem);
+    width: clamp(238px, 25vw, 345px);
+    pointer-events: none;
+  }
 }
