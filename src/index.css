@@ -111,14 +111,14 @@ body {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 5px;
+  height: 6px;
   pointer-events: none;
   background:
-    radial-gradient(circle at 10px 1px, #ffdf92 0 1.8px, transparent 2px) 0 0 / 40px 5px,
-    radial-gradient(circle at 30px 1px, #ef9b9d 0 1.8px, transparent 2px) 0 0 / 40px 5px,
-    #13382d;
+    radial-gradient(ellipse at 13px 1.5px, #ffdb85 0 2.1px, transparent 2.5px) 0 0 / 59px 6px,
+    radial-gradient(ellipse at 31px 3px, #f292a3 0 2.1px, transparent 2.6px) 0 0 / 59px 6px,
+    radial-gradient(ellipse at 49px 1.5px, #9ce3bd 0 1.9px, transparent 2.5px) 0 0 / 59px 6px,
+    #14362b;
 }
-
 .holiday-theme .holiday-hero-title {
   background-image: linear-gradient(100deg, #ffd487, #fff6df 58%, #b8e2cb);
   animation: none;
@@ -180,4 +180,72 @@ body {
 
 @media (min-width: 1024px) {
   .holiday-ornaments { display: block; }
+}
+
+/* Festive home snow sits behind content. Move only the two composited layers. */
+.holiday-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(black 70%, transparent);
+}
+
+.holiday-snow-layer {
+  position: absolute;
+  inset: calc(-1 * var(--snow-height)) -2rem 0;
+  background: url('/holiday-snow-tile.svg') repeat;
+  background-size: var(--snow-width) var(--snow-height);
+  animation: holiday-snow-drift var(--snow-speed) linear infinite;
+  transform: translate3d(0, 0, 0);
+}
+
+.holiday-snow-layer-back {
+  --snow-width: 328px;
+  --snow-height: 240px;
+  --snow-speed: 25s;
+  opacity: .42;
+}
+
+.holiday-snow-layer-front {
+  --snow-width: 492px;
+  --snow-height: 360px;
+  --snow-speed: 18s;
+  opacity: .8;
+  background-position: 145px 80px;
+  animation-delay: -7s;
+}
+
+.holiday-snow[data-paused="true"] .holiday-snow-layer {
+  animation-play-state: paused;
+}
+
+@keyframes holiday-snow-drift {
+  to { transform: translate3d(0, var(--snow-height), 0); }
+}
+
+.holiday-snow-toggle {
+  position: absolute;
+  z-index: 30;
+  inset: auto 1rem 1rem auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid rgb(255 235 187 / 65%);
+  border-radius: 999px;
+  background: #0d241e;
+  color: #fff5df;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.holiday-snow-toggle:hover { background: #1a4636; }
+.holiday-snow-toggle:focus-visible { outline: 2px solid #ffde9d; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow-layer { animation: none; }
+  .holiday-snow-toggle { display: none; }
 }

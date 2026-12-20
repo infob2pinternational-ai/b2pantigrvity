@@ -1,7 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, TreePine } from 'lucide-react';
+import { ArrowRight, Pause, Play, Sparkles, TreePine } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
+const HolidaySnow = () => {
+    const [paused, setPaused] = useState(false);
+
+    return (
+        <>
+            <div className="holiday-snow" data-paused={paused} aria-hidden="true">
+                <div className="holiday-snow-layer holiday-snow-layer-back" />
+                <div className="holiday-snow-layer holiday-snow-layer-front" />
+            </div>
+            <button
+                type="button"
+                className="holiday-snow-toggle"
+                onClick={() => setPaused(current => !current)}
+            >
+                {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+                {paused ? 'Resume snow' : 'Pause snow'}
+            </button>
+        </>
+    );
+};
 
 const Hero = ({ holiday }) => {
     return (
@@ -35,6 +56,8 @@ const Hero = ({ holiday }) => {
                 <div className="absolute inset-0 bg-noise-dots opacity-20 mix-blend-overlay"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
             </div>
+
+            {holiday && <HolidaySnow />}
 
             {holiday && (
                 <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0">
