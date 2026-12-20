@@ -9,6 +9,47 @@ import FloatButtons from './components/FloatButtons';
 import WhyChooseUs from './components/WhyChooseUs';
 import LocalSEO from './components/LocalSEO';
 import { pageLoaders } from './pageLoaders';
+import { holidaySeasonAt } from './lib/holidaySeason.js';
+import { ArrowUpRight, TreePine } from 'lucide-react';
+
+function useHolidaySeason() {
+  // Keep server markup and the first client render identical.
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    let timer;
+    const refresh = () => {
+      window.clearTimeout(timer);
+      const now = Date.now();
+      const season = holidaySeasonAt(now);
+      setVisible(season.visible);
+      if (season.nextChange !== null) {
+        timer = window.setTimeout(refresh, Math.min(season.nextChange - now, 2_147_483_647));
+      }
+    };
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pageshow', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
+  return visible;
+}
+
+const HolidayGreeting = () => (
+  <aside aria-label="Seasonal greeting" className="holiday-greeting">
+    <TreePine size={27} aria-hidden="true" className="shrink-0 text-amber-300" />
+    <div>
+      <p className="font-bold text-white">Season’s greetings from B2P International</p>
+      <p className="text-sm text-emerald-100">Planning a holiday campaign or event in Kerala?</p>
+    </div>
+    <a href="#contact">
+      Talk to our team <ArrowUpRight size={17} aria-hidden="true" />
+    </a>
+  </aside>
+);
 
 const Contact = lazy(() => import('./components/Contact'));
 
@@ -76,10 +117,10 @@ const ContactSection = () => {
   );
 };
 
-const Home = () => (
+const Home = ({ holiday }) => (
   <>
     <HomeSeo />
-    <Hero />
+    <Hero holiday={holiday} />
     <TrustBar />
     <WhyChooseUs />
     <SocialProof />
@@ -100,15 +141,16 @@ const RouteElement = ({ children, height = 'min-h-[70vh]' }) => (
 );
 
 function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } = {}) {
+  const holiday = useHolidaySeason();
   return (
     <Router {...routerProps}>
       <ScrollToLocation />
-      <div className="font-outfit text-slate-900 bg-slate-50 antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen">
+      <div className={`font-outfit text-slate-900 bg-slate-50 antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen ${holiday ? 'holiday-theme' : ''}`}>
         <Navbar />
 
         <main className="flex-grow flex flex-col">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home holiday={holiday} />} />
             <Route path="/about" element={<RouteElement><PageWrapper><pages.About /></PageWrapper></RouteElement>} />
             <Route path="/services" element={<RouteElement><PageWrapper><pages.Services /></PageWrapper></RouteElement>} />
             <Route path="/gallery" element={<RouteElement><PageWrapper><pages.Gallery /></PageWrapper></RouteElement>} />
@@ -133,6 +175,7 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
           </Routes>
         </main>
 
+        {holiday && <HolidayGreeting />}
         <ContactSection />
         <Suspense fallback={<LoadingBlock height="min-h-[280px]" />}>
           <pages.Footer />
