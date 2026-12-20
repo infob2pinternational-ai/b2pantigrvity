@@ -99,3 +99,85 @@ body {
     @apply bg-clip-text text-transparent bg-gradient-to-br from-brand-primary to-brand-secondary;
   }
 }
+
+/* Time-limited Christmas theme. No external assets or animated overlays. */
+.holiday-theme {
+  --color-brand-primary: #126248;
+  --color-brand-secondary: #9e3049;
+  background-color: #faf8f2;
+}
+
+.holiday-theme > nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 1px, #ffdf92 0 1.8px, transparent 2px) 0 0 / 40px 5px,
+    radial-gradient(circle at 30px 1px, #ef9b9d 0 1.8px, transparent 2px) 0 0 / 40px 5px,
+    #13382d;
+}
+
+.holiday-theme .holiday-hero-title {
+  background-image: linear-gradient(100deg, #ffd487, #fff6df 58%, #b8e2cb);
+  animation: none;
+}
+
+.holiday-theme .hero-orb-primary { background: rgb(20 115 77 / 42%); }
+.holiday-theme .hero-orb-secondary { background: rgb(181 49 70 / 28%); }
+.holiday-theme .hero-orb-accent { background: rgb(230 172 75 / 25%); }
+
+.holiday-theme > footer {
+  background: #fbf7ec;
+  border-top: 3px solid #d8ad61;
+}
+
+.holiday-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  padding: 1.4rem 1rem;
+  background: linear-gradient(115deg, #112e26, #164a37 58%, #183429);
+  border-block: 1px solid #d8ad61;
+  color: white;
+}
+
+.holiday-greeting a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #e9c682;
+  border-radius: 999px;
+  color: #fff1cf;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.holiday-greeting a:hover { background: #fff1cf; color: #172f26; }
+.holiday-greeting a:focus-visible { outline: 2px solid #fff1cf; outline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .holiday-greeting { text-align: center; }
+  .holiday-greeting > div { width: 100%; }
+}
+
+.holiday-hero-trim {
+  background: radial-gradient(ellipse at top right, rgb(255 203 104 / 20%), transparent 48%),
+              radial-gradient(ellipse at bottom right, rgb(21 135 91 / 18%), transparent 54%);
+}
+
+.holiday-ornaments {
+  display: none;
+  position: absolute;
+  right: clamp(1.5rem, 6vw, 8rem);
+  top: 3.75rem;
+  width: clamp(7.5rem, 15vw, 14rem);
+}
+
+@media (min-width: 1024px) {
+  .holiday-ornaments { display: block; }
+}
