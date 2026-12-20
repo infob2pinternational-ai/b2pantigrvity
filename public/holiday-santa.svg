@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 300">
+<defs>
+ <radialGradient id="glow"><stop stop-color="#ffe0a0" stop-opacity=".27"/><stop offset="1" stop-color="#f4ad53" stop-opacity="0"/></radialGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#f65852"/><stop offset="1" stop-color="#a5193b"/></linearGradient>
+ <linearGradient id="spruce" x2="1" y2="1"><stop stop-color="#59ab7b"/><stop offset="1" stop-color="#16493e"/></linearGradient>
+ <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#d9edf0"/></linearGradient>
+</defs>
+<circle cx="180" cy="144" r="150" fill="url(#glow)"/>
+<path d="M38 230C25 174 31 113 76 71c26-25 59-39 100-39 78 0 130 55 137 117 4 32-1 54-13 83" fill="none" stroke="#eeca80" stroke-opacity=".56" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<g fill="#ffe4a1">
+ <path d="M63 47l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM289 51l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM323 120l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+ <circle cx="30" cy="142" r="2"/><circle cx="117" cy="46" r="2.6"/><circle cx="308" cy="89" r="2.2"/><circle cx="304" cy="157" r="2"/><circle cx="48" cy="98" r="2.1"/>
+</g>
+<ellipse cx="180" cy="271" rx="143" ry="13" fill="#0b1718" opacity=".62"/>
+<path d="M31 267q32-12 70-8 83-12 152 2 36-4 74 7-22 13-151 13-111 0-145-14z" fill="#e9f4f1"/>
+<!-- Decorated tree -->
+<rect x="81" y="215" width="21" height="49" rx="4" fill="#89563b"/>
+<path d="M91 78l-39 64h16l-31 47h19l-28 42q62 20 127 0l-29-42h17l-31-47h16z" fill="url(#spruce)" stroke="#153c34" stroke-width="2"/>
+<path d="M60 140q28 11 59 0M45 184q46 18 91 0M38 220q55 19 108 0" fill="none" stroke="#f7c66c" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M91 60l4 11 12 1-9 8 3 12-10-6-10 6 3-12-9-8 12-1z" fill="#ffd36c"/>
+<g fill="#fff1bc"><circle cx="76" cy="139" r="3"/><circle cx="103" cy="143" r="3"/><circle cx="83" cy="193" r="3"/><circle cx="120" cy="188" r="3"/><circle cx="62" cy="226" r="3"/><circle cx="108" cy="229" r="3"/></g>
+<g fill="#e85a64"><circle cx="94" cy="123" r="4.4"/><circle cx="70" cy="172" r="4.7"/><circle cx="106" cy="166" r="4.5"/><circle cx="84" cy="216" r="5"/><circle cx="129" cy="214" r="4"/></g>
+<!-- Santa: boots, coat and a raised mitten -->
+<path d="M174 238h30v22q-14 11-43 5-7-4-1-11l14-7zm54 0h28l3 11 17 6q8 6-1 11-28 4-44-5z" fill="#222d36"/>
+<path d="M177 163q-18 1-33 24l-17-6-7 15q25 20 48 4l-5 45q47 17 99-1l-4-49q15 4 28-10l16-23-17-10-13 17q-8 5-17-7z" fill="url(#coat)" stroke="#791c32" stroke-width="1.6"/>
+<path d="M285 154q-1-12 5-16 4-2 5 4l4-16q3-7 7-2l-1 11q11-10 15-4 4 8-13 25l-8 8z" fill="#d64147" stroke="#95263b" stroke-width="1.4"/>
+<path d="M283 154l19 10m-179 16 15 10" stroke="#fff8e8" stroke-width="10" stroke-linecap="round"/>
+<path d="M165 240q48 14 94 0" stroke="url(#fur)" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M215 185v52" stroke="#fbefdf" stroke-width="7"/>
+<path d="M165 221q49 10 94 0" stroke="#342f39" stroke-width="12" fill="none"/>
+<rect x="207" y="215" width="17" height="15" rx="3" fill="#ffcf73"/><rect x="212" y="219" width="7" height="7" rx="1" fill="#3a3033"/>
+<!-- Santa: face, beard and hat -->
+<path d="M172 112c-11 11-9 40 2 51-4 7 2 15 10 13 0 11 8 15 18 13 6 10 19 11 28 3 10 2 18-4 19-13 9 0 15-10 11-17 11-13 8-37 1-49z" fill="url(#fur)" stroke="#e7ebde" stroke-width="2"/>
+<path d="M178 111q8-23 36-23 30-1 41 24l-1 17q-3 21-32 27-29 1-44-22z" fill="#ffcbac"/>
+<circle cx="188" cy="133" r="7" fill="#ef9b91" opacity=".72"/><circle cx="238" cy="134" r="7" fill="#ef9b91" opacity=".72"/>
+<path d="M194 123q4-4 9 0m21 0q4-4 9 0" fill="none" stroke="#65404a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M206 144q9 12 18 1" fill="#9e4251"/>
+<path d="M213 141q-10-5-19 3 10 7 20 0 10 7 21 0-9-8-21-3" fill="#fffcef"/><ellipse cx="215" cy="135" rx="6" ry="4.7" fill="#e99383"/>
+<path d="M171 106q3-56 52-55 23 1 47 26l-3 14q-20-12-30-6l9 22z" fill="url(#coat)" stroke="#9e2741" stroke-width="2"/>
+<path d="M172 108q33-11 72 0" stroke="url(#fur)" stroke-width="16" stroke-linecap="round" fill="none"/>
+<circle cx="270" cy="89" r="11" fill="url(#fur)"/>
+<!-- Gifts -->
+<g stroke-linejoin="round">
+ <rect x="106" y="239" width="50" height="31" rx="3" fill="#b83450"/><rect x="103" y="235" width="56" height="10" rx="2" fill="#ec6f73"/><path d="M131 235v35m0-35c-23 1-18-17-7-9l7 9c18-19 28 0 0 0" fill="none" stroke="#ffda81" stroke-width="4"/>
+ <rect x="271" y="235" width="46" height="35" rx="4" fill="#dc9e49"/><rect x="268" y="231" width="52" height="10" rx="3" fill="#ffd282"/><path d="M291 231v39m0-39c-21 1-17-16-8-9l8 9c18-16 25 1 0 0" fill="none" stroke="#9b2b48" stroke-width="4"/>
+</g>
+</svg>

@@ -59,26 +59,24 @@ const Hero = ({ holiday }) => {
 
             {holiday && <HolidaySnow />}
 
-            {holiday && (
-                <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0">
-                    <svg viewBox="0 0 224 200" className="holiday-ornaments" fill="none">
-                        <g stroke="#f5cd80" strokeWidth="1.5">
-                            <path d="M49 0v91m117-91v55" opacity=".8" />
-                            <path d="M49 94c5 13 12 21 26 26-14 5-21 13-26 26-5-13-12-21-26-26 14-5 21-13 26-26Z" fill="#5b3521" fillOpacity=".55" />
-                            <path d="M167 61c5 13 12 21 26 26-14 5-21 13-26 26-5-13-12-21-26-26 14-5 21-13 26-26Z" fill="#6b2c3a" fillOpacity=".75" />
-                            <path d="M49 109v22m-11-11h22m107-44v22m-11-11h22" />
-                            <path d="M100 146v22m-11-11h22m95-18v14m-7-7h14" opacity=".8" />
-                        </g>
-                        <g fill="#ffe8b3"><circle cx="100" cy="83" r="2"/><circle cx="138" cy="132" r="2"/><circle cx="25" cy="172" r="2"/><circle cx="205" cy="113" r="2"/></g>
-                    </svg>
-                </div>
-            )}
+            {holiday && <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0" />}
 
             <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl flex items-center pt-28 pb-24 md:pt-32 xl:pt-36">
                 <div className="flex flex-col items-start justify-center w-full">
 
                     {/* Left Typography Side - Centered Vertically on the left */}
                     <div className="w-full lg:w-2/3 text-left z-20">
+                        <div className={holiday ? 'holiday-hero-greeting' : undefined}>
+                            {holiday && (
+                                <img
+                                    className="holiday-santa"
+                                    src="/holiday-santa.svg"
+                                    alt=""
+                                    width="350"
+                                    height="300"
+                                    decoding="async"
+                                />
+                            )}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -99,6 +97,7 @@ const Hero = ({ holiday }) => {
                                 </>
                             )}
                         </motion.div>
+                        </div>
 
                         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter text-white leading-[1.05]">
                             Mobile Advertising & Event LED Screens That Make <br className="hidden lg:block"/>
