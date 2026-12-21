@@ -308,9 +308,8 @@ body {
 
 
 /* Shared red, ivory and gold treatment. Keeps each public page's own content intact. */
-.holiday-theme {
-  --color-brand-primary: #92253e;
-  --color-brand-secondary: #895017;
+.holiday-theme > nav a[href="#contact"] {
+  background: linear-gradient(105deg, #92253e, #895017);
 }
 
 .holiday-theme > nav::before {
