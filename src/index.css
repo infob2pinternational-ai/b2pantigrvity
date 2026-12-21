@@ -247,7 +247,7 @@ body {
 
 .holiday-hero-greeting > div { margin-bottom: 0; }
 
-/* Gift-wrap artwork and seasonal colors for the homepage. */
+/* Christmas roadshow hero, with the gift-wrap treatment on the shared banner. */
 .holiday-hero {
   min-height: 0;
   isolation: isolate;
@@ -282,8 +282,8 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 4;
-  object-fit: contain;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   border: 1px solid rgb(234 192 115 / 32%);
   border-radius: clamp(.7rem, 1.6vw, 1.5rem);
   box-shadow: 0 20px 55px rgb(0 0 0 / 34%);
@@ -304,4 +304,81 @@ body {
   .holiday-hero-copy > h1 { margin-bottom: .85rem; }
   .holiday-hero-copy > p { margin-bottom: 1.05rem; }
   .holiday-hero-copy > .mb-10 { order: 1; margin-top: 1.25rem; margin-bottom: 0; }
+}
+
+
+/* Shared red, ivory and gold treatment. Keeps each public page's own content intact. */
+.holiday-theme {
+  --color-brand-primary: #92253e;
+  --color-brand-secondary: #895017;
+}
+
+.holiday-theme > nav::before {
+  height: 8px;
+  background:
+    radial-gradient(ellipse at 13px 3px, #ffdf95 0 2.6px, transparent 3px) 0 0 / 52px 8px,
+    radial-gradient(ellipse at 31px 5px, #f9b0a7 0 2.2px, transparent 2.7px) 0 0 / 52px 8px,
+    linear-gradient(90deg, #4c0e22, #901d35, #4c0e22);
+}
+
+.holiday-greeting.holiday-page-banner,
+.holiday-greeting.holiday-gift-feature {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 1rem;
+  background: radial-gradient(ellipse at right, #8b1834, transparent 72%), #380b1b;
+  border-block: 1px solid #e0b86f;
+}
+
+.holiday-greeting.holiday-page-banner { margin-top: 5.35rem; }
+.holiday-greeting-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.65rem, 2.1vw, 1.8rem);
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.holiday-greeting-art {
+  display: block;
+  width: 5rem;
+  height: auto;
+  flex: 0 0 auto;
+  border: 1px solid #e0b86f;
+  border-radius: .45rem;
+}
+
+.holiday-gift-feature .holiday-greeting-art { width: clamp(6rem, 24vw, 12rem); }
+.holiday-greeting-heading {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #fff1d3;
+  font-size: clamp(.92rem, 2vw, 1.35rem);
+  font-weight: 750;
+  line-height: 1.25;
+}
+.holiday-greeting-heading svg { flex-shrink: 0; color: #f7d698; }
+.holiday-greeting-note { color: #f5dedc; margin: .45rem 0 .65rem; }
+.holiday-page-banner .holiday-greeting-content { padding-right: 7.8rem; }
+.holiday-page-banner .holiday-snow-toggle { top: 50%; bottom: auto; transform: translateY(-50%); background: #410d21; }
+.holiday-page-banner .holiday-snow-toggle:hover { background: #62132d; }
+@media (max-width: 560px) {
+  .holiday-greeting.holiday-page-banner { margin-top: 4.65rem; padding: .65rem .85rem; }
+  .holiday-page-banner .holiday-greeting-content { text-align: left; justify-content: flex-start; padding-right: 3.5rem; }
+  .holiday-page-banner .holiday-greeting-art { width: 3.1rem; }
+  .holiday-page-banner .holiday-greeting-heading svg { display: none; }
+  .holiday-page-banner .holiday-snow-toggle { right: .75rem; width: 44px; justify-content: center; padding: 0; }
+  .holiday-page-banner .holiday-snow-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .holiday-gift-feature .holiday-greeting-content { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-page-banner .holiday-greeting-content { padding-right: 0; }
+}
+@media print {
+  .holiday-page-banner, .holiday-gift-feature { display: none !important; }
 }
