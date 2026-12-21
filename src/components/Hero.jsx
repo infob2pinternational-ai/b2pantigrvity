@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Pause, Play, Sparkles, TreePine } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const HolidaySnow = () => {
-    const [paused, setPaused] = useState(false);
+export const HolidaySnow = ({ paused, onToggle }) => {
 
     return (
         <>
@@ -15,16 +14,16 @@ const HolidaySnow = () => {
             <button
                 type="button"
                 className="holiday-snow-toggle"
-                onClick={() => setPaused(current => !current)}
+                onClick={onToggle}
             >
                 {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-                {paused ? 'Resume snow' : 'Pause snow'}
+                <span>{paused ? 'Resume snow' : 'Pause snow'}</span>
             </button>
         </>
     );
 };
 
-const Hero = ({ holiday }) => {
+const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
     return (
         <section
             id="home"
@@ -57,7 +56,7 @@ const Hero = ({ holiday }) => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
             </div>}
 
-            {holiday && <HolidaySnow />}
+            {holiday && <HolidaySnow paused={snowPaused} onToggle={onSnowToggle} />}
 
             {holiday && <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0" />}
 
@@ -140,12 +139,12 @@ const Hero = ({ holiday }) => {
 
                     {holiday && (
                         <picture className="holiday-hero-art" aria-hidden="true">
-                            <source media="(max-width: 640px)" srcSet="/holiday-b2p-gift-wrap-mobile.webp" />
+                            <source media="(max-width: 640px)" srcSet="/holiday-santa-drive-mobile.webp" />
                             <img
-                                src="/holiday-b2p-gift-wrap.webp"
+                                src="/holiday-santa-drive.webp"
                                 alt=""
                                 width="1200"
-                                height="960"
+                                height="800"
                                 loading="eager"
                                 decoding="async"
                             />

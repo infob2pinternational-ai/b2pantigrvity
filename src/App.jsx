@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import Hero, { HolidaySnow } from './components/Hero';
 import HomeSeo from './components/HomeSeo';
 import TrustBar from './components/TrustBar';
 import SocialProof from './components/SocialProof';
@@ -38,18 +38,29 @@ function useHolidaySeason() {
   return visible;
 }
 
-const HolidayGreeting = () => (
-  <aside aria-label="Seasonal greeting" className="holiday-greeting">
-    <TreePine size={27} aria-hidden="true" className="shrink-0 text-amber-300" />
-    <div>
-      <p className="font-bold text-white">Season’s greetings from B2P International</p>
-      <p className="text-sm text-emerald-100">Planning a holiday campaign or event in Kerala?</p>
+const HolidayGreeting = ({ top = false, snowPaused, onSnowToggle }) => (
+  <aside aria-label="Christmas at B2P International" className={top ? 'holiday-greeting holiday-page-banner' : 'holiday-greeting holiday-gift-feature'}>
+    {top && <HolidaySnow paused={snowPaused} onToggle={onSnowToggle} />}
+    <div className="holiday-greeting-content">
+      <img src="/holiday-b2p-gift-wrap-mobile.webp" alt="" width="660" height="528" loading={top ? 'eager' : 'lazy'} decoding="async" className="holiday-greeting-art" />
+      <div className="holiday-greeting-copy">
+        <p className="holiday-greeting-heading"><TreePine size={18} aria-hidden="true" /> Merry Christmas from B2P International</p>
+        {!top && <p className="holiday-greeting-note">Planning a holiday campaign or event in Kerala?</p>}
+        {!top && <a href="#contact">Talk to our team <ArrowUpRight size={17} aria-hidden="true" /></a>}
+      </div>
     </div>
-    <a href="#contact">
-      Talk to our team <ArrowUpRight size={17} aria-hidden="true" />
-    </a>
   </aside>
 );
+
+const HolidayPageBanner = ({ snowPaused, onSnowToggle }) => {
+  const { pathname } = useLocation();
+  return pathname === '/' ? null : <HolidayGreeting top snowPaused={snowPaused} onSnowToggle={onSnowToggle} />;
+};
+
+const HolidayHomeGreeting = () => {
+  const { pathname } = useLocation();
+  return pathname === '/' ? <HolidayGreeting /> : null;
+};
 
 const Contact = lazy(() => import('./components/Contact'));
 
@@ -117,10 +128,10 @@ const ContactSection = () => {
   );
 };
 
-const Home = ({ holiday }) => (
+const Home = ({ holiday, snowPaused, onSnowToggle }) => (
   <>
     <HomeSeo />
-    <Hero holiday={holiday} />
+    <Hero holiday={holiday} snowPaused={snowPaused} onSnowToggle={onSnowToggle} />
     <TrustBar />
     <WhyChooseUs />
     <SocialProof />
@@ -142,6 +153,8 @@ const RouteElement = ({ children, height = 'min-h-[70vh]' }) => (
 
 function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } = {}) {
   const holiday = useHolidaySeason();
+  const [snowPaused, setSnowPaused] = useState(false);
+  const toggleSnow = () => setSnowPaused(current => !current);
   return (
     <Router {...routerProps}>
       <ScrollToLocation />
@@ -149,8 +162,9 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
         <Navbar />
 
         <main className="flex-grow flex flex-col">
+          {holiday && <HolidayPageBanner snowPaused={snowPaused} onSnowToggle={toggleSnow} />}
           <Routes>
-            <Route path="/" element={<Home holiday={holiday} />} />
+            <Route path="/" element={<Home holiday={holiday} snowPaused={snowPaused} onSnowToggle={toggleSnow} />} />
             <Route path="/about" element={<RouteElement><PageWrapper><pages.About /></PageWrapper></RouteElement>} />
             <Route path="/services" element={<RouteElement><PageWrapper><pages.Services /></PageWrapper></RouteElement>} />
             <Route path="/gallery" element={<RouteElement><PageWrapper><pages.Gallery /></PageWrapper></RouteElement>} />
@@ -175,7 +189,7 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
           </Routes>
         </main>
 
-        {holiday && <HolidayGreeting />}
+        {holiday && <HolidayHomeGreeting />}
         <ContactSection />
         <Suspense fallback={<LoadingBlock height="min-h-[280px]" />}>
           <pages.Footer />
