@@ -247,55 +247,59 @@ body {
 
 .holiday-hero-greeting > div { margin-bottom: 0; }
 
-/* Christmas roadshow hero, with the gift-wrap treatment on the shared banner. */
+/* Full-width Christmas hero; real page text stays independent of the artwork. */
 .holiday-hero {
-  min-height: 0;
+  min-height: clamp(38rem, 83vh, 54rem);
   isolation: isolate;
-  background: linear-gradient(125deg, #200a12, #420c1c 64%, #650e24);
+  background: #2d0c18;
 }
 
 .holiday-hero-inner {
-  padding-top: clamp(6rem, 10vw, 8rem);
-  padding-bottom: 5rem;
+  padding-top: clamp(6rem, 9vw, 7.8rem);
+  padding-bottom: 4.75rem;
 }
 
-.holiday-hero-layout {
-  display: grid;
-  align-items: center;
-  gap: clamp(1rem, 2.6vw, 3rem);
-  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
-}
-
-.holiday-hero-copy { width: 100%; }
-.holiday-hero-copy h1 { font-size: clamp(2rem, 3.5vw, 3.7rem); }
-.holiday-hero-copy > p { color: #fff0df; font-size: clamp(1rem, 1.25vw, 1.18rem); }
+.holiday-hero-copy { width: min(46%, 34rem); }
+.holiday-hero-copy h1 { font-size: clamp(1.95rem, 3.15vw, 3.25rem); }
+.holiday-hero-copy > p { color: #fff0df; font-size: clamp(1rem, 1.25vw, 1.15rem); }
 .holiday-hero-copy a[href^="https://wa.me/"] { background: #94213b; color: #fff; }
 .holiday-hero-copy a:focus-visible { outline: 2px solid #ffde9d; outline-offset: 3px; }
 
 .holiday-hero-art {
+  position: absolute;
+  inset: 0;
   display: block;
-  position: relative;
-  width: 100%;
+  pointer-events: none;
 }
 
 .holiday-hero-art img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   object-fit: cover;
-  border: 1px solid rgb(234 192 115 / 32%);
-  border-radius: clamp(.7rem, 1.6vw, 1.5rem);
-  box-shadow: 0 20px 55px rgb(0 0 0 / 34%);
+  object-position: right center;
+}
+
+.holiday-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #230b16 0%, rgb(35 11 22 / 94%) 21%, rgb(35 11 22 / 76%) 35%, rgb(35 11 22 / 18%) 51%, transparent 70%),
+    linear-gradient(0deg, #2d0c18 0%, transparent 24%, transparent 81%, rgb(21 8 15 / 45%));
 }
 
 @media (max-width: 767px) {
-  .holiday-hero-layout { grid-template-columns: minmax(0, 1fr); }
-  .holiday-hero-art { grid-row: 1; }
-  .holiday-hero-inner { padding-top: 5.5rem; padding-bottom: 4.5rem; }
+  .holiday-hero { min-height: 0; flex-direction: column; }
+  .holiday-hero-art { position: relative; inset: auto; width: 100%; height: clamp(16rem, 72vw, 26rem); }
+  .holiday-hero-art img { object-position: 96% center; }
+  .holiday-hero-art::after {
+    background: linear-gradient(0deg, #2d0c18 0%, transparent 29%, transparent 68%, rgb(21 8 15 / 73%) 100%);
+  }
+  .holiday-hero-copy { width: 100%; }
+  .holiday-hero-inner { padding-top: 0; padding-bottom: 4.5rem; margin-top: -1rem; }
   .holiday-hero-greeting { margin-bottom: 1rem; }
 }
-
 /* Keep snow control clear of the floating phone and WhatsApp buttons. */
 .holiday-hero .holiday-snow-toggle { inset: auto auto 1rem 1rem; }
 

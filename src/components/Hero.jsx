@@ -57,12 +57,27 @@ const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
             </div>}
 
+            {holiday && (
+                <picture className="holiday-hero-art" aria-hidden="true">
+                    <source media="(max-width: 640px)" srcSet="/holiday-santa-sleigh-mobile.webp" />
+                    <img
+                        src="/holiday-santa-sleigh.webp"
+                        alt=""
+                        width="1440"
+                        height="810"
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                    />
+                </picture>
+            )}
+
             {holiday && <HolidaySnow paused={snowPaused} onToggle={onSnowToggle} />}
 
             {holiday && <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0" />}
 
             <div className={'container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl flex items-center pt-28 pb-24 md:pt-32 xl:pt-36' + (holiday ? ' holiday-hero-inner' : '')}>
-                <div className={'flex flex-col items-start justify-center w-full' + (holiday ? ' holiday-hero-layout' : '')}>
+                <div className="flex flex-col items-start justify-center w-full">
 
                     {/* Left Typography Side - Centered Vertically on the left */}
                     <div className={'w-full lg:w-2/3 text-left z-20' + (holiday ? ' holiday-hero-copy' : '')}>
@@ -90,7 +105,7 @@ const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
                         </div>
 
                         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter text-white leading-[1.05]">
-                            Mobile Advertising & Event LED Screens That Make <br className="hidden lg:block"/>
+                            Mobile Advertising & Event LED Screens That Make{" "}{!holiday && <br className="hidden lg:block" />}
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-white to-brand-secondary bg-[length:200%_auto] animate-gradient holiday-hero-title">
                                 Your Brand Impossible to Ignore
                             </span>
@@ -139,19 +154,6 @@ const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
                         </div>
                     </div>
 
-                    {holiday && (
-                        <picture className="holiday-hero-art" aria-hidden="true">
-                            <source media="(max-width: 640px)" srcSet="/holiday-santa-drive-mobile.webp" />
-                            <img
-                                src="/holiday-santa-drive.webp"
-                                alt=""
-                                width="1200"
-                                height="800"
-                                loading="eager"
-                                decoding="async"
-                            />
-                        </picture>
-                    )}
                 </div>
             </div>
 
