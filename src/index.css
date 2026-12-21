@@ -184,58 +184,29 @@ body {
   inset: calc(-1 * var(--snow-height)) -2rem 0;
   background: url('/holiday-snow-tile.svg') repeat;
   background-size: var(--snow-width) var(--snow-height);
-  animation: holiday-snow-drift var(--snow-speed) linear infinite;
+  animation: holiday-snow-drift 4.8s ease-out 1 both;
   transform: translate3d(0, 0, 0);
 }
 
 .holiday-snow-layer-back {
   --snow-width: 328px;
   --snow-height: 240px;
-  --snow-speed: 25s;
   opacity: .42;
 }
 
 .holiday-snow-layer-front {
   --snow-width: 492px;
   --snow-height: 360px;
-  --snow-speed: 18s;
   opacity: .8;
   background-position: 145px 80px;
-  animation-delay: -7s;
-}
-
-.holiday-snow[data-paused="true"] .holiday-snow-layer {
-  animation-play-state: paused;
 }
 
 @keyframes holiday-snow-drift {
-  to { transform: translate3d(0, var(--snow-height), 0); }
+  to { transform: translate3d(0, 54px, 0); }
 }
-
-.holiday-snow-toggle {
-  position: absolute;
-  z-index: 30;
-  inset: auto 1rem 1rem auto;
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  min-height: 44px;
-  padding: .4rem .8rem;
-  border: 1px solid rgb(255 235 187 / 65%);
-  border-radius: 999px;
-  background: #0d241e;
-  color: #fff5df;
-  font-size: .75rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.holiday-snow-toggle:hover { background: #1a4636; }
-.holiday-snow-toggle:focus-visible { outline: 2px solid #ffde9d; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .holiday-snow-layer { animation: none; }
-  .holiday-snow-toggle { display: none; }
 }
 
 .holiday-hero-greeting {
@@ -267,12 +238,14 @@ body {
 
 .holiday-hero-art {
   position: absolute;
+  overflow: hidden;
   inset: 0;
   display: block;
   pointer-events: none;
 }
 
-.holiday-hero-art img {
+.holiday-ride-backdrop { position: absolute; inset: 0; display: block; }
+.holiday-ride-backdrop img {
   display: block;
   width: 100%;
   height: 100%;
@@ -285,14 +258,14 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #230b16 0%, rgb(35 11 22 / 94%) 21%, rgb(35 11 22 / 76%) 35%, rgb(35 11 22 / 18%) 51%, transparent 70%),
+    linear-gradient(90deg, #230b16 0%, rgb(35 11 22 / 94%) 21%, rgb(35 11 22 / 76%) 35%, rgb(35 11 22 / 19%) 51%, transparent 67%),
     linear-gradient(0deg, #2d0c18 0%, transparent 24%, transparent 81%, rgb(21 8 15 / 45%));
 }
 
 @media (max-width: 767px) {
   .holiday-hero { min-height: 0; flex-direction: column; }
   .holiday-hero-art { position: relative; inset: auto; width: 100%; height: clamp(16rem, 72vw, 26rem); }
-  .holiday-hero-art img { object-position: 96% center; }
+  .holiday-ride-backdrop img { object-position: 96% center; }
   .holiday-hero-art::after {
     background: linear-gradient(0deg, #2d0c18 0%, transparent 29%, transparent 68%, rgb(21 8 15 / 73%) 100%);
   }
@@ -300,9 +273,6 @@ body {
   .holiday-hero-inner { padding-top: 0; padding-bottom: 4.5rem; margin-top: -1rem; }
   .holiday-hero-greeting { margin-bottom: 1rem; }
 }
-/* Keep snow control clear of the floating phone and WhatsApp buttons. */
-.holiday-hero .holiday-snow-toggle { inset: auto auto 1rem 1rem; }
-
 @media (max-width: 767px) {
   .holiday-hero-copy { display: flex; flex-direction: column; }
   .holiday-hero-copy > h1 { margin-bottom: .85rem; }
@@ -367,20 +337,12 @@ body {
 }
 .holiday-greeting-heading svg { flex-shrink: 0; color: #f7d698; }
 .holiday-greeting-note { color: #f5dedc; margin: .45rem 0 .65rem; }
-.holiday-page-banner .holiday-greeting-content { padding-right: 7.8rem; }
-.holiday-page-banner .holiday-snow-toggle { top: 50%; bottom: auto; transform: translateY(-50%); background: #410d21; }
-.holiday-page-banner .holiday-snow-toggle:hover { background: #62132d; }
 @media (max-width: 560px) {
   .holiday-greeting.holiday-page-banner { margin-top: 4.65rem; padding: .65rem .85rem; }
-  .holiday-page-banner .holiday-greeting-content { text-align: left; justify-content: flex-start; padding-right: 3.5rem; }
+  .holiday-page-banner .holiday-greeting-content { text-align: left; justify-content: flex-start; }
   .holiday-page-banner .holiday-greeting-art { width: 3.1rem; }
   .holiday-page-banner .holiday-greeting-heading svg { display: none; }
-  .holiday-page-banner .holiday-snow-toggle { right: .75rem; width: 44px; justify-content: center; padding: 0; }
-  .holiday-page-banner .holiday-snow-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .holiday-gift-feature .holiday-greeting-content { text-align: left; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .holiday-page-banner .holiday-greeting-content { padding-right: 0; }
 }
 @media print {
   .holiday-page-banner, .holiday-gift-feature { display: none !important; }
@@ -430,43 +392,39 @@ body {
   .holiday-hero-copy > div:last-child > a { padding-inline: .7rem; gap: .4rem; }
 }
 
-/* Glide only the scene and mist. Keep actual hero text and controls fixed. */
-.holiday-hero-art { overflow: hidden; }
-
-.holiday-hero-mist {
+/* Only the isolated sleigh and reindeer move; the backdrop is still. */
+.holiday-ride-santa {
   position: absolute;
+  display: block;
+  width: min(64%, 72rem);
+  right: 1.2%;
+  top: 50%;
+  transform: translateY(-48%);
   z-index: 0;
-  inset: auto -5% 0 31%;
-  height: 44%;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(ellipse 58% 31% at 54% 63%, rgb(255 216 186 / 30%), transparent 76%),
-    radial-gradient(ellipse 44% 28% at 78% 43%, rgb(255 241 226 / 28%), transparent 80%);
-  mask-image: linear-gradient(90deg, transparent, black 32%, black 88%, transparent);
+  filter: drop-shadow(0 1.7rem 1.25rem rgb(21 7 14 / 30%));
+  --santa-start: -9%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .holiday-hero-art img {
-    transform-origin: 78% center;
-    animation: holiday-sleigh-glide 12s ease-in-out infinite alternate;
-  }
-  .holiday-hero-mist {
-    animation: holiday-mist-drift 10s ease-in-out infinite alternate;
-  }
-  .holiday-hero[data-hero-paused="true"] .holiday-hero-art img,
-  .holiday-hero[data-hero-paused="true"] .holiday-hero-mist {
-    animation-play-state: paused;
-  }
-}
-@keyframes holiday-sleigh-glide {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-.55%, -.35%, 0) scale(1.045); }
-}
-@keyframes holiday-mist-drift {
-  from { transform: translate3d(-7%, 2%, 0); opacity: .16; }
-  to { transform: translate3d(2%, -4%, 0); opacity: .7; }
+.holiday-ride-santa img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 @media (max-width: 767px) {
-  .holiday-hero-mist { inset: 8.5rem -5% auto 20%; height: 7rem; }
-  .holiday-hero-art img { transform-origin: 93% center; }
+  .holiday-ride-santa {
+    width: min(91%, 39rem);
+    right: 2%;
+    top: 55%;
+    --santa-start: -7%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-ride-santa[data-ride-ready="true"] {
+    animation: holiday-santa-ride 4.7s ease-out 1 both;
+  }
+}
+@keyframes holiday-santa-ride {
+  0% { transform: translate3d(var(--santa-start), -46%, 0) rotate(-1deg); }
+  32% { transform: translate3d(calc(var(--santa-start) * .55), -51%, 0) rotate(.45deg); }
+  70% { transform: translate3d(calc(var(--santa-start) * .14), -47%, 0) rotate(-.35deg); }
+  100% { transform: translate3d(0, -48%, 0) rotate(0); }
 }

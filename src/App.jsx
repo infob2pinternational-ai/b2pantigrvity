@@ -38,9 +38,9 @@ function useHolidaySeason() {
   return visible;
 }
 
-const HolidayGreeting = ({ top = false, snowPaused, onSnowToggle }) => (
+const HolidayGreeting = ({ top = false }) => (
   <aside aria-label="Christmas at B2P International" className={top ? 'holiday-greeting holiday-page-banner' : 'holiday-greeting holiday-gift-feature'}>
-    {top && <HolidaySnow paused={snowPaused} onToggle={onSnowToggle} />}
+    {top && <HolidaySnow />}
     <div className="holiday-greeting-content">
       <img src="/holiday-b2p-gift-wrap-mobile.webp" alt="" width="660" height="528" loading={top ? 'eager' : 'lazy'} decoding="async" className="holiday-greeting-art" />
       <div className="holiday-greeting-copy">
@@ -52,9 +52,9 @@ const HolidayGreeting = ({ top = false, snowPaused, onSnowToggle }) => (
   </aside>
 );
 
-const HolidayPageBanner = ({ snowPaused, onSnowToggle }) => {
+const HolidayPageBanner = () => {
   const { pathname } = useLocation();
-  return pathname === '/' ? null : <HolidayGreeting top snowPaused={snowPaused} onSnowToggle={onSnowToggle} />;
+  return pathname === '/' ? null : <HolidayGreeting top />;
 };
 
 const HolidayHomeGreeting = () => {
@@ -128,10 +128,10 @@ const ContactSection = () => {
   );
 };
 
-const Home = ({ holiday, snowPaused, onSnowToggle }) => (
+const Home = ({ holiday }) => (
   <>
     <HomeSeo />
-    <Hero holiday={holiday} snowPaused={snowPaused} onSnowToggle={onSnowToggle} />
+    <Hero holiday={holiday} />
     <TrustBar />
     <WhyChooseUs />
     <SocialProof />
@@ -153,8 +153,6 @@ const RouteElement = ({ children, height = 'min-h-[70vh]' }) => (
 
 function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } = {}) {
   const holiday = useHolidaySeason();
-  const [snowPaused, setSnowPaused] = useState(false);
-  const toggleSnow = () => setSnowPaused(current => !current);
   return (
     <Router {...routerProps}>
       <ScrollToLocation />
@@ -162,9 +160,9 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
         <Navbar />
 
         <main className="flex-grow flex flex-col">
-          {holiday && <HolidayPageBanner snowPaused={snowPaused} onSnowToggle={toggleSnow} />}
+          {holiday && <HolidayPageBanner />}
           <Routes>
-            <Route path="/" element={<Home holiday={holiday} snowPaused={snowPaused} onSnowToggle={toggleSnow} />} />
+            <Route path="/" element={<Home holiday={holiday} />} />
             <Route path="/about" element={<RouteElement><PageWrapper><pages.About /></PageWrapper></RouteElement>} />
             <Route path="/services" element={<RouteElement><PageWrapper><pages.Services /></PageWrapper></RouteElement>} />
             <Route path="/gallery" element={<RouteElement><PageWrapper><pages.Gallery /></PageWrapper></RouteElement>} />
