@@ -3,10 +3,23 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
-// Match the homepage <picture> so each viewport prioritizes only its own image.
-const homeHeroPreloads = [
-  '<link rel="preload" as="image" href="/led-van-hero-bg-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />',
-  '<link rel="preload" as="image" href="/led-van-hero-bg.webp" type="image/webp" media="(width > 768px)" fetchpriority="high" />',
+import { opensAt, closesAt } from '../src/lib/holidaySeason.js';
+
+// Pick the real hero assets before the browser paints the prerendered homepage.
+// Keep the prerendered React tree stable so hydration and crawler-readable content are unchanged.
+const homeHeroFirstPaint = [
+  '<style>',
+  'html[data-christmas-first-paint] #home:not(.holiday-hero) .home-regular-media{visibility:hidden}',
+  'html[data-christmas-first-paint] #home:not(.holiday-hero){background:#2d0c18}',
+  '</style>',
+  '<script>(function(){',
+  'const now = Date.now();',
+  'const christmas = now >= ' + opensAt + ' && now < ' + closesAt + ';',
+  'if (christmas) document.documentElement.setAttribute("data-christmas-first-paint", "");',
+  'const mobile = window.matchMedia(christmas ? "(max-width: 640px)" : "(max-width: 768px)").matches;',
+  'const images = christmas ? (mobile ? ["/holiday-ride-backdrop-mobile.webp","/holiday-ride-santa-mobile.webp"] : ["/holiday-ride-backdrop.webp","/holiday-ride-santa.webp"]) : [mobile ? "/led-van-hero-bg-mobile.webp" : "/led-van-hero-bg.webp"];',
+  'for (const href of images) { const link = document.createElement("link"); link.rel = "preload"; link.as = "image"; link.type = "image/webp"; link.setAttribute("fetchpriority","high"); link.href = href; document.head.appendChild(link); }',
+  '})();</script>',
 ].join('\n');
 
 const dist = resolve('dist');
@@ -51,7 +64,7 @@ try {
     const page = template
       .replace('<!-- page-head -->', () => {
         const pageHead = head.replace(/<(title|meta|link)(?=[\s>])/g, '<$1 data-prerendered-head=""');
-        return pathname === '/' ? homeHeroPreloads + '\n' + pageHead : pageHead;
+        return pathname === '/' ? homeHeroFirstPaint + '\n' + pageHead : pageHead;
       })
       .replace('<div id="root"></div>', () => body);
     const file = join(dist, pathname === '/' ? 'index.html' : `${pathname.slice(1)}.html`);
