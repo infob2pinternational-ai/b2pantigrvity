@@ -423,3 +423,9 @@ body {
   0%, 100% { transform: rotate(-7deg); }
   50% { transform: rotate(12deg); }
 }
+
+@media (max-width: 767px) {
+  /* Keep the primary buttons clear of the taller floating Santa on phones. */
+  .holiday-hero-copy > div:last-child { max-width: calc(100% - 6.75rem); }
+  .holiday-hero-copy > div:last-child > a { padding-inline: .7rem; gap: .4rem; }
+}
