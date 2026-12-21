@@ -381,3 +381,41 @@ body {
 @media print {
   .holiday-page-banner, .holiday-gift-feature { display: none !important; }
 }
+
+/* The Santa booking link stays still while only his arm waves. */
+.holiday-santa-character {
+  width: 4rem;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgb(43 8 24 / 40%));
+}
+.holiday-santa-booking-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .2rem .48rem;
+  margin-top: -.13rem;
+  border: 1px solid #ecc476;
+  border-radius: 999px;
+  background: #74182f;
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.holiday-santa-booking:hover .holiday-santa-booking-label { background: #911f3c; }
+@media (min-width: 768px) {
+  .holiday-santa-character { width: 5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-santa-wave {
+    transform-box: view-box;
+    transform-origin: 67px 66px;
+    animation: santa-booking-wave .8s ease-in-out 5;
+  }
+}
+@keyframes santa-booking-wave {
+  0%, 100% { transform: rotate(2deg); }
+  50% { transform: rotate(-13deg); }
+}
