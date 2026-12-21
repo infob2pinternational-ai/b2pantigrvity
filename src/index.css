@@ -382,9 +382,9 @@ body {
   .holiday-page-banner, .holiday-gift-feature { display: none !important; }
 }
 
-/* The Santa booking link stays still while only his arm waves. */
+/* The Santa booking link stays still while the reindeer trots. */
 .holiday-santa-character {
-  width: 4rem;
+  width: 6.65rem;
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 2px 4px rgb(43 8 24 / 40%));
@@ -406,16 +406,16 @@ body {
 }
 .holiday-santa-booking:hover .holiday-santa-booking-label { background: #911f3c; }
 @media (min-width: 768px) {
-  .holiday-santa-character { width: 5rem; }
+  .holiday-santa-character { width: 8rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .holiday-santa-wave {
+  .holiday-reindeer-legs {
     transform-box: view-box;
-    transform-origin: 67px 66px;
-    animation: santa-booking-wave .8s ease-in-out 5;
+    transform-origin: 118px 68px;
+    animation: santa-reindeer-trot .65s ease-in-out 6;
   }
 }
-@keyframes santa-booking-wave {
-  0%, 100% { transform: rotate(2deg); }
-  50% { transform: rotate(-13deg); }
+@keyframes santa-reindeer-trot {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(12deg); }
 }
