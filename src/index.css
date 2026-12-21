@@ -429,3 +429,44 @@ body {
   .holiday-hero-copy > div:last-child { max-width: calc(100% - 6.75rem); }
   .holiday-hero-copy > div:last-child > a { padding-inline: .7rem; gap: .4rem; }
 }
+
+/* Glide only the scene and mist. Keep actual hero text and controls fixed. */
+.holiday-hero-art { overflow: hidden; }
+
+.holiday-hero-mist {
+  position: absolute;
+  z-index: 0;
+  inset: auto -5% 0 31%;
+  height: 44%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 58% 31% at 54% 63%, rgb(255 216 186 / 30%), transparent 76%),
+    radial-gradient(ellipse 44% 28% at 78% 43%, rgb(255 241 226 / 28%), transparent 80%);
+  mask-image: linear-gradient(90deg, transparent, black 32%, black 88%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-hero-art img {
+    transform-origin: 78% center;
+    animation: holiday-sleigh-glide 12s ease-in-out infinite alternate;
+  }
+  .holiday-hero-mist {
+    animation: holiday-mist-drift 10s ease-in-out infinite alternate;
+  }
+  .holiday-hero[data-hero-paused="true"] .holiday-hero-art img,
+  .holiday-hero[data-hero-paused="true"] .holiday-hero-mist {
+    animation-play-state: paused;
+  }
+}
+@keyframes holiday-sleigh-glide {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-.55%, -.35%, 0) scale(1.045); }
+}
+@keyframes holiday-mist-drift {
+  from { transform: translate3d(-7%, 2%, 0); opacity: .16; }
+  to { transform: translate3d(2%, -4%, 0); opacity: .7; }
+}
+@media (max-width: 767px) {
+  .holiday-hero-mist { inset: 8.5rem -5% auto 20%; height: 7rem; }
+  .holiday-hero-art img { transform-origin: 93% center; }
+}

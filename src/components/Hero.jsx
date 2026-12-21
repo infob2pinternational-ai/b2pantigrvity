@@ -4,7 +4,7 @@ import { ArrowRight, Pause, Play, Sparkles, TreePine } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SantaBookingIcon from './SantaBookingIcon';
 
-export const HolidaySnow = ({ paused, onToggle }) => {
+export const HolidaySnow = ({ paused, onToggle, scene = false }) => {
 
     return (
         <>
@@ -18,7 +18,7 @@ export const HolidaySnow = ({ paused, onToggle }) => {
                 onClick={onToggle}
             >
                 {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-                <span>{paused ? 'Resume snow' : 'Pause snow'}</span>
+                <span>{scene ? (paused ? "Resume animation" : "Pause animation") : (paused ? "Resume snow" : "Pause snow")}</span>
             </button>
         </>
     );
@@ -28,6 +28,7 @@ const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
     return (
         <section
             id="home"
+            data-hero-paused={holiday ? snowPaused : undefined}
             className={'relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050914]' + (holiday ? ' holiday-hero' : '')}
         >
             {/* Background Image with 85% Opacity - Optimized Picture element for LCP */}
@@ -72,7 +73,9 @@ const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
                 </picture>
             )}
 
-            {holiday && <HolidaySnow paused={snowPaused} onToggle={onSnowToggle} />}
+            {holiday && <div className="holiday-hero-mist" aria-hidden="true" />}
+
+            {holiday && <HolidaySnow paused={snowPaused} onToggle={onSnowToggle} scene />}
 
             {holiday && <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0" />}
 
