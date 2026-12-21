@@ -166,8 +166,8 @@ body {
 }
 
 .holiday-hero-trim {
-  background: radial-gradient(ellipse at top right, rgb(255 203 104 / 20%), transparent 48%),
-              radial-gradient(ellipse at bottom right, rgb(21 135 91 / 18%), transparent 54%);
+  background: radial-gradient(ellipse at top right, rgb(255 203 104 / 17%), transparent 48%),
+              radial-gradient(ellipse at bottom right, rgb(154 17 41 / 22%), transparent 54%);
 }
 
 /* Festive home snow sits behind content. Move only the two composited layers. */
@@ -247,11 +247,11 @@ body {
 
 .holiday-hero-greeting > div { margin-bottom: 0; }
 
-/* Santa's roadshow hero. The title and links stay real, selectable text. */
+/* Gift-wrap artwork and seasonal colors for the homepage. */
 .holiday-hero {
   min-height: 0;
   isolation: isolate;
-  background: linear-gradient(125deg, #031b12, #092b20 60%, #123a2c);
+  background: linear-gradient(125deg, #200a12, #420c1c 64%, #650e24);
 }
 
 .holiday-hero-inner {
@@ -268,7 +268,7 @@ body {
 
 .holiday-hero-copy { width: 100%; }
 .holiday-hero-copy h1 { font-size: clamp(2rem, 3.5vw, 3.7rem); }
-.holiday-hero-copy > p { color: #e4eee6; font-size: clamp(1rem, 1.25vw, 1.18rem); }
+.holiday-hero-copy > p { color: #fff0df; font-size: clamp(1rem, 1.25vw, 1.18rem); }
 .holiday-hero-copy a[href^="https://wa.me/"] { background: #94213b; color: #fff; }
 .holiday-hero-copy a:focus-visible { outline: 2px solid #ffde9d; outline-offset: 3px; }
 
@@ -282,8 +282,8 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  aspect-ratio: 5 / 4;
+  object-fit: contain;
   border: 1px solid rgb(234 192 115 / 32%);
   border-radius: clamp(.7rem, 1.6vw, 1.5rem);
   box-shadow: 0 20px 55px rgb(0 0 0 / 34%);

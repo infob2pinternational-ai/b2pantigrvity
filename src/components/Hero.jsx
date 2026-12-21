@@ -71,7 +71,7 @@ const Hero = ({ holiday }) => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className={`inline-flex max-w-full items-center gap-2 rounded-full border px-4 py-2 backdrop-blur-md mb-8 ${holiday ? 'border-amber-300/45 bg-[#102d25]/95' : 'border-white/10 bg-white/5'}`}
+                            className={`inline-flex max-w-full items-center gap-2 rounded-full border px-4 py-2 backdrop-blur-md mb-8 ${holiday ? 'border-amber-300/45 bg-[#421222]/95' : 'border-white/10 bg-white/5'}`}
                         >
                             {holiday ? (
                                 <>
@@ -140,12 +140,12 @@ const Hero = ({ holiday }) => {
 
                     {holiday && (
                         <picture className="holiday-hero-art" aria-hidden="true">
-                            <source media="(max-width: 640px)" srcSet="/holiday-santa-drive-mobile.webp" />
+                            <source media="(max-width: 640px)" srcSet="/holiday-b2p-gift-wrap-mobile.webp" />
                             <img
-                                src="/holiday-santa-drive.webp"
+                                src="/holiday-b2p-gift-wrap.webp"
                                 alt=""
                                 width="1200"
-                                height="800"
+                                height="960"
                                 loading="eager"
                                 decoding="async"
                             />
