@@ -1,34 +1,40 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Pause, Play, Sparkles, TreePine } from 'lucide-react';
+import { ArrowRight, Sparkles, TreePine } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SantaBookingIcon from './SantaBookingIcon';
 
-export const HolidaySnow = ({ paused, onToggle, scene = false }) => {
+export const HolidaySnow = () => (
+    <div className="holiday-snow" aria-hidden="true">
+        <div className="holiday-snow-layer holiday-snow-layer-back" />
+        <div className="holiday-snow-layer holiday-snow-layer-front" />
+    </div>
+);
+
+const SantaRide = () => {
+    const [ready, setReady] = useState(false);
+    const [failed, setFailed] = useState(false);
 
     return (
-        <>
-            <div className="holiday-snow" data-paused={paused} aria-hidden="true">
-                <div className="holiday-snow-layer holiday-snow-layer-back" />
-                <div className="holiday-snow-layer holiday-snow-layer-front" />
-            </div>
-            <button
-                type="button"
-                className="holiday-snow-toggle"
-                onClick={onToggle}
-            >
-                {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-                <span>{scene ? (paused ? "Resume animation" : "Pause animation") : (paused ? "Resume snow" : "Pause snow")}</span>
-            </button>
-        </>
+        <div className="holiday-hero-art" aria-hidden="true">
+            <picture className="holiday-ride-backdrop">
+                <source media="(max-width: 640px)" srcSet={failed ? '/holiday-santa-sleigh-mobile.webp' : '/holiday-ride-backdrop-mobile.webp'} />
+                <img src={failed ? '/holiday-santa-sleigh.webp' : '/holiday-ride-backdrop.webp'} alt="" width="1440" height="810" loading="eager" decoding="async" fetchPriority="high" onError={() => setFailed(true)} />
+            </picture>
+            {!failed && (
+                <picture className="holiday-ride-santa" data-ride-ready={ready}>
+                    <source media="(max-width: 640px)" srcSet="/holiday-ride-santa-mobile.webp" />
+                    <img src="/holiday-ride-santa.webp" alt="" width="1050" height="525" loading="eager" decoding="async" onLoad={() => setReady(true)} onError={() => setFailed(true)} />
+                </picture>
+            )}
+        </div>
     );
 };
 
-const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
+const Hero = ({ holiday }) => {
     return (
         <section
             id="home"
-            data-hero-paused={holiday ? snowPaused : undefined}
             className={'relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050914]' + (holiday ? ' holiday-hero' : '')}
         >
             {/* Background Image with 85% Opacity - Optimized Picture element for LCP */}
@@ -58,24 +64,9 @@ const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
             </div>}
 
-            {holiday && (
-                <picture className="holiday-hero-art" aria-hidden="true">
-                    <source media="(max-width: 640px)" srcSet="/holiday-santa-sleigh-mobile.webp" />
-                    <img
-                        src="/holiday-santa-sleigh.webp"
-                        alt=""
-                        width="1440"
-                        height="810"
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority="high"
-                    />
-                </picture>
-            )}
+            {holiday && <SantaRide />}
 
-            {holiday && <div className="holiday-hero-mist" aria-hidden="true" />}
-
-            {holiday && <HolidaySnow paused={snowPaused} onToggle={onSnowToggle} scene />}
+            {holiday && <HolidaySnow />}
 
             {holiday && <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0" />}
 
