@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
@@ -17,6 +17,7 @@ const NAV_LINKS = [
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const menuButton = useRef(null);
     const location = useLocation();
     const navDark = scrolled || location.pathname !== '/';
 
@@ -27,6 +28,18 @@ const Navbar = () => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    useEffect(() => {
+        if (!mobileMenuOpen) return;
+        const handleEscape = (event) => {
+            if (event.key === 'Escape') {
+                setMobileMenuOpen(false);
+                menuButton.current?.focus();
+            }
+        };
+        window.addEventListener('keydown', handleEscape);
+        return () => window.removeEventListener('keydown', handleEscape);
+    }, [mobileMenuOpen]);
 
     // Close mobile menu on route change
     const [menuPath, setMenuPath] = useState(location.pathname);
@@ -105,6 +118,7 @@ const Navbar = () => {
                         aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                         aria-expanded={mobileMenuOpen}
                         aria-controls="mobile-navigation-menu"
+                        ref={menuButton}
                     >
                         <span className={`w-6 h-0.5 transition-all ${navDark ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-2 !bg-slate-900' : ''}`}></span>
                         <span className={`w-6 h-0.5 transition-all ${navDark ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0' : ''}`}></span>
@@ -116,7 +130,13 @@ const Navbar = () => {
             {/* Mobile Menu */}
             <div
                 id="mobile-navigation-menu"
-                className={`xl:hidden fixed inset-0 bg-slate-50 z-40 flex flex-col justify-center items-center gap-6 px-6 text-center transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                data-open={mobileMenuOpen}
+                inert={!mobileMenuOpen}
+                aria-hidden={!mobileMenuOpen}
+                onClick={(event) => {
+                    if (event.target.closest('a')) setMobileMenuOpen(false);
+                }}
+                className={`xl:hidden fixed inset-0 bg-slate-50 z-40 flex flex-col items-center overflow-y-auto overscroll-contain gap-1 px-6 pt-24 pb-8 text-center transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
             >
                 <Link to="/" className={`text-2xl sm:text-3xl font-bold ${location.pathname === '/' ? 'text-brand-primary' : 'text-slate-900'}`}>Home</Link>
                 <Link to="/about" className={`text-2xl sm:text-3xl font-bold ${location.pathname === '/about' ? 'text-brand-primary' : 'text-slate-900'}`}>About Us</Link>
