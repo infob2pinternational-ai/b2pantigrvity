@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://www.b2pinternational.com';
 export const SITE_NAME = 'B2P International';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-led-van-advertising.jpg`;
-export const LOGO_URL = `${SITE_URL}/B2P_logo_trimmed.png`;
+export const LOGO_URL = `${SITE_URL}/favicon.png`;
 
 export const BUSINESS_DETAILS = {
   name: SITE_NAME,
@@ -129,11 +129,6 @@ export const websiteSchema = {
   url: `${SITE_URL}/`,
   inLanguage: 'en-IN',
   publisher: { '@id': `${SITE_URL}/#localbusiness` },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE_URL}/blog`,
-    query: 'LED van advertising Kerala',
-  },
 };
 
 export const buildWebPageSchema = ({
