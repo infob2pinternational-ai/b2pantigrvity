@@ -388,8 +388,8 @@ body {
 
 @media (max-width: 767px) {
   /* Keep the primary buttons clear of the taller floating Santa on phones. */
-  .holiday-hero-copy > div:last-child { max-width: calc(100% - 6.75rem); }
-  .holiday-hero-copy > div:last-child > a { padding-inline: .7rem; gap: .4rem; }
+  .holiday-hero-copy > .holiday-mobile-actions { max-width: calc(100% - 6.75rem); }
+  .holiday-mobile-actions > a { padding-inline: .7rem; gap: .4rem; }
 }
 
 /* Only the isolated sleigh and reindeer move; the backdrop is still. */
@@ -427,4 +427,35 @@ body {
   32% { transform: translate3d(calc(var(--santa-start) * .55), -51%, 0) rotate(.45deg); }
   70% { transform: translate3d(calc(var(--santa-start) * .14), -47%, 0) rotate(-.35deg); }
   100% { transform: translate3d(0, -48%, 0) rotate(0); }
+}
+
+.holiday-mobile-actions { display: none; }
+
+@media (max-width: 767px) {
+  /* On phones the booking action belongs directly under the heading. */
+  .holiday-desktop-actions { display: none; }
+  .holiday-mobile-actions { display: flex; margin-bottom: 1.25rem; gap: .6rem; }
+  .holiday-mobile-actions > a { min-height: 44px; padding-block: .6rem; }
+  .holiday-mobile-actions > a:not([href^="https://wa.me/"]) { font-size: .875rem; }
+  .holiday-hero-copy > p { line-height: 1.55; }
+}
+
+@media (max-width: 374px) {
+  .holiday-hero-copy h1 { font-size: 1.76rem; }
+  .holiday-hero-art { height: clamp(13.5rem, 68vw, 16rem); }
+  .holiday-hero-greeting { margin-bottom: .8rem; }
+}
+
+@media (max-width: 1279px) {
+  #mobile-navigation-menu a {
+    flex: 0 0 auto;
+    display: flex;
+    min-height: 44px;
+    padding-inline: .7rem;
+    align-items: center;
+    font-size: 1.2rem;
+  }
+  #mobile-navigation-menu[data-open="true"] ~ aside[aria-label="Quick contact buttons"] {
+    visibility: hidden;
+  }
 }
