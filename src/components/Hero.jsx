@@ -28,10 +28,10 @@ const Hero = ({ holiday }) => {
     return (
         <section
             id="home"
-            className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050914]"
+            className={'relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050914]' + (holiday ? ' holiday-hero' : '')}
         >
             {/* Background Image with 85% Opacity - Optimized Picture element for LCP */}
-            <picture className="absolute inset-0 w-full h-full z-0 pointer-events-none">
+            {!holiday && <picture className="absolute inset-0 w-full h-full z-0 pointer-events-none">
                 <source media="(max-width: 768px)" srcSet="/led-van-hero-bg-mobile.webp" type="image/webp" />
                 <source srcSet="/led-van-hero-bg.webp" type="image/webp" />
                 <img 
@@ -44,10 +44,10 @@ const Hero = ({ holiday }) => {
                     decoding="async"
                     className="w-full h-full object-cover opacity-[0.85]"
                 />
-            </picture>
+            </picture>}
 
             {/* Animated elements (No dark overlay) */}
-            <div className="absolute inset-0 w-full h-full z-0">
+            {!holiday && <div className="absolute inset-0 w-full h-full z-0">
                 <div className="hero-orb hero-orb-primary"></div>
                 <div className="hero-orb hero-orb-secondary"></div>
                 <div className="hero-orb hero-orb-accent"></div>
@@ -55,28 +55,18 @@ const Hero = ({ holiday }) => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/15 to-[#050914]/30"></div>
                 <div className="absolute inset-0 bg-noise-dots opacity-20 mix-blend-overlay"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
-            </div>
+            </div>}
 
             {holiday && <HolidaySnow />}
 
             {holiday && <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0" />}
 
-            <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl flex items-center pt-28 pb-24 md:pt-32 xl:pt-36">
-                <div className="flex flex-col items-start justify-center w-full">
+            <div className={'container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl flex items-center pt-28 pb-24 md:pt-32 xl:pt-36' + (holiday ? ' holiday-hero-inner' : '')}>
+                <div className={'flex flex-col items-start justify-center w-full' + (holiday ? ' holiday-hero-layout' : '')}>
 
                     {/* Left Typography Side - Centered Vertically on the left */}
-                    <div className="w-full lg:w-2/3 text-left z-20">
+                    <div className={'w-full lg:w-2/3 text-left z-20' + (holiday ? ' holiday-hero-copy' : '')}>
                         <div className={holiday ? 'holiday-hero-greeting' : undefined}>
-                            {holiday && (
-                                <img
-                                    className="holiday-santa"
-                                    src="/holiday-santa.svg"
-                                    alt=""
-                                    width="350"
-                                    height="300"
-                                    decoding="async"
-                                />
-                            )}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -135,24 +125,37 @@ const Hero = ({ holiday }) => {
                                 className="group relative px-8 py-4 rounded-full bg-white text-[#050914] font-black overflow-hidden flex items-center justify-center gap-3 transition-transform hover:scale-105 active:scale-95 text-center shadow-lg"
                             >
                                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-primary to-brand-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                <span className="relative z-10 group-hover:text-white transition-colors duration-300">Start Project</span>
+                                <span className="relative z-10 group-hover:text-white transition-colors duration-300">{holiday ? 'Get a Quote' : 'Start Project'}</span>
                                 <ArrowRight size={20} className="relative z-10 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
                             </a>
                             <Link
                                 to="/led-van-advertising"
                                 className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/5 px-8 py-4 font-black text-white backdrop-blur-md transition-all hover:border-brand-primary hover:bg-white/10 active:scale-95 text-center"
                             >
-                                View LED Van Advertising Service
+                                {holiday ? 'Explore LED Vans' : 'View LED Van Advertising Service'}
                                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
                             </Link>
                         </div>
                     </div>
 
+                    {holiday && (
+                        <picture className="holiday-hero-art" aria-hidden="true">
+                            <source media="(max-width: 640px)" srcSet="/holiday-santa-drive-mobile.webp" />
+                            <img
+                                src="/holiday-santa-drive.webp"
+                                alt=""
+                                width="1200"
+                                height="800"
+                                loading="eager"
+                                decoding="async"
+                            />
+                        </picture>
+                    )}
                 </div>
             </div>
 
             {/* Scroll Indicator */}
-            <motion.div
+            {!holiday && <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.5, duration: 1 }}
@@ -165,7 +168,7 @@ const Hero = ({ holiday }) => {
                         className="w-1 h-2 bg-brand-primary rounded-full mt-0.5"
                     />
                 </a>
-            </motion.div>
+            </motion.div>}
         </section>
     );
 };

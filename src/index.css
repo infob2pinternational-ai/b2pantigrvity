@@ -100,7 +100,7 @@ body {
   }
 }
 
-/* Time-limited Christmas theme. No external assets or animated overlays. */
+/* Time-limited Christmas theme using locally hosted artwork. */
 .holiday-theme {
   --color-brand-primary: #126248;
   --color-brand-secondary: #9e3049;
@@ -247,21 +247,51 @@ body {
 
 .holiday-hero-greeting > div { margin-bottom: 0; }
 
-.holiday-santa {
-  display: block;
-  flex: 0 0 auto;
-  width: clamp(84px, 22vw, 140px);
-  height: auto;
-  filter: drop-shadow(0 7px 13px rgb(5 18 16 / 40%));
+/* Santa's roadshow hero. The title and links stay real, selectable text. */
+.holiday-hero {
+  min-height: 0;
+  isolation: isolate;
+  background: linear-gradient(125deg, #031b12, #092b20 60%, #123a2c);
 }
 
-@media (min-width: 1024px) {
-  .holiday-hero-greeting { margin-bottom: 2rem; }
-  .holiday-santa {
-    position: absolute;
-    top: clamp(3.4rem, 10vh, 6.5rem);
-    right: clamp(1rem, 3.2vw, 3.6rem);
-    width: clamp(238px, 25vw, 345px);
-    pointer-events: none;
-  }
+.holiday-hero-inner {
+  padding-top: clamp(6rem, 10vw, 8rem);
+  padding-bottom: 5rem;
+}
+
+.holiday-hero-layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 2.6vw, 3rem);
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+}
+
+.holiday-hero-copy { width: 100%; }
+.holiday-hero-copy h1 { font-size: clamp(2rem, 3.5vw, 3.7rem); }
+.holiday-hero-copy > p { color: #e4eee6; font-size: clamp(1rem, 1.25vw, 1.18rem); }
+.holiday-hero-copy a[href^="https://wa.me/"] { background: #94213b; color: #fff; }
+.holiday-hero-copy a:focus-visible { outline: 2px solid #ffde9d; outline-offset: 3px; }
+
+.holiday-hero-art {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.holiday-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid rgb(234 192 115 / 32%);
+  border-radius: clamp(.7rem, 1.6vw, 1.5rem);
+  box-shadow: 0 20px 55px rgb(0 0 0 / 34%);
+}
+
+@media (max-width: 767px) {
+  .holiday-hero-layout { grid-template-columns: minmax(0, 1fr); }
+  .holiday-hero-art { grid-row: 1; }
+  .holiday-hero-inner { padding-top: 5.5rem; padding-bottom: 4.5rem; }
+  .holiday-hero-greeting { margin-bottom: 1rem; }
 }
