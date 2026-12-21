@@ -295,3 +295,13 @@ body {
   .holiday-hero-inner { padding-top: 5.5rem; padding-bottom: 4.5rem; }
   .holiday-hero-greeting { margin-bottom: 1rem; }
 }
+
+/* Keep snow control clear of the floating phone and WhatsApp buttons. */
+.holiday-hero .holiday-snow-toggle { inset: auto auto 1rem 1rem; }
+
+@media (max-width: 767px) {
+  .holiday-hero-copy { display: flex; flex-direction: column; }
+  .holiday-hero-copy > h1 { margin-bottom: .85rem; }
+  .holiday-hero-copy > p { margin-bottom: 1.05rem; }
+  .holiday-hero-copy > .mb-10 { order: 1; margin-top: 1.25rem; margin-bottom: 0; }
+}
