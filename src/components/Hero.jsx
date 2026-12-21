@@ -38,7 +38,7 @@ const Hero = ({ holiday }) => {
             className={'relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050914]' + (holiday ? ' holiday-hero' : '')}
         >
             {/* Background Image with 85% Opacity - Optimized Picture element for LCP */}
-            {!holiday && <picture className="absolute inset-0 w-full h-full z-0 pointer-events-none">
+            {!holiday && <picture className="home-regular-media absolute inset-0 w-full h-full z-0 pointer-events-none">
                 <source media="(max-width: 768px)" srcSet="/led-van-hero-bg-mobile.webp" type="image/webp" />
                 <source srcSet="/led-van-hero-bg.webp" type="image/webp" />
                 <img 
@@ -54,7 +54,7 @@ const Hero = ({ holiday }) => {
             </picture>}
 
             {/* Animated elements (No dark overlay) */}
-            {!holiday && <div className="absolute inset-0 w-full h-full z-0">
+            {!holiday && <div className="home-regular-media absolute inset-0 w-full h-full z-0">
                 <div className="hero-orb hero-orb-primary"></div>
                 <div className="hero-orb hero-orb-secondary"></div>
                 <div className="hero-orb hero-orb-accent"></div>

@@ -21,6 +21,7 @@ function useHolidaySeason() {
       window.clearTimeout(timer);
       const now = Date.now();
       const season = holidaySeasonAt(now);
+      document.documentElement.toggleAttribute("data-christmas-first-paint", season.visible);
       setVisible(season.visible);
       if (season.nextChange !== null) {
         timer = window.setTimeout(refresh, Math.min(season.nextChange - now, 2_147_483_647));
