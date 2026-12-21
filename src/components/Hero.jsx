@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Pause, Play, Sparkles, TreePine } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SantaBookingIcon from './SantaBookingIcon';
 
 export const HolidaySnow = ({ paused, onToggle }) => {
 
@@ -124,6 +125,7 @@ const Hero = ({ holiday, snowPaused, onSnowToggle }) => {
                                 className="group relative px-8 py-4 rounded-full bg-white text-[#050914] font-black overflow-hidden flex items-center justify-center gap-3 transition-transform hover:scale-105 active:scale-95 text-center shadow-lg"
                             >
                                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-primary to-brand-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                {holiday && <SantaBookingIcon className="relative z-10 shrink-0" />}
                                 <span className="relative z-10 group-hover:text-white transition-colors duration-300">{holiday ? 'Get a Quote' : 'Start Project'}</span>
                                 <ArrowRight size={20} className="relative z-10 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
                             </a>

@@ -194,7 +194,7 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
         <Suspense fallback={<LoadingBlock height="min-h-[280px]" />}>
           <pages.Footer />
         </Suspense>
-        <FloatButtons />
+        <FloatButtons holiday={holiday} />
       </div>
     </Router>
   );
