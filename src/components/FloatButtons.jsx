@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
-import SantaBookingIcon from './SantaBookingIcon';
+import WavingSanta from './WavingSanta';
 
 const whatsappHref = 'https://wa.me/918589909034?text=Hi%20B2P%20International%2C%20I%20came%20from%20your%20website%20and%20I%20have%20an%20inquiry.';
 
@@ -15,10 +15,10 @@ const FloatButtons = ({ holiday = false }) => {
                         rel="noopener noreferrer"
                         data-holiday-booking
                         aria-label="Book with B2P International on WhatsApp"
-                        className="fixed bottom-[124px] md:bottom-[176px] right-3 sm:right-5 md:right-8 inline-flex min-h-12 items-center gap-1.5 rounded-full border border-[#ecc476] bg-[#74182f] py-1 pl-1 pr-3 text-xs font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffdb8e] motion-safe:transition-transform motion-safe:hover:-translate-y-1 touch-manipulation"
+                        className="holiday-santa-booking fixed bottom-[124px] md:bottom-[176px] right-3 sm:right-5 md:right-8 inline-flex flex-col items-center rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffdb8e] touch-manipulation"
                     >
-                        <SantaBookingIcon className="h-10 w-10 shrink-0 md:h-12 md:w-12" />
-                        <span>Book now</span>
+                        <WavingSanta />
+                        <span className="holiday-santa-booking-label">Book now</span>
                     </a>
                 )}
                 {/* Call Now Button */}
