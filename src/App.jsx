@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero, { HolidaySnow } from './components/Hero';
+import Hero, { HolidaySnow, NewYearSparkles } from './components/Hero';
 import HomeSeo from './components/HomeSeo';
 import TrustBar from './components/TrustBar';
 import SocialProof from './components/SocialProof';
@@ -10,19 +10,20 @@ import WhyChooseUs from './components/WhyChooseUs';
 import LocalSEO from './components/LocalSEO';
 import { pageLoaders } from './pageLoaders';
 import { holidaySeasonAt } from './lib/holidaySeason.js';
-import { ArrowUpRight, TreePine } from 'lucide-react';
+import { ArrowUpRight, Sparkles, TreePine } from 'lucide-react';
 
 function useHolidaySeason() {
   // Keep server markup and the first client render identical.
-  const [visible, setVisible] = useState(false);
+  const [theme, setTheme] = useState(null);
   useEffect(() => {
     let timer;
     const refresh = () => {
       window.clearTimeout(timer);
       const now = Date.now();
       const season = holidaySeasonAt(now);
-      document.documentElement.toggleAttribute("data-christmas-first-paint", season.visible);
-      setVisible(season.visible);
+      if (season.theme) document.documentElement.setAttribute("data-season-first-paint", season.theme);
+      else document.documentElement.removeAttribute("data-season-first-paint");
+      setTheme(season.theme);
       if (season.nextChange !== null) {
         timer = window.setTimeout(refresh, Math.min(season.nextChange - now, 2_147_483_647));
       }
@@ -36,31 +37,31 @@ function useHolidaySeason() {
       document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
-  return visible;
+  return theme;
 }
 
-const HolidayGreeting = ({ top = false }) => (
-  <aside aria-label="Christmas at B2P International" className={top ? 'holiday-greeting holiday-page-banner' : 'holiday-greeting holiday-gift-feature'}>
-    {top && <HolidaySnow />}
+const HolidayGreeting = ({ top = false, newYear = false }) => (
+  <aside aria-label={newYear ? "New Year at B2P International" : "Christmas at B2P International"} className={top ? 'holiday-greeting holiday-page-banner' : 'holiday-greeting holiday-gift-feature'}>
+    {newYear ? <NewYearSparkles /> : top && <HolidaySnow />}
     <div className="holiday-greeting-content">
-      <img src="/holiday-b2p-gift-wrap-mobile.webp" alt="" width="660" height="528" loading={top ? 'eager' : 'lazy'} decoding="async" className="holiday-greeting-art" />
+      {newYear ? <span aria-hidden="true" className="new-year-greeting-mark">2027</span> : <img src="/holiday-b2p-gift-wrap-mobile.webp" alt="" width="660" height="528" loading={top ? 'eager' : 'lazy'} decoding="async" className="holiday-greeting-art" />}
       <div className="holiday-greeting-copy">
-        <p className="holiday-greeting-heading"><TreePine size={18} aria-hidden="true" /> Merry Christmas from B2P International</p>
-        {!top && <p className="holiday-greeting-note">Planning a holiday campaign or event in Kerala?</p>}
+        <p className="holiday-greeting-heading">{newYear ? <Sparkles size={18} aria-hidden="true" /> : <TreePine size={18} aria-hidden="true" />} {newYear ? "Happy New Year 2027 from B2P International" : "Merry Christmas from B2P International"}</p>
+        {!top && <p className="holiday-greeting-note">{newYear ? "Make your brand shine in 2027. Plan your next campaign or event in Kerala." : "Planning a holiday campaign or event in Kerala?"}</p>}
         {!top && <a href="#contact">Talk to our team <ArrowUpRight size={17} aria-hidden="true" /></a>}
       </div>
     </div>
   </aside>
 );
 
-const HolidayPageBanner = () => {
+const HolidayPageBanner = ({ newYear }) => {
   const { pathname } = useLocation();
-  return pathname === '/' ? null : <HolidayGreeting top />;
+  return pathname === '/' ? null : <HolidayGreeting top newYear={newYear} />;
 };
 
-const HolidayHomeGreeting = () => {
+const HolidayHomeGreeting = ({ newYear }) => {
   const { pathname } = useLocation();
-  return pathname === '/' ? <HolidayGreeting /> : null;
+  return pathname === '/' ? <HolidayGreeting newYear={newYear} /> : null;
 };
 
 const Contact = lazy(() => import('./components/Contact'));
@@ -129,10 +130,10 @@ const ContactSection = () => {
   );
 };
 
-const Home = ({ holiday }) => (
+const Home = ({ holiday, newYear }) => (
   <>
     <HomeSeo />
-    <Hero holiday={holiday} />
+    <Hero holiday={holiday} newYear={newYear} />
     <TrustBar />
     <WhyChooseUs />
     <SocialProof />
@@ -153,17 +154,19 @@ const RouteElement = ({ children, height = 'min-h-[70vh]' }) => (
 );
 
 function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } = {}) {
-  const holiday = useHolidaySeason();
+  const theme = useHolidaySeason();
+  const holiday = theme !== null;
+  const newYear = theme === "new-year";
   return (
     <Router {...routerProps}>
       <ScrollToLocation />
-      <div className={`font-outfit text-slate-900 bg-slate-50 antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen ${holiday ? 'holiday-theme' : ''}`}>
+      <div className={`font-outfit text-slate-900 bg-slate-50 antialiased selection:bg-brand-primary selection:text-white overflow-x-hidden flex flex-col min-h-screen ${holiday ? 'holiday-theme' : ''} ${newYear ? 'new-year-theme' : ''}`}>
         <Navbar />
 
         <main className="flex-grow flex flex-col">
-          {holiday && <HolidayPageBanner />}
+          {holiday && <HolidayPageBanner newYear={newYear} />}
           <Routes>
-            <Route path="/" element={<Home holiday={holiday} />} />
+            <Route path="/" element={<Home holiday={holiday} newYear={newYear} />} />
             <Route path="/about" element={<RouteElement><PageWrapper><pages.About /></PageWrapper></RouteElement>} />
             <Route path="/services" element={<RouteElement><PageWrapper><pages.Services /></PageWrapper></RouteElement>} />
             <Route path="/gallery" element={<RouteElement><PageWrapper><pages.Gallery /></PageWrapper></RouteElement>} />
@@ -188,12 +191,12 @@ function App({ router: Router = BrowserRouter, routerProps, pages = lazyPages } 
           </Routes>
         </main>
 
-        {holiday && <HolidayHomeGreeting />}
+        {holiday && <HolidayHomeGreeting newYear={newYear} />}
         <ContactSection />
         <Suspense fallback={<LoadingBlock height="min-h-[280px]" />}>
           <pages.Footer />
         </Suspense>
-        <FloatButtons holiday={holiday} />
+        <FloatButtons holiday={holiday} newYear={newYear} />
       </div>
     </Router>
   );

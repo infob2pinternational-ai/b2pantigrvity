@@ -459,3 +459,137 @@ body {
     visibility: hidden;
   }
 }
+
+/* New Year 2027: midnight blue and champagne gold, scoped to the seasonal window. */
+.new-year-theme {
+  --color-brand-primary: #2354b0;
+  --color-brand-secondary: #84551a;
+  background-color: #f7f8fc;
+}
+.new-year-theme > nav::before {
+  height: 5px;
+  background: linear-gradient(90deg, #0a1834 0%, #a87428 25%, #ffe1a0 50%, #a87428 75%, #0a1834 100%);
+}
+.new-year-theme > nav a[href="#contact"] {
+  background: linear-gradient(110deg, #f4be61, #ffe6a7);
+  color: #101d38;
+}
+.new-year-theme > footer {
+  background: #f7f8fc;
+  border-top-color: #d4ad60;
+}
+.new-year-theme .holiday-hero {
+  background: #07162d;
+}
+.new-year-theme .holiday-hero-title {
+  background-image: linear-gradient(100deg, #ffe3a4 8%, #f5c264 68%, #fff1cb);
+}
+.new-year-theme .holiday-hero-copy > p { color: #e4eafa; }
+.new-year-theme .holiday-hero-greeting > div { background: rgb(12 27 56 / .92); }
+.new-year-theme .holiday-hero-copy a[href^="https://wa.me/"] {
+  background: linear-gradient(105deg, #f4be61, #ffe6a7);
+  color: #111c33;
+}
+.new-year-theme .holiday-hero-copy a[href^="https://wa.me/"] > span,
+.new-year-theme .holiday-hero-copy a[href^="https://wa.me/"] > svg { color: #111c33; }
+.new-year-theme .holiday-hero-copy a[href^="https://wa.me/"] > div { display: none; }
+.new-year-theme .holiday-hero-trim {
+  background: radial-gradient(ellipse at 90% 10%, rgb(255 211 119 / 8%), transparent 55%);
+}
+.new-year-theme .holiday-hero-art::after {
+  background:
+    linear-gradient(90deg, #07162d 0%, rgb(7 22 45 / 94%) 20%, rgb(7 22 45 / 78%) 33%, rgb(7 22 45 / 18%) 52%, transparent 68%),
+    linear-gradient(0deg, #07162d 0%, transparent 22%, transparent 78%, rgb(4 11 27 / 38%));
+}
+.new-year-theme .holiday-greeting.holiday-page-banner,
+.new-year-theme .holiday-greeting.holiday-gift-feature {
+  background: radial-gradient(ellipse at 88% 0%, #26477c, transparent 72%), #0a1936;
+  border-block-color: #d4ad60;
+}
+.new-year-theme .holiday-greeting-note { color: #e4eafa; }
+.new-year-theme .holiday-greeting a { color: #ffe4a4; }
+.new-year-theme .holiday-greeting a:hover { color: #101d38; }
+.new-year-greeting-mark {
+  flex: 0 0 auto;
+  border: 1px solid rgb(255 221 149 / 60%);
+  border-radius: .65rem;
+  padding: .38rem .72rem;
+  color: #ffe2a0;
+  font-size: clamp(1.2rem, 3vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: -.06em;
+  line-height: 1;
+  background: rgb(255 223 159 / 8%);
+  text-shadow: 0 0 18px rgb(255 203 111 / 28%);
+}
+.new-year-theme .holiday-gift-feature .new-year-greeting-mark { font-size: clamp(1.6rem, 5vw, 3.2rem); }
+.new-year-booking-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .14rem;
+  font-size: .95rem;
+  font-weight: 900;
+  line-height: 1;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 1px solid #f9d587;
+  background: linear-gradient(145deg, #142e58, #060f25);
+  color: #ffdf98;
+  box-shadow: 0 3px 20px rgb(5 14 33 / 28%);
+}
+.new-year-theme .holiday-santa-booking-label { background: #0f264e; color: #ffe3a4; }
+.new-year-theme .holiday-santa-booking:hover .holiday-santa-booking-label { background: #1d4073; }
+.new-year-sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.new-year-sparkles i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  color: #ffe8a9;
+  background: currentColor;
+  box-shadow: 0 0 11px 2px rgb(255 215 131 / 55%);
+  opacity: .7;
+}
+.new-year-sparkles i:nth-child(1) { --x: 55%; --y: 15%; --delay: 0s; }
+.new-year-sparkles i:nth-child(2) { --x: 92%; --y: 22%; --delay: .2s; }
+.new-year-sparkles i:nth-child(3) { --x: 70%; --y: 8%; --delay: .4s; }
+.new-year-sparkles i:nth-child(4) { --x: 82%; --y: 38%; --delay: .6s; }
+.new-year-sparkles i:nth-child(5) { --x: 97%; --y: 58%; --delay: .15s; }
+.new-year-sparkles i:nth-child(6) { --x: 51%; --y: 43%; --delay: .3s; }
+.new-year-sparkles i:nth-child(7) { --x: 62%; --y: 26%; --delay: .45s; }
+.new-year-sparkles i:nth-child(8) { --x: 87%; --y: 11%; --delay: .1s; }
+@media (prefers-reduced-motion: no-preference) {
+  .new-year-sparkles i { animation: new-year-shimmer 3.6s var(--delay) ease-in-out 1 both; }
+}
+@keyframes new-year-shimmer {
+  0%, 100% { opacity: .48; transform: translateY(0) scale(.65); }
+  50% { opacity: .95; transform: translateY(-9px) scale(1.25); }
+}
+@media (min-width: 768px) {
+  .new-year-booking-mark { width: 4rem; height: 4rem; font-size: 1.1rem; }
+}
+@media (max-width: 767px) {
+  .new-year-theme .holiday-hero-art { height: clamp(14rem, 68vw, 25rem); }
+  .new-year-theme .holiday-ride-backdrop img { object-position: center 54%; }
+  .new-year-theme .holiday-hero-art::after {
+    background: linear-gradient(0deg, #07162d 0%, transparent 28%, transparent 73%, rgb(7 22 45 / 55%) 100%);
+  }
+  .new-year-theme .holiday-hero-copy > .holiday-mobile-actions { max-width: calc(100% - 4.5rem); }
+  .new-year-theme .holiday-hero > .new-year-sparkles { height: clamp(14rem, 68vw, 25rem); }
+}
+@media (max-width: 374px) {
+  .new-year-theme .holiday-hero-art { height: clamp(12.25rem, 65vw, 14rem); }
+  .new-year-theme .holiday-hero > .new-year-sparkles { height: clamp(12.25rem, 65vw, 14rem); }
+}
+@media print { .new-year-sparkles { display: none !important; } }

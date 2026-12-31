@@ -1,10 +1,10 @@
 import React from 'react';
-import { Phone } from 'lucide-react';
+import { Phone, Sparkles } from 'lucide-react';
 import WavingSanta from './WavingSanta';
 
 const whatsappHref = 'https://wa.me/918589909034?text=Hi%20B2P%20International%2C%20I%20came%20from%20your%20website%20and%20I%20have%20an%20inquiry.';
 
-const FloatButtons = ({ holiday = false }) => {
+const FloatButtons = ({ holiday = false, newYear = false }) => {
     return (
         <aside aria-label="Quick contact buttons" className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
             <div className="pointer-events-auto">
@@ -17,7 +17,7 @@ const FloatButtons = ({ holiday = false }) => {
                         aria-label="Book with B2P International on WhatsApp"
                         className="holiday-santa-booking fixed bottom-[124px] md:bottom-[176px] right-3 sm:right-5 md:right-8 inline-flex flex-col items-center rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffdb8e] touch-manipulation"
                     >
-                        <WavingSanta />
+                        {newYear ? <span className="new-year-booking-mark" aria-hidden="true"><Sparkles size={21} />2027</span> : <WavingSanta />}
                         <span className="holiday-santa-booking-label">Book now</span>
                     </a>
                 )}

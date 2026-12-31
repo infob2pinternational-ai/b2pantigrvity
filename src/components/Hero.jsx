@@ -11,6 +11,22 @@ export const HolidaySnow = () => (
     </div>
 );
 
+// Decorative celebration only, never captures pointer events or changes headline content.
+export const NewYearSparkles = () => (
+    <div className="new-year-sparkles" aria-hidden="true">
+        <i /><i /><i /><i /><i /><i /><i /><i />
+    </div>
+);
+
+const NewYearRide = () => (
+    <div className="holiday-hero-art new-year-hero-art" aria-hidden="true">
+        <picture className="holiday-ride-backdrop">
+            <source media="(max-width: 767px)" srcSet="/new-year-2027-hero-mobile.webp" type="image/webp" />
+            <img src="/new-year-2027-hero.webp" alt="" width="1600" height="900" loading="eager" decoding="async" fetchPriority="high" />
+        </picture>
+    </div>
+);
+
 const SantaRide = () => {
     const [ready, setReady] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -31,7 +47,7 @@ const SantaRide = () => {
     );
 };
 
-const HeroActions = ({ holiday, className = '' }) => (
+const HeroActions = ({ holiday, newYear, className = '' }) => (
     <div className={'flex flex-col sm:flex-row items-stretch sm:items-start gap-4 sm:gap-5 w-full sm:w-auto ' + className}>
         <a
             href="https://wa.me/918589909034?text=Hi%20B2P%20International%2C%20I%20came%20from%20your%20website%20and%20I%20want%20to%20start%20a%20project."
@@ -40,7 +56,7 @@ const HeroActions = ({ holiday, className = '' }) => (
             className="group relative px-8 py-4 rounded-full bg-white text-[#050914] font-black overflow-hidden flex items-center justify-center gap-3 transition-transform hover:scale-105 active:scale-95 text-center shadow-lg"
         >
             <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-primary to-brand-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            {holiday && <SantaBookingIcon className="relative z-10 shrink-0" />}
+            {newYear ? <Sparkles size={20} className="relative z-10 shrink-0" aria-hidden="true" /> : holiday && <SantaBookingIcon className="relative z-10 shrink-0" />}
             <span className="relative z-10 group-hover:text-white transition-colors duration-300">{holiday ? 'Get a Quote' : 'Start Project'}</span>
             <ArrowRight size={20} className="relative z-10 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
         </a>
@@ -54,7 +70,7 @@ const HeroActions = ({ holiday, className = '' }) => (
     </div>
 );
 
-const Hero = ({ holiday }) => {
+const Hero = ({ holiday, newYear }) => {
     return (
         <section
             id="home"
@@ -87,9 +103,9 @@ const Hero = ({ holiday }) => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.14),transparent_55%)]"></div>
             </div>}
 
-            {holiday && <SantaRide />}
+            {holiday && (newYear ? <NewYearRide /> : <SantaRide />)}
 
-            {holiday && <HolidaySnow />}
+            {holiday && (newYear ? <NewYearSparkles /> : <HolidaySnow />)}
 
             {holiday && <div aria-hidden="true" className="holiday-hero-trim pointer-events-none absolute inset-0" />}
 
@@ -107,9 +123,9 @@ const Hero = ({ holiday }) => {
                         >
                             {holiday ? (
                                 <>
-                                    <TreePine aria-hidden="true" size={16} className="shrink-0 text-amber-300" />
+                                    {newYear ? <Sparkles aria-hidden="true" size={16} className="shrink-0 text-amber-300" /> : <TreePine aria-hidden="true" size={16} className="shrink-0 text-amber-300" />}
                                     <span className="text-xs font-bold uppercase tracking-[0.12em] text-amber-100">
-                                        Merry Christmas &amp; Happy New Year
+                                        {newYear ? "Happy New Year 2027" : "Merry Christmas & Happy New Year"}
                                     </span>
                                 </>
                             ) : (
@@ -127,7 +143,7 @@ const Hero = ({ holiday }) => {
                                 Your Brand Impossible to Ignore
                             </span>
                         </h1>
-                        {holiday && <HeroActions holiday className="holiday-mobile-actions" />}
+                        {holiday && <HeroActions holiday newYear={newYear} className="holiday-mobile-actions" />}
 
                         <p className="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl font-light leading-relaxed">
                             B2P International delivers high-impact visual solutions across Kerala. Whether you need powerful mobile marketing via our{" "}
@@ -151,7 +167,7 @@ const Hero = ({ holiday }) => {
                             </div>
                         </div>
 
-                        <HeroActions holiday={holiday} className={holiday ? 'holiday-desktop-actions' : ''} />
+                        <HeroActions holiday={holiday} newYear={newYear} className={holiday ? 'holiday-desktop-actions' : ''} />
                     </div>
 
                 </div>
