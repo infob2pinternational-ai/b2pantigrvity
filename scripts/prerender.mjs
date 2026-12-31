@@ -3,21 +3,23 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
-import { opensAt, closesAt } from '../src/lib/holidaySeason.js';
+import { opensAt, newYearStartsAt, closesAt } from '../src/lib/holidaySeason.js';
 
 // Pick the real hero assets before the browser paints the prerendered homepage.
 // Keep the prerendered React tree stable so hydration and crawler-readable content are unchanged.
 const homeHeroFirstPaint = [
   '<style>',
-  'html[data-christmas-first-paint] #home:not(.holiday-hero) .home-regular-media{visibility:hidden}',
-  'html[data-christmas-first-paint] #home:not(.holiday-hero){background:#2d0c18}',
+  'html[data-season-first-paint] #home:not(.holiday-hero) .home-regular-media{visibility:hidden}',
+  'html[data-season-first-paint="christmas"] #home:not(.holiday-hero){background:#2d0c18}',
+  'html[data-season-first-paint="new-year"] #home:not(.holiday-hero){background:#07162d}',
   '</style>',
   '<script>(function(){',
   'const now = Date.now();',
-  'const christmas = now >= ' + opensAt + ' && now < ' + closesAt + ';',
-  'if (christmas) document.documentElement.setAttribute("data-christmas-first-paint", "");',
+  'const christmas = now >= ' + opensAt + ' && now < ' + newYearStartsAt + ';',
+  'const newYear = now >= ' + newYearStartsAt + ' && now < ' + closesAt + ';',
+  'if (christmas || newYear) document.documentElement.setAttribute("data-season-first-paint",newYear?"new-year":"christmas");',
   'const mobile = window.matchMedia(christmas ? "(max-width: 640px)" : "(max-width: 768px)").matches;',
-  'const images = christmas ? (mobile ? ["/holiday-ride-backdrop-mobile.webp","/holiday-ride-santa-mobile.webp"] : ["/holiday-ride-backdrop.webp","/holiday-ride-santa.webp"]) : [mobile ? "/led-van-hero-bg-mobile.webp" : "/led-van-hero-bg.webp"];',
+  'const images = newYear ? [window.matchMedia("(max-width: 767px)").matches ? "/new-year-2027-hero-mobile.webp" : "/new-year-2027-hero.webp"] : christmas ? (mobile ? ["/holiday-ride-backdrop-mobile.webp","/holiday-ride-santa-mobile.webp"] : ["/holiday-ride-backdrop.webp","/holiday-ride-santa.webp"]) : [mobile ? "/led-van-hero-bg-mobile.webp" : "/led-van-hero-bg.webp"];',
   'for (const href of images) { const link = document.createElement("link"); link.rel = "preload"; link.as = "image"; link.type = "image/webp"; link.setAttribute("fetchpriority","high"); link.href = href; document.head.appendChild(link); }',
   '})();</script>',
 ].join('\n');
